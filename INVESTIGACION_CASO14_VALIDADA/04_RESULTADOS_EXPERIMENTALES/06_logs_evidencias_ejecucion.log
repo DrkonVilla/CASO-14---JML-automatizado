@@ -1,0 +1,500 @@
+[2026-11-05T03:55:06.589282] === INICIO DE LA CAMPAÑA EXPERIMENTAL JML CASO 14 (VALIDADA) ===
+[2026-11-05T03:55:06.589362] Ambiente: Python 3.13, FastAPI ASGI, MockIAMAdapter, SQLite persistente: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\04_RESULTADOS_EXPERIMENTALES\jml_experiment_validated.db
+[2026-11-05T03:55:06.589402] [1/6] Creando esquema relacional y ejecutando seed_database()...
+[2026-11-05T03:55:07.013551]       Esquema relacional y datos de referencia inicializados con éxito.
+[2026-11-05T03:55:07.013602] [2/6] Iniciando servidor FastAPI Uvicorn en http://127.0.0.1:8000...
+[2026-11-05T03:55:08.524756]       FastAPI activo y saludable: {'status': 'healthy', 'service': 'JML Security Automation Platform', 'version': '1.0.0', 'mode': 'Simulated IAM'}
+[2026-11-05T03:55:08.744464]       Sesión autenticada con éxito para el operador de seguridad (JWT HS256).
+[2026-11-05T03:55:08.763654] [3/6] Dataset experimental cargado: 100 registros empíricos derivados de IBM HR.
+[2026-11-05T03:55:08.763705] [4/6] Iniciando ejecución secuencial de la cohorte experimental...
+[2026-11-05T03:55:08.763737] 
+--- [CASO 001/100] Evaluando JOINER para EMP-IBM-0560 (carlos.mendoza_560@corp.local) ---
+[2026-11-05T03:55:08.792920]     [EMP] Empleado registrado: 34e6cb4c-4851-47dd-b57c-6d0346223ca7
+[2026-11-05T03:55:08.878232]     [SUCCESS] JOINER en 0.060s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:08.878293] 
+--- [CASO 002/100] Evaluando JOINER para EMP-IBM-0894 (mariana.silva_894@corp.local) ---
+[2026-11-05T03:55:08.894140]     [EMP] Empleado registrado: da52d248-7dbe-480e-95b5-9e89750d0374
+[2026-11-05T03:55:08.961785]     [SUCCESS] JOINER en 0.047s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:08.961864] 
+--- [CASO 003/100] Evaluando JOINER para EMP-IBM-1355 (mateo.navarro_1355@corp.local) ---
+[2026-11-05T03:55:08.978944]     [EMP] Empleado registrado: a5bd0323-34de-4916-9f47-b58e3a0c0832
+[2026-11-05T03:55:09.044553]     [SUCCESS] JOINER en 0.047s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.044609] 
+--- [CASO 004/100] Evaluando JOINER para EMP-IBM-0080 (ana.gomez_80@corp.local) ---
+[2026-11-05T03:55:09.061051]     [EMP] Empleado registrado: ffd20cfc-e6b1-4472-87ec-13404104f40a
+[2026-11-05T03:55:09.123177]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.123235] 
+--- [CASO 005/100] Evaluando JOINER para EMP-IBM-1642 (jorge.torres_1642@corp.local) ---
+[2026-11-05T03:55:09.140802]     [EMP] Empleado registrado: 24eb3790-7295-454e-91e1-3292abe08e63
+[2026-11-05T03:55:09.203598]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.203673] 
+--- [CASO 006/100] Evaluando JOINER para EMP-IBM-1934 (lucia.morales_1934@corp.local) ---
+[2026-11-05T03:55:09.221391]     [EMP] Empleado registrado: 3a959f97-ba8b-4b21-ac61-ca6ec490576b
+[2026-11-05T03:55:09.281514]     [SUCCESS] JOINER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.281568] 
+--- [CASO 007/100] Evaluando JOINER para EMP-IBM-0797 (diego.vargas_797@corp.local) ---
+[2026-11-05T03:55:09.297408]     [EMP] Empleado registrado: ee736d63-085a-498d-88bd-f30631a3e2fa
+[2026-11-05T03:55:09.358693]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.358757] 
+--- [CASO 008/100] Evaluando JOINER para EMP-IBM-1362 (valeria.castillo_1362@corp.local) ---
+[2026-11-05T03:55:09.374315]     [EMP] Empleado registrado: 2ea3c0fe-81e7-473e-a084-cb236a6221eb
+[2026-11-05T03:55:09.432162]     [SUCCESS] JOINER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.432216] 
+--- [CASO 009/100] Evaluando JOINER para EMP-IBM-0403 (fernando.flores_403@corp.local) ---
+[2026-11-05T03:55:09.448183]     [EMP] Empleado registrado: 0ed2c7ed-9705-433e-a60a-82559ba96c35
+[2026-11-05T03:55:09.507744]     [SUCCESS] JOINER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.507802] 
+--- [CASO 010/100] Evaluando JOINER para EMP-IBM-0074 (camila.rojas_74@corp.local) ---
+[2026-11-05T03:55:09.523043]     [EMP] Empleado registrado: b91b5158-645e-445c-b4cc-58c18f285827
+[2026-11-05T03:55:09.585796]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.585860] 
+--- [CASO 011/100] Evaluando JOINER para EMP-IBM-1940 (gabriel.paredes_1940@corp.local) ---
+[2026-11-05T03:55:09.602673]     [EMP] Empleado registrado: 52f76ff0-0cdf-40eb-a35c-f149db32b46e
+[2026-11-05T03:55:09.664546]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.664602] 
+--- [CASO 012/100] Evaluando JOINER para EMP-IBM-1206 (daniela.salazar_1206@corp.local) ---
+[2026-11-05T03:55:09.680319]     [EMP] Empleado registrado: 1578db4f-af19-4382-9fdd-bdaf82626710
+[2026-11-05T03:55:09.739309]     [SUCCESS] JOINER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.739366] 
+--- [CASO 013/100] Evaluando JOINER para EMP-IBM-1018 (alejandro.cardenas_1018@corp.local) ---
+[2026-11-05T03:55:09.755394]     [EMP] Empleado registrado: 6d75299b-46c8-41c7-be5a-0ed2a7e554f8
+[2026-11-05T03:55:09.817975]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.818044] 
+--- [CASO 014/100] Evaluando JOINER para EMP-IBM-1630 (paula.herrera_1630@corp.local) ---
+[2026-11-05T03:55:09.839148]     [EMP] Empleado registrado: 4aef4a7e-4d01-434c-9c3f-c93645837104
+[2026-11-05T03:55:09.902991]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.903049] 
+--- [CASO 015/100] Evaluando JOINER para EMP-IBM-0725 (ricardo.medina_725@corp.local) ---
+[2026-11-05T03:55:09.920016]     [EMP] Empleado registrado: 480c1fcb-5193-4655-8fae-44a334d62cb3
+[2026-11-05T03:55:09.983061]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:09.983119] 
+--- [CASO 016/100] Evaluando JOINER para EMP-IBM-0621 (elena.rios_621@corp.local) ---
+[2026-11-05T03:55:09.998747]     [EMP] Empleado registrado: ebee6370-ee9e-4453-aecf-74e35bc18e73
+[2026-11-05T03:55:10.065162]     [SUCCESS] JOINER en 0.046s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.065230] 
+--- [CASO 017/100] Evaluando JOINER para EMP-IBM-0183 (hugo.aguilar_183@corp.local) ---
+[2026-11-05T03:55:10.082964]     [EMP] Empleado registrado: 64e08082-d8cc-4b04-ac64-3fcf6d15d0d3
+[2026-11-05T03:55:10.150071]     [SUCCESS] JOINER en 0.047s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.150130] 
+--- [CASO 018/100] Evaluando JOINER para EMP-IBM-0120 (rosa.vega_120@corp.local) ---
+[2026-11-05T03:55:10.165720]     [EMP] Empleado registrado: 1161c78d-c2c8-4011-a39d-d9da3e9c4163
+[2026-11-05T03:55:10.225888]     [SUCCESS] JOINER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.225944] 
+--- [CASO 019/100] Evaluando JOINER para EMP-IBM-0314 (esteban.pena_314@corp.local) ---
+[2026-11-05T03:55:10.242214]     [EMP] Empleado registrado: 88b4f4f5-1be0-4fb8-8f4b-1f13fe2f753c
+[2026-11-05T03:55:10.303364]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.303420] 
+--- [CASO 020/100] Evaluando JOINER para EMP-IBM-0716 (lorena.bravo_716@corp.local) ---
+[2026-11-05T03:55:10.319610]     [EMP] Empleado registrado: 2151b36b-09a3-4d12-9c9e-944873bd64ea
+[2026-11-05T03:55:10.383837]     [SUCCESS] JOINER en 0.046s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.383904] 
+--- [CASO 021/100] Evaluando JOINER para EMP-IBM-1633 (javier.cruz_1633@corp.local) ---
+[2026-11-05T03:55:10.401587]     [EMP] Empleado registrado: c9bb35ca-371d-41b1-9e82-2f4b335e9585
+[2026-11-05T03:55:10.464613]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.464675] 
+--- [CASO 022/100] Evaluando JOINER para EMP-IBM-1970 (beatriz.guzman_1970@corp.local) ---
+[2026-11-05T03:55:10.481876]     [EMP] Empleado registrado: 35e4e204-aeaa-44fd-bffa-9e224643b3cd
+[2026-11-05T03:55:10.546363]     [SUCCESS] JOINER en 0.046s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.546430] 
+--- [CASO 023/100] Evaluando JOINER para EMP-IBM-2054 (rodrigo.delgado_2054@corp.local) ---
+[2026-11-05T03:55:10.563331]     [EMP] Empleado registrado: 74ff49f8-a302-4c0a-8b1c-ad44385bd3d0
+[2026-11-05T03:55:10.625011]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.625066] 
+--- [CASO 024/100] Evaluando JOINER para EMP-IBM-2049 (susana.santana_2049@corp.local) ---
+[2026-11-05T03:55:10.642844]     [EMP] Empleado registrado: 9c8b9e6d-bbb2-49b1-9515-77a354d22f89
+[2026-11-05T03:55:10.712735]     [SUCCESS] JOINER en 0.049s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.712800] 
+--- [CASO 025/100] Evaluando JOINER para EMP-IBM-0323 (pablo.campos_323@corp.local) ---
+[2026-11-05T03:55:10.732042]     [EMP] Empleado registrado: 9104bb71-483e-42e8-bcc7-02f9076e4940
+[2026-11-05T03:55:10.793889]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.793946] 
+--- [CASO 026/100] Evaluando JOINER para EMP-IBM-0880 (adriana.figueroa_880@corp.local) ---
+[2026-11-05T03:55:10.811052]     [EMP] Empleado registrado: 43b70cbb-7dda-45d3-be52-18751e8e486e
+[2026-11-05T03:55:10.872860]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.872920] 
+--- [CASO 027/100] Evaluando JOINER para EMP-IBM-1911 (ignacio.munoz_1911@corp.local) ---
+[2026-11-05T03:55:10.889282]     [EMP] Empleado registrado: 175d98e2-6dcb-4a58-b202-49211d13147d
+[2026-11-05T03:55:10.951286]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:10.951342] 
+--- [CASO 028/100] Evaluando JOINER para EMP-IBM-1259 (carmen.pacheco_1259@corp.local) ---
+[2026-11-05T03:55:10.967791]     [EMP] Empleado registrado: 3adcef45-90d2-48de-ad1f-d75bfdc2a26b
+[2026-11-05T03:55:11.034726]     [SUCCESS] JOINER en 0.048s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.034785] 
+--- [CASO 029/100] Evaluando JOINER para EMP-IBM-1369 (felipe.ortiz_1369@corp.local) ---
+[2026-11-05T03:55:11.050900]     [EMP] Empleado registrado: 2c1a1bad-052b-4275-9dab-f882804940ae
+[2026-11-05T03:55:11.112622]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.112681] 
+--- [CASO 030/100] Evaluando JOINER para EMP-IBM-0207 (gloria.soto_207@corp.local) ---
+[2026-11-05T03:55:11.129489]     [EMP] Empleado registrado: c1a99c13-2c6c-4d0b-8c64-d734a275f27b
+[2026-11-05T03:55:11.199853]     [SUCCESS] JOINER en 0.051s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.199912] 
+--- [CASO 031/100] Evaluando JOINER para EMP-IBM-1865 (carlos.mendoza_1865@corp.local) ---
+[2026-11-05T03:55:11.216006]     [EMP] Empleado registrado: da4c044a-88f8-4c12-8c08-353c231b8df6
+[2026-11-05T03:55:11.276570]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.276624] 
+--- [CASO 032/100] Evaluando JOINER para EMP-IBM-2024 (mariana.silva_2024@corp.local) ---
+[2026-11-05T03:55:11.293749]     [EMP] Empleado registrado: 63cd056b-1c17-424c-a4bd-e14e7a80edba
+[2026-11-05T03:55:11.353718]     [SUCCESS] JOINER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.353783] 
+--- [CASO 033/100] Evaluando JOINER para EMP-IBM-1204 (mateo.navarro_1204@corp.local) ---
+[2026-11-05T03:55:11.368938]     [EMP] Empleado registrado: e3e0f869-b642-4854-b8a7-581bd61d2a0a
+[2026-11-05T03:55:11.425041]     [SUCCESS] JOINER en 0.040s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.425097] 
+--- [CASO 034/100] Evaluando JOINER para EMP-IBM-1829 (ana.gomez_1829@corp.local) ---
+[2026-11-05T03:55:11.440429]     [EMP] Empleado registrado: 9ded6938-8bc6-4f80-84bd-ff34ae2139c8
+[2026-11-05T03:55:11.500295]     [SUCCESS] JOINER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.500350] 
+--- [CASO 035/100] Evaluando JOINER para EMP-IBM-0679 (jorge.torres_679@corp.local) ---
+[2026-11-05T03:55:11.515386]     [EMP] Empleado registrado: 46503ad6-7cac-4546-ad58-22c2807dd6e6
+[2026-11-05T03:55:11.573024]     [SUCCESS] JOINER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.573080] 
+--- [CASO 036/100] Evaluando JOINER para EMP-IBM-0380 (lucia.morales_380@corp.local) ---
+[2026-11-05T03:55:11.588253]     [EMP] Empleado registrado: 7953d0fe-aae5-4712-b35b-071c600c9341
+[2026-11-05T03:55:11.647427]     [SUCCESS] JOINER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.647485] 
+--- [CASO 037/100] Evaluando JOINER para EMP-IBM-0710 (diego.vargas_710@corp.local) ---
+[2026-11-05T03:55:11.662546]     [EMP] Empleado registrado: 7f7ab811-f9f8-4242-bc49-89b41ac34895
+[2026-11-05T03:55:11.725332]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.725388] 
+--- [CASO 038/100] Evaluando JOINER para EMP-IBM-0470 (valeria.castillo_470@corp.local) ---
+[2026-11-05T03:55:11.743721]     [EMP] Empleado registrado: 6a6a881e-1d1d-4172-af5e-5916e6760f41
+[2026-11-05T03:55:11.809365]     [SUCCESS] JOINER en 0.044s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.809429] 
+--- [CASO 039/100] Evaluando JOINER para EMP-IBM-1680 (fernando.flores_1680@corp.local) ---
+[2026-11-05T03:55:11.827213]     [EMP] Empleado registrado: 7a67f32b-5864-4d12-a064-0d6e578fd32e
+[2026-11-05T03:55:11.892491]     [SUCCESS] JOINER en 0.047s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.892557] 
+--- [CASO 040/100] Evaluando JOINER para EMP-IBM-0362 (camila.rojas_362@corp.local) ---
+[2026-11-05T03:55:11.908535]     [EMP] Empleado registrado: f35a7cb9-5564-429a-82ff-05e366bce26c
+[2026-11-05T03:55:11.971816]     [SUCCESS] JOINER en 0.045s | Engine: INTERNAL_DIRECT | Pasos: 8 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:11.971883] 
+--- [CASO 041/100] Evaluando MOVER para EMP-IBM-1012 (gabriel.paredes_1012@corp.local) ---
+[2026-11-05T03:55:11.988704]     [EMP] Empleado registrado: c8d6458e-ecc4-46bf-a3d2-c025c013f32e
+[2026-11-05T03:55:12.050350]     [PREP] Ejecutado JOINER preparatorio para gabriel.paredes_1012@corp.local
+[2026-11-05T03:55:12.113495]     [SUCCESS] MOVER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.113561] 
+--- [CASO 042/100] Evaluando MOVER para EMP-IBM-1161 (daniela.salazar_1161@corp.local) ---
+[2026-11-05T03:55:12.129986]     [EMP] Empleado registrado: 135e5b82-c646-4a3b-9a90-3d837319d96a
+[2026-11-05T03:55:12.192604]     [PREP] Ejecutado JOINER preparatorio para daniela.salazar_1161@corp.local
+[2026-11-05T03:55:12.253711]     [SUCCESS] MOVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.253775] 
+--- [CASO 043/100] Evaluando MOVER para EMP-IBM-0728 (alejandro.cardenas_728@corp.local) ---
+[2026-11-05T03:55:12.271900]     [EMP] Empleado registrado: f71ee9a5-62f5-45e7-8846-2fc621bd4715
+[2026-11-05T03:55:12.335347]     [PREP] Ejecutado JOINER preparatorio para alejandro.cardenas_728@corp.local
+[2026-11-05T03:55:12.391686]     [SUCCESS] MOVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.391797] 
+--- [CASO 044/100] Evaluando MOVER para EMP-IBM-0618 (paula.herrera_618@corp.local) ---
+[2026-11-05T03:55:12.408011]     [EMP] Empleado registrado: 2c7035a2-cce0-462b-a03e-cc7287513608
+[2026-11-05T03:55:12.468596]     [PREP] Ejecutado JOINER preparatorio para paula.herrera_618@corp.local
+[2026-11-05T03:55:12.525485]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.525542] 
+--- [CASO 045/100] Evaluando MOVER para EMP-IBM-0845 (ricardo.medina_845@corp.local) ---
+[2026-11-05T03:55:12.541574]     [EMP] Empleado registrado: b1f1d3fc-762b-42d7-834b-4052732453ba
+[2026-11-05T03:55:12.600130]     [PREP] Ejecutado JOINER preparatorio para ricardo.medina_845@corp.local
+[2026-11-05T03:55:12.657376]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.657442] 
+--- [CASO 046/100] Evaluando MOVER para EMP-IBM-1119 (elena.rios_1119@corp.local) ---
+[2026-11-05T03:55:12.675430]     [EMP] Empleado registrado: 6916fff2-e794-4f34-b4da-d4e6a2ed8d2a
+[2026-11-05T03:55:12.901903]     [PREP] Ejecutado JOINER preparatorio para elena.rios_1119@corp.local
+[2026-11-05T03:55:12.957556]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:12.957618] 
+--- [CASO 047/100] Evaluando MOVER para EMP-IBM-2008 (hugo.aguilar_2008@corp.local) ---
+[2026-11-05T03:55:12.973335]     [EMP] Empleado registrado: 6b0355fe-2789-4bb5-bb2c-773f1ac9d100
+[2026-11-05T03:55:13.028722]     [PREP] Ejecutado JOINER preparatorio para hugo.aguilar_2008@corp.local
+[2026-11-05T03:55:13.081769]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.081825] 
+--- [CASO 048/100] Evaluando MOVER para EMP-IBM-0412 (rosa.vega_412@corp.local) ---
+[2026-11-05T03:55:13.096595]     [EMP] Empleado registrado: b52c7e8f-2dda-4b06-b5fe-214e7347a760
+[2026-11-05T03:55:13.153861]     [PREP] Ejecutado JOINER preparatorio para rosa.vega_412@corp.local
+[2026-11-05T03:55:13.207934]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.207992] 
+--- [CASO 049/100] Evaluando MOVER para EMP-IBM-0868 (esteban.pena_868@corp.local) ---
+[2026-11-05T03:55:13.223198]     [EMP] Empleado registrado: 078ee6d7-b5f2-4039-9e83-5c4f60efbe2e
+[2026-11-05T03:55:13.280800]     [PREP] Ejecutado JOINER preparatorio para esteban.pena_868@corp.local
+[2026-11-05T03:55:13.334266]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.334337] 
+--- [CASO 050/100] Evaluando MOVER para EMP-IBM-1622 (lorena.bravo_1622@corp.local) ---
+[2026-11-05T03:55:13.351821]     [EMP] Empleado registrado: fd5b4457-cfb8-4897-93a2-aef6408bed8c
+[2026-11-05T03:55:13.411621]     [PREP] Ejecutado JOINER preparatorio para lorena.bravo_1622@corp.local
+[2026-11-05T03:55:13.462538]     [SUCCESS] MOVER en 0.033s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.462594] 
+--- [CASO 051/100] Evaluando MOVER para EMP-IBM-1428 (javier.cruz_1428@corp.local) ---
+[2026-11-05T03:55:13.478110]     [EMP] Empleado registrado: c3f6599e-bc7c-4c59-952b-80eedae58485
+[2026-11-05T03:55:13.532781]     [PREP] Ejecutado JOINER preparatorio para javier.cruz_1428@corp.local
+[2026-11-05T03:55:13.590100]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.590214] 
+--- [CASO 052/100] Evaluando MOVER para EMP-IBM-0238 (beatriz.guzman_238@corp.local) ---
+[2026-11-05T03:55:13.606407]     [EMP] Empleado registrado: 8d9f00a0-1290-4643-9ba6-003e1366a9d8
+[2026-11-05T03:55:13.665934]     [PREP] Ejecutado JOINER preparatorio para beatriz.guzman_238@corp.local
+[2026-11-05T03:55:13.724021]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.724099] 
+--- [CASO 053/100] Evaluando MOVER para EMP-IBM-1212 (rodrigo.delgado_1212@corp.local) ---
+[2026-11-05T03:55:13.739909]     [EMP] Empleado registrado: 09cbbbe2-2f43-4826-a58f-a0754cc0961e
+[2026-11-05T03:55:13.799871]     [PREP] Ejecutado JOINER preparatorio para rodrigo.delgado_1212@corp.local
+[2026-11-05T03:55:13.856043]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.856104] 
+--- [CASO 054/100] Evaluando MOVER para EMP-IBM-1094 (susana.santana_1094@corp.local) ---
+[2026-11-05T03:55:13.872140]     [EMP] Empleado registrado: 223405ca-7325-450a-bdab-ab10e6f08127
+[2026-11-05T03:55:13.931195]     [PREP] Ejecutado JOINER preparatorio para susana.santana_1094@corp.local
+[2026-11-05T03:55:13.991661]     [SUCCESS] MOVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:13.991728] 
+--- [CASO 055/100] Evaluando MOVER para EMP-IBM-0271 (pablo.campos_271@corp.local) ---
+[2026-11-05T03:55:14.010622]     [EMP] Empleado registrado: f85e417f-f3e5-4f46-83e8-50830fed3faa
+[2026-11-05T03:55:14.078151]     [PREP] Ejecutado JOINER preparatorio para pablo.campos_271@corp.local
+[2026-11-05T03:55:14.136110]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.136170] 
+--- [CASO 056/100] Evaluando MOVER para EMP-IBM-1985 (adriana.figueroa_1985@corp.local) ---
+[2026-11-05T03:55:14.154205]     [EMP] Empleado registrado: 4dd4cab7-2d98-4754-996e-054c281860e4
+[2026-11-05T03:55:14.228490]     [PREP] Ejecutado JOINER preparatorio para adriana.figueroa_1985@corp.local
+[2026-11-05T03:55:14.291199]     [SUCCESS] MOVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.291260] 
+--- [CASO 057/100] Evaluando MOVER para EMP-IBM-0793 (ignacio.munoz_793@corp.local) ---
+[2026-11-05T03:55:14.308124]     [EMP] Empleado registrado: 0554ff8a-00b5-4ba3-ae75-c2a45a9815be
+[2026-11-05T03:55:14.373723]     [PREP] Ejecutado JOINER preparatorio para ignacio.munoz_793@corp.local
+[2026-11-05T03:55:14.433344]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.433409] 
+--- [CASO 058/100] Evaluando MOVER para EMP-IBM-0353 (carmen.pacheco_353@corp.local) ---
+[2026-11-05T03:55:14.451899]     [EMP] Empleado registrado: 602874cb-91cb-49ff-9ace-fb619faa2323
+[2026-11-05T03:55:14.518265]     [PREP] Ejecutado JOINER preparatorio para carmen.pacheco_353@corp.local
+[2026-11-05T03:55:14.573267]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.573328] 
+--- [CASO 059/100] Evaluando MOVER para EMP-IBM-1989 (felipe.ortiz_1989@corp.local) ---
+[2026-11-05T03:55:14.590137]     [EMP] Empleado registrado: 67a1dca3-fd52-4bc4-aaff-7db7e6e0bbfe
+[2026-11-05T03:55:14.662106]     [PREP] Ejecutado JOINER preparatorio para felipe.ortiz_1989@corp.local
+[2026-11-05T03:55:14.723456]     [SUCCESS] MOVER en 0.040s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.723536] 
+--- [CASO 060/100] Evaluando MOVER para EMP-IBM-0534 (gloria.soto_534@corp.local) ---
+[2026-11-05T03:55:14.740222]     [EMP] Empleado registrado: 2ac2caf7-c359-42d1-aeec-f78f5ffb184f
+[2026-11-05T03:55:14.805501]     [PREP] Ejecutado JOINER preparatorio para gloria.soto_534@corp.local
+[2026-11-05T03:55:14.861351]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:14.861408] 
+--- [CASO 061/100] Evaluando MOVER para EMP-IBM-2053 (carlos.mendoza_2053@corp.local) ---
+[2026-11-05T03:55:14.883317]     [EMP] Empleado registrado: cef58b07-64f2-4501-a402-b7f3d83eeede
+[2026-11-05T03:55:14.948632]     [PREP] Ejecutado JOINER preparatorio para carlos.mendoza_2053@corp.local
+[2026-11-05T03:55:15.009798]     [SUCCESS] MOVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.009867] 
+--- [CASO 062/100] Evaluando MOVER para EMP-IBM-0444 (mariana.silva_444@corp.local) ---
+[2026-11-05T03:55:15.028732]     [EMP] Empleado registrado: c981275c-3151-45fc-928a-c0d39a6f23fe
+[2026-11-05T03:55:15.099713]     [PREP] Ejecutado JOINER preparatorio para mariana.silva_444@corp.local
+[2026-11-05T03:55:15.162635]     [SUCCESS] MOVER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.162708] 
+--- [CASO 063/100] Evaluando MOVER para EMP-IBM-0562 (mateo.navarro_562@corp.local) ---
+[2026-11-05T03:55:15.179388]     [EMP] Empleado registrado: 0dc638c9-f95b-4a0f-afc3-d9d416a97587
+[2026-11-05T03:55:15.241419]     [PREP] Ejecutado JOINER preparatorio para mateo.navarro_562@corp.local
+[2026-11-05T03:55:15.297970]     [SUCCESS] MOVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.298030] 
+--- [CASO 064/100] Evaluando MOVER para EMP-IBM-1736 (ana.gomez_1736@corp.local) ---
+[2026-11-05T03:55:15.315172]     [EMP] Empleado registrado: f6e4d907-0027-48b0-a00a-7131bb5f7ddb
+[2026-11-05T03:55:15.376521]     [PREP] Ejecutado JOINER preparatorio para ana.gomez_1736@corp.local
+[2026-11-05T03:55:15.431850]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.431909] 
+--- [CASO 065/100] Evaluando MOVER para EMP-IBM-2010 (jorge.torres_2010@corp.local) ---
+[2026-11-05T03:55:15.447794]     [EMP] Empleado registrado: 67c8ff76-d970-42a5-96dd-9bdf7f3b42bf
+[2026-11-05T03:55:15.508550]     [PREP] Ejecutado JOINER preparatorio para jorge.torres_2010@corp.local
+[2026-11-05T03:55:15.576831]     [SUCCESS] MOVER en 0.048s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.576893] 
+--- [CASO 066/100] Evaluando MOVER para EMP-IBM-0857 (lucia.morales_857@corp.local) ---
+[2026-11-05T03:55:15.593730]     [EMP] Empleado registrado: 6d3b3feb-b9ce-4f4f-adaa-76fb75107813
+[2026-11-05T03:55:15.655987]     [PREP] Ejecutado JOINER preparatorio para lucia.morales_857@corp.local
+[2026-11-05T03:55:15.714730]     [SUCCESS] MOVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.714790] 
+--- [CASO 067/100] Evaluando MOVER para EMP-IBM-1931 (diego.vargas_1931@corp.local) ---
+[2026-11-05T03:55:15.731760]     [EMP] Empleado registrado: 8d14bc57-7d79-42b3-bd92-7e00ad4f3c46
+[2026-11-05T03:55:15.792698]     [PREP] Ejecutado JOINER preparatorio para diego.vargas_1931@corp.local
+[2026-11-05T03:55:15.850460]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.850518] 
+--- [CASO 068/100] Evaluando MOVER para EMP-IBM-1304 (valeria.castillo_1304@corp.local) ---
+[2026-11-05T03:55:15.868291]     [EMP] Empleado registrado: abe89ca8-45ad-40cc-bd24-f5bbcf7e9500
+[2026-11-05T03:55:15.929680]     [PREP] Ejecutado JOINER preparatorio para valeria.castillo_1304@corp.local
+[2026-11-05T03:55:15.985157]     [SUCCESS] MOVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:15.985215] 
+--- [CASO 069/100] Evaluando MOVER para EMP-IBM-1539 (fernando.flores_1539@corp.local) ---
+[2026-11-05T03:55:16.001821]     [EMP] Empleado registrado: fa69a205-8bf7-4ff8-b28a-3dc1c058eb95
+[2026-11-05T03:55:16.061313]     [PREP] Ejecutado JOINER preparatorio para fernando.flores_1539@corp.local
+[2026-11-05T03:55:16.120564]     [SUCCESS] MOVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 5 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.120642] 
+--- [CASO 070/100] Evaluando MOVER para EMP-IBM-0351 (camila.rojas_351@corp.local) ---
+[2026-11-05T03:55:16.139175]     [EMP] Empleado registrado: df14498e-e83b-4ad2-a6da-9d596ae10b18
+[2026-11-05T03:55:16.209624]     [PREP] Ejecutado JOINER preparatorio para camila.rojas_351@corp.local
+[2026-11-05T03:55:16.268479]     [SUCCESS] MOVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 6 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.268543] 
+--- [CASO 071/100] Evaluando LEAVER para EMP-IBM-1004 (gabriel.paredes_1004@corp.local) ---
+[2026-11-05T03:55:16.285411]     [EMP] Empleado registrado: cca3619b-e914-45ff-8fb7-ed608db77fef
+[2026-11-05T03:55:16.347067]     [PREP] Ejecutado JOINER preparatorio para gabriel.paredes_1004@corp.local
+[2026-11-05T03:55:16.406378]     [SUCCESS] LEAVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.406439] 
+--- [CASO 072/100] Evaluando LEAVER para EMP-IBM-0133 (daniela.salazar_133@corp.local) ---
+[2026-11-05T03:55:16.422458]     [EMP] Empleado registrado: eae80c37-cb22-4a21-ac5e-9e6bb803ea70
+[2026-11-05T03:55:16.486167]     [PREP] Ejecutado JOINER preparatorio para daniela.salazar_133@corp.local
+[2026-11-05T03:55:16.546666]     [SUCCESS] LEAVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.546728] 
+--- [CASO 073/100] Evaluando LEAVER para EMP-IBM-1797 (alejandro.cardenas_1797@corp.local) ---
+[2026-11-05T03:55:16.562974]     [EMP] Empleado registrado: 86e05815-f472-42e9-b817-dceef26725f7
+[2026-11-05T03:55:16.628069]     [PREP] Ejecutado JOINER preparatorio para alejandro.cardenas_1797@corp.local
+[2026-11-05T03:55:16.691335]     [SUCCESS] LEAVER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.691393] 
+--- [CASO 074/100] Evaluando LEAVER para EMP-IBM-1079 (paula.herrera_1079@corp.local) ---
+[2026-11-05T03:55:16.708380]     [EMP] Empleado registrado: 0b550cae-128c-4770-bb99-a5d612d2b572
+[2026-11-05T03:55:16.768637]     [PREP] Ejecutado JOINER preparatorio para paula.herrera_1079@corp.local
+[2026-11-05T03:55:16.830469]     [SUCCESS] LEAVER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.830527] 
+--- [CASO 075/100] Evaluando LEAVER para EMP-IBM-0042 (ricardo.medina_42@corp.local) ---
+[2026-11-05T03:55:16.846729]     [EMP] Empleado registrado: 8d867bae-e955-49b4-8ca7-2044b8299368
+[2026-11-05T03:55:16.904995]     [PREP] Ejecutado JOINER preparatorio para ricardo.medina_42@corp.local
+[2026-11-05T03:55:16.960174]     [SUCCESS] LEAVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:16.960229] 
+--- [CASO 076/100] Evaluando LEAVER para EMP-IBM-1433 (elena.rios_1433@corp.local) ---
+[2026-11-05T03:55:16.975239]     [EMP] Empleado registrado: 1fca0ba1-3098-4da0-a1c9-5b3fa5830702
+[2026-11-05T03:55:17.033391]     [PREP] Ejecutado JOINER preparatorio para elena.rios_1433@corp.local
+[2026-11-05T03:55:17.089713]     [SUCCESS] LEAVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.089770] 
+--- [CASO 077/100] Evaluando LEAVER para EMP-IBM-0055 (hugo.aguilar_55@corp.local) ---
+[2026-11-05T03:55:17.105762]     [EMP] Empleado registrado: 01e07f12-0ef4-4e0f-ab2b-69d56f13afdf
+[2026-11-05T03:55:17.163806]     [PREP] Ejecutado JOINER preparatorio para hugo.aguilar_55@corp.local
+[2026-11-05T03:55:17.218530]     [SUCCESS] LEAVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.218585] 
+--- [CASO 078/100] Evaluando LEAVER para EMP-IBM-1876 (rosa.vega_1876@corp.local) ---
+[2026-11-05T03:55:17.234882]     [EMP] Empleado registrado: 81683b97-462d-4f56-93eb-47bf7822ba27
+[2026-11-05T03:55:17.300791]     [PREP] Ejecutado JOINER preparatorio para rosa.vega_1876@corp.local
+[2026-11-05T03:55:17.359687]     [SUCCESS] LEAVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.359741] 
+--- [CASO 079/100] Evaluando LEAVER para EMP-IBM-0986 (esteban.pena_986@corp.local) ---
+[2026-11-05T03:55:17.374746]     [EMP] Empleado registrado: 92d49161-a516-48ea-94c6-0fde7aa3b02e
+[2026-11-05T03:55:17.440813]     [PREP] Ejecutado JOINER preparatorio para esteban.pena_986@corp.local
+[2026-11-05T03:55:17.499062]     [SUCCESS] LEAVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.499176] 
+--- [CASO 080/100] Evaluando LEAVER para EMP-IBM-1869 (lorena.bravo_1869@corp.local) ---
+[2026-11-05T03:55:17.515080]     [EMP] Empleado registrado: 2597ca09-51b4-4cf5-9457-6bbbe7c637b7
+[2026-11-05T03:55:17.576120]     [PREP] Ejecutado JOINER preparatorio para lorena.bravo_1869@corp.local
+[2026-11-05T03:55:17.636576]     [SUCCESS] LEAVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.636632] 
+--- [CASO 081/100] Evaluando LEAVER para EMP-IBM-1522 (javier.cruz_1522@corp.local) ---
+[2026-11-05T03:55:17.652467]     [EMP] Empleado registrado: 2baa246e-6bfd-4b6a-b59e-9ec0661c59bf
+[2026-11-05T03:55:17.717602]     [PREP] Ejecutado JOINER preparatorio para javier.cruz_1522@corp.local
+[2026-11-05T03:55:17.781627]     [SUCCESS] LEAVER en 0.043s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.781693] 
+--- [CASO 082/100] Evaluando LEAVER para EMP-IBM-1127 (beatriz.guzman_1127@corp.local) ---
+[2026-11-05T03:55:17.799162]     [EMP] Empleado registrado: 8649d362-b3d9-4b36-924e-a2e4f6cbee94
+[2026-11-05T03:55:17.862965]     [PREP] Ejecutado JOINER preparatorio para beatriz.guzman_1127@corp.local
+[2026-11-05T03:55:17.921822]     [SUCCESS] LEAVER en 0.040s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:17.921878] 
+--- [CASO 083/100] Evaluando LEAVER para EMP-IBM-0282 (rodrigo.delgado_282@corp.local) ---
+[2026-11-05T03:55:17.938713]     [EMP] Empleado registrado: bfae889b-7dec-4ab9-91b5-b73d60d5c0e5
+[2026-11-05T03:55:18.001888]     [PREP] Ejecutado JOINER preparatorio para rodrigo.delgado_282@corp.local
+[2026-11-05T03:55:18.061270]     [SUCCESS] LEAVER en 0.040s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:18.061325] 
+--- [CASO 084/100] Evaluando LEAVER para EMP-IBM-1649 (susana.santana_1649@corp.local) ---
+[2026-11-05T03:55:18.078385]     [EMP] Empleado registrado: 65cdb2cd-27d1-47eb-bbd7-85c5009f2259
+[2026-11-05T03:55:18.141484]     [PREP] Ejecutado JOINER preparatorio para susana.santana_1649@corp.local
+[2026-11-05T03:55:18.201392]     [SUCCESS] LEAVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:18.201449] 
+--- [CASO 085/100] Evaluando LEAVER para EMP-IBM-0991 (pablo.campos_991@corp.local) ---
+[2026-11-05T03:55:18.217854]     [EMP] Empleado registrado: c6765978-b43b-48da-8ce4-2470a7e59e7c
+[2026-11-05T03:55:18.281007]     [PREP] Ejecutado JOINER preparatorio para pablo.campos_991@corp.local
+[2026-11-05T03:55:18.766381]     [SUCCESS] LEAVER en 0.457s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:18.766522] 
+--- [CASO 086/100] Evaluando LEAVER para EMP-IBM-0492 (adriana.figueroa_492@corp.local) ---
+[2026-11-05T03:55:18.798112]     [EMP] Empleado registrado: a16aff12-76fa-4559-a90d-05ac3fee5b3b
+[2026-11-05T03:55:18.895791]     [PREP] Ejecutado JOINER preparatorio para adriana.figueroa_492@corp.local
+[2026-11-05T03:55:18.952677]     [SUCCESS] LEAVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:18.952732] 
+--- [CASO 087/100] Evaluando LEAVER para EMP-IBM-0179 (ignacio.munoz_179@corp.local) ---
+[2026-11-05T03:55:18.968193]     [EMP] Empleado registrado: ba8b78e8-923b-49ea-8a36-64b7aa549557
+[2026-11-05T03:55:19.025638]     [PREP] Ejecutado JOINER preparatorio para ignacio.munoz_179@corp.local
+[2026-11-05T03:55:19.079563]     [SUCCESS] LEAVER en 0.036s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.079619] 
+--- [CASO 088/100] Evaluando LEAVER para EMP-IBM-1758 (carmen.pacheco_1758@corp.local) ---
+[2026-11-05T03:55:19.094809]     [EMP] Empleado registrado: 4c7ddabb-7450-4ab6-9486-06455c8e7d34
+[2026-11-05T03:55:19.151175]     [PREP] Ejecutado JOINER preparatorio para carmen.pacheco_1758@corp.local
+[2026-11-05T03:55:19.210905]     [SUCCESS] LEAVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.211013] 
+--- [CASO 089/100] Evaluando LEAVER para EMP-IBM-0785 (felipe.ortiz_785@corp.local) ---
+[2026-11-05T03:55:19.228188]     [EMP] Empleado registrado: 54844018-5bc0-4bb8-8e4d-58fc9c3745e1
+[2026-11-05T03:55:19.290532]     [PREP] Ejecutado JOINER preparatorio para felipe.ortiz_785@corp.local
+[2026-11-05T03:55:19.348988]     [SUCCESS] LEAVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.349046] 
+--- [CASO 090/100] Evaluando LEAVER para EMP-IBM-0161 (gloria.soto_161@corp.local) ---
+[2026-11-05T03:55:19.364935]     [EMP] Empleado registrado: fe361f8e-770c-4c76-a4b5-b9da5655027d
+[2026-11-05T03:55:19.428432]     [PREP] Ejecutado JOINER preparatorio para gloria.soto_161@corp.local
+[2026-11-05T03:55:19.490044]     [SUCCESS] LEAVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.490096] 
+--- [CASO 091/100] Evaluando LEAVER para EMP-IBM-1761 (carlos.mendoza_1761@corp.local) ---
+[2026-11-05T03:55:19.507514]     [EMP] Empleado registrado: 43057c42-88de-4638-a760-24121f186847
+[2026-11-05T03:55:19.568530]     [PREP] Ejecutado JOINER preparatorio para carlos.mendoza_1761@corp.local
+[2026-11-05T03:55:19.629425]     [SUCCESS] LEAVER en 0.041s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.629496] 
+--- [CASO 092/100] Evaluando LEAVER para EMP-IBM-1037 (mariana.silva_1037@corp.local) ---
+[2026-11-05T03:55:19.652565]     [EMP] Empleado registrado: 6bacef7a-1978-4cc8-81f8-9547a011a2f9
+[2026-11-05T03:55:19.721678]     [PREP] Ejecutado JOINER preparatorio para mariana.silva_1037@corp.local
+[2026-11-05T03:55:19.783343]     [SUCCESS] LEAVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:19.783403] 
+--- [CASO 093/100] Evaluando LEAVER para EMP-IBM-1165 (mateo.navarro_1165@corp.local) ---
+[2026-11-05T03:55:19.799834]     [EMP] Empleado registrado: bec98633-de86-4b2f-a359-927f462472e8
+[2026-11-05T03:55:19.858846]     [PREP] Ejecutado JOINER preparatorio para mateo.navarro_1165@corp.local
+[2026-11-05T03:55:20.002972]     [SUCCESS] LEAVER en 0.117s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.003031] 
+--- [CASO 094/100] Evaluando LEAVER para EMP-IBM-2032 (ana.gomez_2032@corp.local) ---
+[2026-11-05T03:55:20.028119]     [EMP] Empleado registrado: bc22a090-3527-43de-a9df-9bb563b4f631
+[2026-11-05T03:55:20.118434]     [PREP] Ejecutado JOINER preparatorio para ana.gomez_2032@corp.local
+[2026-11-05T03:55:20.176350]     [SUCCESS] LEAVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.176406] 
+--- [CASO 095/100] Evaluando LEAVER para EMP-IBM-0058 (jorge.torres_58@corp.local) ---
+[2026-11-05T03:55:20.192454]     [EMP] Empleado registrado: fed71d6b-0504-439c-8f84-3a71cae3a24b
+[2026-11-05T03:55:20.254859]     [PREP] Ejecutado JOINER preparatorio para jorge.torres_58@corp.local
+[2026-11-05T03:55:20.310876]     [SUCCESS] LEAVER en 0.037s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.310936] 
+--- [CASO 096/100] Evaluando LEAVER para EMP-IBM-1862 (lucia.morales_1862@corp.local) ---
+[2026-11-05T03:55:20.326946]     [EMP] Empleado registrado: d15ada28-f61b-463f-91cb-e5947705fa24
+[2026-11-05T03:55:20.388149]     [PREP] Ejecutado JOINER preparatorio para lucia.morales_1862@corp.local
+[2026-11-05T03:55:20.444272]     [SUCCESS] LEAVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.444328] 
+--- [CASO 097/100] Evaluando LEAVER para EMP-IBM-1457 (diego.vargas_1457@corp.local) ---
+[2026-11-05T03:55:20.460009]     [EMP] Empleado registrado: 5f4e4e2a-ee01-4bab-baeb-824530c14eb6
+[2026-11-05T03:55:20.521595]     [PREP] Ejecutado JOINER preparatorio para diego.vargas_1457@corp.local
+[2026-11-05T03:55:20.584249]     [SUCCESS] LEAVER en 0.042s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.584355] 
+--- [CASO 098/100] Evaluando LEAVER para EMP-IBM-0967 (valeria.castillo_967@corp.local) ---
+[2026-11-05T03:55:20.600223]     [EMP] Empleado registrado: 04b7c2b8-6348-434b-ae3f-c8b3a2c745d4
+[2026-11-05T03:55:20.659101]     [PREP] Ejecutado JOINER preparatorio para valeria.castillo_967@corp.local
+[2026-11-05T03:55:20.717012]     [SUCCESS] LEAVER en 0.040s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.717068] 
+--- [CASO 099/100] Evaluando LEAVER para EMP-IBM-0648 (fernando.flores_648@corp.local) ---
+[2026-11-05T03:55:20.732799]     [EMP] Empleado registrado: 6d00f1e1-e444-46f0-96a7-a702b353e8c4
+[2026-11-05T03:55:20.791665]     [PREP] Ejecutado JOINER preparatorio para fernando.flores_648@corp.local
+[2026-11-05T03:55:20.849002]     [SUCCESS] LEAVER en 0.039s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.849061] 
+--- [CASO 100/100] Evaluando LEAVER para EMP-IBM-0190 (camila.rojas_190@corp.local) ---
+[2026-11-05T03:55:20.864166]     [EMP] Empleado registrado: 187f4d75-6924-443c-aa9e-de7f1bb4b6b6
+[2026-11-05T03:55:20.922921]     [PREP] Ejecutado JOINER preparatorio para camila.rojas_190@corp.local
+[2026-11-05T03:55:20.980212]     [SUCCESS] LEAVER en 0.038s | Engine: INTERNAL_DIRECT | Pasos: 9 | Audit OK: True | IAM OK: True
+[2026-11-05T03:55:20.980265] 
+[5/6] Ejecutando evaluación experimental de IDEMPOTENCIA...
+[2026-11-05T03:55:20.991515]     [IDEMP] Evento c3ae1b98-60b6-4ae3-9bee-e9170a7fdccc (CORR-90E8A8D571AE): Orig=0.0598s | Retry=0.0061s | DupAcc=0 | DupEnt=0 | IdempOK=True
+[2026-11-05T03:55:20.999043]     [IDEMP] Evento ef8f3b52-4ca9-46db-bb5c-9553596b2f64 (CORR-2294F4640E99): Orig=0.0472s | Retry=0.0057s | DupAcc=0 | DupEnt=0 | IdempOK=True
+[2026-11-05T03:55:21.007069]     [IDEMP] Evento f9b84e1e-bc24-4adc-9bb2-c4e2b8f8ab6c (CORR-4699250B0CBA): Orig=0.0466s | Retry=0.0061s | DupAcc=0 | DupEnt=0 | IdempOK=True
+[2026-11-05T03:55:21.014957]     [IDEMP] Evento 8660267e-3e0e-4d6f-9166-01d16986b431 (CORR-3525671A1727): Orig=0.0439s | Retry=0.0056s | DupAcc=0 | DupEnt=0 | IdempOK=True
+[2026-11-05T03:55:21.022512]     [IDEMP] Evento 27e983d5-74ce-4fac-8936-102c00dee60f (CORR-B778A461CBCB): Orig=0.0430s | Retry=0.0056s | DupAcc=0 | DupEnt=0 | IdempOK=True
+[2026-11-05T03:55:21.022559] 
+[6/6] Ejecutando suite de PRUEBAS NEGATIVAS y resiliencia...
+[2026-11-05T03:55:21.022579]     [NEG-01] Evaluando fallo de conector IAM (MockIAMAdapter should_fail=True)...
+[2026-11-05T03:55:21.150128]              Resultado NEG-01: Status 200 | Incidente Creado: INC-CD362B42 | Handled: False
+[2026-11-05T03:55:21.150189]     [NEG-02] Evaluando intento de autoaprobación (Segregación de Funciones)...
+[2026-11-05T03:55:21.407101]              Resultado NEG-02: Status 403 | Detalle: {"detail":"Violación de Segregación de Funciones: No se permite la autoaprobació | Handled: True
+[2026-11-05T03:55:21.407192]     [NEG-03] Evaluando registro de colaborador duplicado (Conflicto DNI/Email)...
+[2026-11-05T03:55:21.410991]              Resultado NEG-03: Status 409 | Handled: True
+[2026-11-05T03:55:21.411024]     [NEG-04] Evaluando ejecución con UUID inexistente (404 Not Found)...
+[2026-11-05T03:55:21.414807]              Resultado NEG-04: Status 404 | Handled: True
+[2026-11-05T03:55:21.414862]     [NEG-05] Evaluando petición no autenticada a endpoint protegido...
+[2026-11-05T03:55:21.417122]              Resultado NEG-05: Status 401 | Handled: True
+[2026-11-05T03:55:21.417201]     [NEG-06] Evaluando doble LEAVER sobre colaborador ya desvinculado...
+[2026-11-05T03:55:21.473480]              Resultado NEG-06: Status 200 | Handled: True
+[2026-11-05T03:55:21.473579] 
+[EXPORTANDO ARTEFACTOS Y EVIDENCIAS CIENTÍFICAS]
+[2026-11-05T03:55:21.475024]   [OK] 05_resultados_experimentales.csv exportado (100 filas): C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\04_RESULTADOS_EXPERIMENTALES\05_resultados_experimentales.csv
+[2026-11-05T03:55:21.475619]   [OK] 05_idempotencia_metricas.json exportado: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\04_RESULTADOS_EXPERIMENTALES\05_idempotencia_metricas.json
+[2026-11-05T03:55:21.476196]   [OK] 05_pruebas_negativas.json exportado: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\04_RESULTADOS_EXPERIMENTALES\05_pruebas_negativas.json
+[2026-11-05T03:55:21.478797]   [OK] bitacora_auditoria_completa.json exportado: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\06_EVIDENCIAS_AUDITORIA\bitacora_auditoria_completa.json
+[2026-11-05T03:55:21.483362]   [OK] evidencias_verificacion_iam.json exportado: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\06_EVIDENCIAS_AUDITORIA\evidencias_verificacion_iam.json
+[2026-11-05T03:55:21.484416]   [OK] resumen_cumplimiento_controles.json exportado: C:\Users\WIND 11\Documents\Marck\Coding\CASO-14---JML-automatizado\INVESTIGACION_CASO14_VALIDADA\06_EVIDENCIAS_AUDITORIA\resumen_cumplimiento_controles.json
+[2026-11-05T03:55:21.484450] 
+=== CAMPAÑA EXPERIMENTAL VALIDADA CONCLUIDA CON ÉXITO ===

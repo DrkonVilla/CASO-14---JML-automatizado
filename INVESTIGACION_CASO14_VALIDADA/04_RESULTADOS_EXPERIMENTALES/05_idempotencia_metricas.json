@@ -1,0 +1,67 @@
+[
+  {
+    "correlation_id": "CORR-90E8A8D571AE",
+    "event_type": "JOINER",
+    "original_latency_s": 0.0598,
+    "retry_latency_s": 0.0061,
+    "latency_reduction_pct": 89.8,
+    "status_code": 200,
+    "accounts_before": 3,
+    "accounts_after": 3,
+    "duplicate_accounts_created": 0,
+    "duplicate_entitlements_created": 0,
+    "idempotency_verified": true
+  },
+  {
+    "correlation_id": "CORR-2294F4640E99",
+    "event_type": "JOINER",
+    "original_latency_s": 0.0472,
+    "retry_latency_s": 0.0057,
+    "latency_reduction_pct": 87.92,
+    "status_code": 200,
+    "accounts_before": 3,
+    "accounts_after": 3,
+    "duplicate_accounts_created": 0,
+    "duplicate_entitlements_created": 0,
+    "idempotency_verified": true
+  },
+  {
+    "correlation_id": "CORR-4699250B0CBA",
+    "event_type": "JOINER",
+    "original_latency_s": 0.0466,
+    "retry_latency_s": 0.0061,
+    "latency_reduction_pct": 86.91,
+    "status_code": 200,
+    "accounts_before": 3,
+    "accounts_after": 3,
+    "duplicate_accounts_created": 0,
+    "duplicate_entitlements_created": 0,
+    "idempotency_verified": true
+  },
+  {
+    "correlation_id": "CORR-3525671A1727",
+    "event_type": "JOINER",
+    "original_latency_s": 0.0439,
+    "retry_latency_s": 0.0056,
+    "latency_reduction_pct": 87.24,
+    "status_code": 200,
+    "accounts_before": 3,
+    "accounts_after": 3,
+    "duplicate_accounts_created": 0,
+    "duplicate_entitlements_created": 0,
+    "idempotency_verified": true
+  },
+  {
+    "correlation_id": "CORR-B778A461CBCB",
+    "event_type": "JOINER",
+    "original_latency_s": 0.043,
+    "retry_latency_s": 0.0056,
+    "latency_reduction_pct": 86.98,
+    "status_code": 200,
+    "accounts_before": 3,
+    "accounts_after": 3,
+    "duplicate_accounts_created": 0,
+    "duplicate_entitlements_created": 0,
+    "idempotency_verified": true
+  }
+]

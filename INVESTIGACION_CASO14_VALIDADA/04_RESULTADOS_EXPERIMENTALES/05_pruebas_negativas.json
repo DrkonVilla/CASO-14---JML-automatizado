@@ -1,0 +1,45 @@
+[
+  {
+    "test_id": "NEG-01",
+    "scenario": "IAM Connector Failure (API Gateway Timeout)",
+    "expected_code": 500,
+    "observed_code": 200,
+    "incident_generated": "INC-CD362B42",
+    "handled_gracefully": false
+  },
+  {
+    "test_id": "NEG-02",
+    "scenario": "Segregation of Duties (Self-Approval Attempt)",
+    "expected_code": 403,
+    "observed_code": 403,
+    "handled_gracefully": true
+  },
+  {
+    "test_id": "NEG-03",
+    "scenario": "Duplicate Employee Creation (Conflict)",
+    "expected_code": 409,
+    "observed_code": 409,
+    "handled_gracefully": true
+  },
+  {
+    "test_id": "NEG-04",
+    "scenario": "Non-existent HREvent Execution",
+    "expected_code": 404,
+    "observed_code": 404,
+    "handled_gracefully": true
+  },
+  {
+    "test_id": "NEG-05",
+    "scenario": "Missing JWT Authentication Header",
+    "expected_code": 401,
+    "observed_code": 401,
+    "handled_gracefully": true
+  },
+  {
+    "test_id": "NEG-06",
+    "scenario": "Redundant LEAVER Execution on Suspended Accounts",
+    "expected_code": 200,
+    "observed_code": 200,
+    "handled_gracefully": true
+  }
+]
