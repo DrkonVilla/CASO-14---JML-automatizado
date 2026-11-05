@@ -1,0 +1,32 @@
+{
+  "A.5.15_Access_Control": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "RBAC verificado en endpoints (401 sin token, 403 por falta de permisos)."
+  },
+  "A.5.16_Identity_Lifecycle": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "100 eventos procesados (40 JOINER, 30 MOVER, 30 LEAVER) con persistencia relacional íntegra."
+  },
+  "A.5.18_Access_Rights": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "Cálculo diferencial verificado en transiciones MOVER y suspensión total en bajas LEAVER."
+  },
+  "A.8.15_Logging": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "Trazabilidad forense punto a punto validada en tabla audit_logs mediante correlation_id."
+  },
+  "NIST_Zero_Trust_Continuous_Verification": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "Sondeo activo verify_account_status() confirmado antes de certificar estado final."
+  },
+  "Idempotencia_Resilience": {
+    "evaluated": true,
+    "compliance_pct": 100.0,
+    "evidence": "Cero cuentas y cero entitlements duplicados ante reintentos de red confirmados."
+  }
+}

@@ -1,0 +1,1402 @@
+[
+  {
+    "record_id": 1,
+    "correlation_id": "CORR-90E8A8D571AE",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "24776230-5f06-40c0-a945-12ed1cb9b226",
+      "operator_username": "admin",
+      "execution_id": "4d0b6b39-45f7-4aa3-8b55-224424587644",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:08.865711"
+    }
+  },
+  {
+    "record_id": 2,
+    "correlation_id": "CORR-2294F4640E99",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "7411f52f-3859-4b05-be02-8757811c09f5",
+      "operator_username": "admin",
+      "execution_id": "8deb28f7-1d50-44a3-aee8-7889a1e9ab7d",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:08.952614"
+    }
+  },
+  {
+    "record_id": 3,
+    "correlation_id": "CORR-4699250B0CBA",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "d698bc96-db05-4717-8b7a-0ea4184207ca",
+      "operator_username": "admin",
+      "execution_id": "2f902e37-a7eb-4dea-9a50-0618b2807211",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.035198"
+    }
+  },
+  {
+    "record_id": 4,
+    "correlation_id": "CORR-3525671A1727",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1c92aa53-dad4-4917-88b9-8abfc002e4a8",
+      "operator_username": "admin",
+      "execution_id": "be873c32-2e5f-4523-bcfe-c4da1eba3239",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.114437"
+    }
+  },
+  {
+    "record_id": 5,
+    "correlation_id": "CORR-B778A461CBCB",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "aa751564-ee44-4031-9e80-f6080ecf5a7a",
+      "operator_username": "admin",
+      "execution_id": "9013313b-366a-410f-97f8-efc5605e19bc",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.194269"
+    }
+  },
+  {
+    "record_id": 6,
+    "correlation_id": "CORR-00747FCACE0F",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "0b416ffb-7c11-49db-bb39-b99b262a8890",
+      "operator_username": "admin",
+      "execution_id": "684b1709-cfef-420a-93c6-9a37467afb9d",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.272670"
+    }
+  },
+  {
+    "record_id": 7,
+    "correlation_id": "CORR-26F4B6B95445",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "c06afd83-80b5-4982-b73a-d78c0ec794fa",
+      "operator_username": "admin",
+      "execution_id": "a4ec17bf-794a-4631-8973-8c91ec25336c",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.348234"
+    }
+  },
+  {
+    "record_id": 8,
+    "correlation_id": "CORR-998D534CFCE4",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "0809c60e-ffaa-469f-8b00-27d0419ff742",
+      "operator_username": "admin",
+      "execution_id": "59876724-3a4c-4bec-96ac-8a72de552b13",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.423740"
+    }
+  },
+  {
+    "record_id": 9,
+    "correlation_id": "CORR-4C63A6A0A84D",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "85b60002-d3c2-4dc8-b34e-34a4d5f0b5ec",
+      "operator_username": "admin",
+      "execution_id": "1f31b81f-0a97-4344-b650-f840ba3a3282",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.498295"
+    }
+  },
+  {
+    "record_id": 10,
+    "correlation_id": "CORR-E1B75A9A2CDD",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "bb7cc20f-37e6-45a9-bb3b-3006a4b3621c",
+      "operator_username": "admin",
+      "execution_id": "70b77f4b-959d-4b46-bf9c-fe804b9716a6",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.576521"
+    }
+  },
+  {
+    "record_id": 11,
+    "correlation_id": "CORR-6F840C9A2C28",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "87c84577-af6e-4df9-ad6a-185cfcd907ee",
+      "operator_username": "admin",
+      "execution_id": "fcecfb88-e3e7-4aae-ab21-8dd5e57d7347",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.656309"
+    }
+  },
+  {
+    "record_id": 12,
+    "correlation_id": "CORR-66DC62249FCC",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "fd86b7fe-e355-46b1-9436-10ee8c2757ee",
+      "operator_username": "admin",
+      "execution_id": "0e0333b8-db3f-47de-a854-356d4b4c30bf",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.730706"
+    }
+  },
+  {
+    "record_id": 13,
+    "correlation_id": "CORR-BED8DE9D2CD6",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "604e8001-9420-4159-b5f0-2232ef4efb17",
+      "operator_username": "admin",
+      "execution_id": "6f1f83b4-4c72-4cbe-a7c9-91d83b61599c",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.806807"
+    }
+  },
+  {
+    "record_id": 14,
+    "correlation_id": "CORR-C620B66D8726",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "0e288b01-c800-4259-b711-3c0df0c8ca87",
+      "operator_username": "admin",
+      "execution_id": "42f184be-5a74-422d-8619-32b492bae23d",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.893649"
+    }
+  },
+  {
+    "record_id": 15,
+    "correlation_id": "CORR-7E928D98FD78",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "5afcd4f7-c530-49ef-a0cf-63ff936a3214",
+      "operator_username": "admin",
+      "execution_id": "4a0cf26e-a5e9-4c14-a33a-8ad3d42cbffe",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:09.973887"
+    }
+  },
+  {
+    "record_id": 16,
+    "correlation_id": "CORR-188609CD336A",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "5aba418b-e086-4f84-bdc1-5cfc60cb0882",
+      "operator_username": "admin",
+      "execution_id": "229f098b-9fc2-42ea-87a2-ad9420acb838",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.055266"
+    }
+  },
+  {
+    "record_id": 17,
+    "correlation_id": "CORR-D780E77103E9",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "d52dc2fd-dbfa-40e1-b4c4-90eb9ccea52e",
+      "operator_username": "admin",
+      "execution_id": "c599f6df-39a3-43d6-809b-853a79ea8ddc",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.140445"
+    }
+  },
+  {
+    "record_id": 18,
+    "correlation_id": "CORR-57E995565622",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "ca53f95f-50b8-473d-84b5-53a75521c0fb",
+      "operator_username": "admin",
+      "execution_id": "3cf28027-5b06-4032-b58c-58dd937b8432",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.217184"
+    }
+  },
+  {
+    "record_id": 19,
+    "correlation_id": "CORR-F30331CB0982",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "69c68835-8065-4c5a-8aea-9232e6984cea",
+      "operator_username": "admin",
+      "execution_id": "8670de44-e4d4-4733-a129-a6fc29dd66c1",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.294423"
+    }
+  },
+  {
+    "record_id": 20,
+    "correlation_id": "CORR-F9FE64C1E3C5",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "4f1306be-4cf6-4a3f-aa85-70cfef4ab6bc",
+      "operator_username": "admin",
+      "execution_id": "3264a104-5f40-4de6-890d-eb848927a679",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.375249"
+    }
+  },
+  {
+    "record_id": 21,
+    "correlation_id": "CORR-7C981A8D8684",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "96e4d95f-f4f2-4aed-b571-cda42c4a882b",
+      "operator_username": "admin",
+      "execution_id": "f715f010-144b-47da-b5de-fd94a881d389",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.455246"
+    }
+  },
+  {
+    "record_id": 22,
+    "correlation_id": "CORR-AF54E444E5B3",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "5f420539-5046-4246-8593-b440534e07c5",
+      "operator_username": "admin",
+      "execution_id": "d3615612-419d-4fd8-8144-e7d41b01a0d5",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.537164"
+    }
+  },
+  {
+    "record_id": 23,
+    "correlation_id": "CORR-D56514CD8D7C",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "58b2a033-f531-4465-81e9-b7f96e5a9041",
+      "operator_username": "admin",
+      "execution_id": "8d919cd9-70e4-46e0-9036-a019c5a1474b",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.615857"
+    }
+  },
+  {
+    "record_id": 24,
+    "correlation_id": "CORR-A9819760A8E9",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "951ea062-b1a2-4541-a4e0-3db6755940ad",
+      "operator_username": "admin",
+      "execution_id": "35b045ef-9ce2-4356-9ff3-ad538ea25166",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.703109"
+    }
+  },
+  {
+    "record_id": 25,
+    "correlation_id": "CORR-E178B1597E39",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1a0da81e-42e8-4e29-9bef-6e97b4ba5a1f",
+      "operator_username": "admin",
+      "execution_id": "b28b8280-0d45-47b8-9ca7-5df750d95d6b",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.785110"
+    }
+  },
+  {
+    "record_id": 26,
+    "correlation_id": "CORR-F2191AF1A1AE",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "e70890d7-a07d-4bc0-a81b-bdab4efbe507",
+      "operator_username": "admin",
+      "execution_id": "bda14b2b-89e2-4e75-a7ba-e5c2fbec938a",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.863626"
+    }
+  },
+  {
+    "record_id": 27,
+    "correlation_id": "CORR-7CA82BB986F6",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "c363ffdc-bfc3-4032-96f9-a04c10ffa284",
+      "operator_username": "admin",
+      "execution_id": "ad0b9da6-2455-4bdd-8e02-db929edaadbb",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:10.942587"
+    }
+  },
+  {
+    "record_id": 28,
+    "correlation_id": "CORR-984325C5404A",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "53f99d56-9158-4b97-9f00-f47a43ed8f6d",
+      "operator_username": "admin",
+      "execution_id": "15f3fcdb-8f1d-44a4-a5c7-0d970227eb26",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.025671"
+    }
+  },
+  {
+    "record_id": 29,
+    "correlation_id": "CORR-E8FEB1ED6111",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3174b4c6-1103-49e0-bbfa-c9732b4ef187",
+      "operator_username": "admin",
+      "execution_id": "7969bcf4-045c-4ba0-ae6b-e365bc7e70f2",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.103310"
+    }
+  },
+  {
+    "record_id": 30,
+    "correlation_id": "CORR-2566A814F3F5",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "4a9301bb-cb81-4329-afb9-00c719862245",
+      "operator_username": "admin",
+      "execution_id": "2b3d1d83-b012-4533-8eaf-24bed0f7aaf2",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.190276"
+    }
+  },
+  {
+    "record_id": 31,
+    "correlation_id": "CORR-1A887D329BED",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "8f9bae68-5ac1-46d1-8093-a3f51d860bb0",
+      "operator_username": "admin",
+      "execution_id": "f4159979-b05f-4c7a-b97c-44cf4315155b",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.267709"
+    }
+  },
+  {
+    "record_id": 32,
+    "correlation_id": "CORR-C1195105887B",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "9f58d487-2ff3-4c54-9589-eb3a7f6888fe",
+      "operator_username": "admin",
+      "execution_id": "ae498837-a7de-4be4-9f31-c7b6708b91f9",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.345643"
+    }
+  },
+  {
+    "record_id": 33,
+    "correlation_id": "CORR-F1C82A06D495",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "924e3d96-6371-41dc-829c-4ff6654245f4",
+      "operator_username": "admin",
+      "execution_id": "1a96d6ad-126e-48e1-bd62-82c1474532ed",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.416563"
+    }
+  },
+  {
+    "record_id": 34,
+    "correlation_id": "CORR-E4E7E18A7A79",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a283356a-8fca-4c9e-a3e9-a169fbf894e5",
+      "operator_username": "admin",
+      "execution_id": "52df4bd0-c2d9-4641-a949-c4516fe0b8b9",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.492083"
+    }
+  },
+  {
+    "record_id": 35,
+    "correlation_id": "CORR-16E27C14CC71",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "b9c9e4c1-2dcc-45cc-946e-9e02cb68ea64",
+      "operator_username": "admin",
+      "execution_id": "91882f26-e033-4225-a80c-53ec1485ab2d",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.564752"
+    }
+  },
+  {
+    "record_id": 36,
+    "correlation_id": "CORR-4C256E427B1A",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1bfabfd6-3815-496e-bed7-f685dbad96f7",
+      "operator_username": "admin",
+      "execution_id": "7932be86-0320-4d4e-b761-ef7b8edd4b39",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.638701"
+    }
+  },
+  {
+    "record_id": 37,
+    "correlation_id": "CORR-12862639A261",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1cf905aa-5af6-4595-8189-a10ee6ccf190",
+      "operator_username": "admin",
+      "execution_id": "372b5cb5-b5f4-413e-93b6-d52743544a98",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.716849"
+    }
+  },
+  {
+    "record_id": 38,
+    "correlation_id": "CORR-0F1BC35D20B5",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "8933bdcc-96a9-4a0a-a823-49de447a02f1",
+      "operator_username": "admin",
+      "execution_id": "b2ee72ec-b4a5-4a66-812a-b6b94c5c4ac9",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.799527"
+    }
+  },
+  {
+    "record_id": 39,
+    "correlation_id": "CORR-97A35E3050C3",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "38b093b4-4c43-4af9-8c32-eccfc1eca806",
+      "operator_username": "admin",
+      "execution_id": "7f49fde9-93e1-4c02-bbb0-e3293d573395",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.883809"
+    }
+  },
+  {
+    "record_id": 40,
+    "correlation_id": "CORR-0FCC447CA419",
+    "event_type": "JOINER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "f97389b6-e6ad-47ae-9a00-4877710361e3",
+      "operator_username": "admin",
+      "execution_id": "b37b9fda-1042-44a1-9bf5-2911fb1b096c",
+      "step_count": 8,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:11.962990"
+    }
+  },
+  {
+    "record_id": 41,
+    "correlation_id": "CORR-5BE4271E93C4",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "6323c3f8-0772-4385-8689-4d31039de59f",
+      "operator_username": "admin",
+      "execution_id": "070b1f21-950e-4cfa-b7ea-e432e0430662",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:12.102846"
+    }
+  },
+  {
+    "record_id": 42,
+    "correlation_id": "CORR-0497C8B7ACFF",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "c833eef9-d724-4496-a700-0f8f6183070d",
+      "operator_username": "admin",
+      "execution_id": "cf654024-b888-45ba-9083-a9adcbad73f0",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:12.243611"
+    }
+  },
+  {
+    "record_id": 43,
+    "correlation_id": "CORR-A4635B14C52E",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "497d32cc-a0a5-45a6-8e2e-d8c98ed67257",
+      "operator_username": "admin",
+      "execution_id": "e6c93f00-7ee3-4148-b4db-63aec6d8f9dc",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:12.382090"
+    }
+  },
+  {
+    "record_id": 44,
+    "correlation_id": "CORR-985461BE2030",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3801b81a-eb9f-4264-82d7-438a6d97507b",
+      "operator_username": "admin",
+      "execution_id": "f1eba08b-ce71-44ee-b29e-f2ebddaf292e",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:12.516014"
+    }
+  },
+  {
+    "record_id": 45,
+    "correlation_id": "CORR-1748B165D708",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3390b0d3-5053-4225-89bc-b1db0c1c6673",
+      "operator_username": "admin",
+      "execution_id": "d8921ff5-4aa3-400e-8f83-57114194eaa1",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:12.646865"
+    }
+  },
+  {
+    "record_id": 46,
+    "correlation_id": "CORR-330C55BC79FF",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "85bfd2d8-edba-4f3d-af79-6a5c34faa48b",
+      "operator_username": "admin",
+      "execution_id": "faf3e391-645e-45ba-8239-8072eb1dcaf1",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:12.948280"
+    }
+  },
+  {
+    "record_id": 47,
+    "correlation_id": "CORR-2480D4AF64AE",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3aba6018-d43f-4e31-8100-61f8f42049a4",
+      "operator_username": "admin",
+      "execution_id": "bd11605b-5bb9-447d-a9b2-98070e90ead6",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:13.073098"
+    }
+  },
+  {
+    "record_id": 48,
+    "correlation_id": "CORR-BBF21B32EAE0",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "e43c61de-2105-40ac-a0aa-cdc3102756de",
+      "operator_username": "admin",
+      "execution_id": "a21dc467-2d78-4ec2-bdb5-16b2995e0025",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:13.198785"
+    }
+  },
+  {
+    "record_id": 49,
+    "correlation_id": "CORR-CE5418F209D4",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "f1608085-308d-429b-b7cb-ee558f7148e4",
+      "operator_username": "admin",
+      "execution_id": "7e92c7ad-a880-48f6-88e7-437ac647a7ae",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:13.323708"
+    }
+  },
+  {
+    "record_id": 50,
+    "correlation_id": "CORR-9A86F4CBAFFB",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "903039ac-c1a9-4592-b961-51158ee92767",
+      "operator_username": "admin",
+      "execution_id": "52f6a664-74a3-4ffc-acb9-27eed20cf43e",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:13.453906"
+    }
+  },
+  {
+    "record_id": 51,
+    "correlation_id": "CORR-6905D9A3D893",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1994c6c5-df7a-4e95-8b2b-b43a23fbdbe0",
+      "operator_username": "admin",
+      "execution_id": "856e962b-525e-4e17-8cb8-7c4c44619549",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:13.579294"
+    }
+  },
+  {
+    "record_id": 52,
+    "correlation_id": "CORR-F66E1C4301B9",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "aecaa048-84bd-4fe6-b97e-1a2a495b1889",
+      "operator_username": "admin",
+      "execution_id": "408a768b-56a6-417b-b570-40ab1c9a4739",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:13.714101"
+    }
+  },
+  {
+    "record_id": 53,
+    "correlation_id": "CORR-0F5DDA8D048D",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "553b0e23-100a-4ea1-9880-784f6ef75e08",
+      "operator_username": "admin",
+      "execution_id": "de9b0bf3-ab65-4e9b-8357-c67834a261ca",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:13.845983"
+    }
+  },
+  {
+    "record_id": 54,
+    "correlation_id": "CORR-235024D593FE",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a9aff7ee-cf79-41c0-b119-2aaa744e609e",
+      "operator_username": "admin",
+      "execution_id": "f4a00e4c-ea85-432b-a09c-a2e79a9780bb",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:13.981007"
+    }
+  },
+  {
+    "record_id": 55,
+    "correlation_id": "CORR-34820F950C11",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "bc57b800-d6b0-4355-81d0-62cc084b9344",
+      "operator_username": "admin",
+      "execution_id": "80d66835-bd9f-4d5f-844c-f869a186c253",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:14.125327"
+    }
+  },
+  {
+    "record_id": 56,
+    "correlation_id": "CORR-5A64CEC2141C",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "d114b0b9-9404-47e5-97fd-b0f3ac8ba809",
+      "operator_username": "admin",
+      "execution_id": "cba0a396-71d8-49f7-9ad7-f4b48529b398",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:14.282070"
+    }
+  },
+  {
+    "record_id": 57,
+    "correlation_id": "CORR-E88B120E47D1",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "08c02d48-e32c-4726-b6a5-d35b93f4b2e6",
+      "operator_username": "admin",
+      "execution_id": "5efeaaa2-77f3-45a2-b6ff-73530ff5e5b4",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:14.422957"
+    }
+  },
+  {
+    "record_id": 58,
+    "correlation_id": "CORR-27A954387920",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "7194ed27-b1bd-4236-8864-722a66f9e2e8",
+      "operator_username": "admin",
+      "execution_id": "f348e17f-ab54-4bb4-bc7c-6579e97651cd",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:14.563590"
+    }
+  },
+  {
+    "record_id": 59,
+    "correlation_id": "CORR-5E9F1387B17F",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3365d2a6-b362-46ee-89d2-bc6bacb1e49f",
+      "operator_username": "admin",
+      "execution_id": "e2ea3526-f405-4251-b875-b8dc5f047de2",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:14.713007"
+    }
+  },
+  {
+    "record_id": 60,
+    "correlation_id": "CORR-1A1E9E8E3C60",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "20627263-6d38-46c6-a253-e370f7fe09b6",
+      "operator_username": "admin",
+      "execution_id": "f144c9ee-1c02-4c31-91d9-6646a965739c",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:14.851999"
+    }
+  },
+  {
+    "record_id": 61,
+    "correlation_id": "CORR-BB3A893297B8",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "56d4726f-17b8-4e5a-b58e-73c6b95e6d28",
+      "operator_username": "admin",
+      "execution_id": "13ffee90-b714-49f0-ab7d-3701ed9eeabb",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:14.998343"
+    }
+  },
+  {
+    "record_id": 62,
+    "correlation_id": "CORR-724E3600F936",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "115911c1-4395-4b87-b867-308d8cbc3eeb",
+      "operator_username": "admin",
+      "execution_id": "d2959946-9e6f-4aa1-a846-5a985b74adef",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:15.152841"
+    }
+  },
+  {
+    "record_id": 63,
+    "correlation_id": "CORR-B2B31B8EE9E9",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "8801d512-e87e-4564-850d-928389ab7673",
+      "operator_username": "admin",
+      "execution_id": "9959b899-ab67-47e5-b4b0-8490592fcf50",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:15.288713"
+    }
+  },
+  {
+    "record_id": 64,
+    "correlation_id": "CORR-F050F1295BC6",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "b51f67d0-7a8d-490f-b362-54bef940140d",
+      "operator_username": "admin",
+      "execution_id": "eeca3f01-1221-4e98-95b0-2e70f37003cd",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:15.422549"
+    }
+  },
+  {
+    "record_id": 65,
+    "correlation_id": "CORR-47A57BA130FD",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "14f66f1c-0ff0-4fab-aefd-8bd782b07ecd",
+      "operator_username": "admin",
+      "execution_id": "cfac48c5-644a-4c3f-9c52-f85c76cc4f7e",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:15.566569"
+    }
+  },
+  {
+    "record_id": 66,
+    "correlation_id": "CORR-B0AE448FB7F1",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "e7080ed0-009a-4577-bb6a-5f148dff12e7",
+      "operator_username": "admin",
+      "execution_id": "5ac73139-97e1-41bf-a63a-004961a304ae",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:15.705272"
+    }
+  },
+  {
+    "record_id": 67,
+    "correlation_id": "CORR-561533651B70",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "e50b587e-5a5e-4b56-ae4d-fdf3ee40de44",
+      "operator_username": "admin",
+      "execution_id": "091fe109-1f15-4a7c-baa7-7bc21e4271e3",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:15.841001"
+    }
+  },
+  {
+    "record_id": 68,
+    "correlation_id": "CORR-F5591ABF3AE1",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "d77811c5-224c-4447-855a-5e4ccd760a88",
+      "operator_username": "admin",
+      "execution_id": "006f7a19-9dd2-4cec-853d-af129a4d7a6e",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:15.975669"
+    }
+  },
+  {
+    "record_id": 69,
+    "correlation_id": "CORR-49DA7B099743",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "97d01435-07bf-4e34-87a9-be02c1f82e76",
+      "operator_username": "admin",
+      "execution_id": "22401b96-bc8b-4e44-8b82-86ce58e58cdf",
+      "step_count": 5,
+      "provisioning_logs_count": 1,
+      "timestamp": "2026-11-05T03:55:16.109222"
+    }
+  },
+  {
+    "record_id": 70,
+    "correlation_id": "CORR-22687EE7855F",
+    "event_type": "MOVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "c3e060f9-58cb-4b59-b6d1-8f5032d49c44",
+      "operator_username": "admin",
+      "execution_id": "c3a7b496-987c-41aa-a2aa-4c523e18162b",
+      "step_count": 6,
+      "provisioning_logs_count": 2,
+      "timestamp": "2026-11-05T03:55:16.258664"
+    }
+  },
+  {
+    "record_id": 71,
+    "correlation_id": "CORR-5244831E5262",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "79de8c5e-7e4d-4653-8a26-82012eb923c5",
+      "operator_username": "admin",
+      "execution_id": "2bc02858-5699-4ff7-9321-8dde3db48957",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:16.396823"
+    }
+  },
+  {
+    "record_id": 72,
+    "correlation_id": "CORR-8C8D2045A43E",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "dee8a8c9-9dab-4492-b871-3d10431d61e1",
+      "operator_username": "admin",
+      "execution_id": "5c035f4b-7fcc-47cf-a7bc-bcea7cc4ac6f",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:16.536876"
+    }
+  },
+  {
+    "record_id": 73,
+    "correlation_id": "CORR-2C30B25E57F9",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "7f5377be-22bd-4cc0-85ab-5f9789a3461a",
+      "operator_username": "admin",
+      "execution_id": "d3895505-2432-4060-9d26-9dbc99086d35",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:16.681373"
+    }
+  },
+  {
+    "record_id": 74,
+    "correlation_id": "CORR-6CD7B161FCDF",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "5b6ab5aa-f5a5-49fc-9a93-64be90fb1807",
+      "operator_username": "admin",
+      "execution_id": "92dd2bdb-30aa-48a7-be15-0cfea05232ca",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:16.821357"
+    }
+  },
+  {
+    "record_id": 75,
+    "correlation_id": "CORR-4D8D2ECB708F",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "8eb8ae55-d2f5-4531-b8ce-feb2eb7e890f",
+      "operator_username": "admin",
+      "execution_id": "19590d4f-b732-4d54-bc0a-cb99ad601ca6",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:16.951362"
+    }
+  },
+  {
+    "record_id": 76,
+    "correlation_id": "CORR-57C0F48A9E45",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "09510cd4-3f9f-4471-9760-3512760fcb3e",
+      "operator_username": "admin",
+      "execution_id": "96f9cbf4-2030-4b90-8f07-eb46aa91ffa7",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.080331"
+    }
+  },
+  {
+    "record_id": 77,
+    "correlation_id": "CORR-14FAB884C70F",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "3f116e69-ec21-49eb-88d1-e1d2db76d9ab",
+      "operator_username": "admin",
+      "execution_id": "9eccd2e6-e8cf-465e-a7a3-74b7b3e21efa",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.209572"
+    }
+  },
+  {
+    "record_id": 78,
+    "correlation_id": "CORR-C4B70463E4EA",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "4a3eba63-778e-420a-8f59-2dd5078b2697",
+      "operator_username": "admin",
+      "execution_id": "0527f333-e41c-487e-87c6-1cdc90706669",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.350231"
+    }
+  },
+  {
+    "record_id": 79,
+    "correlation_id": "CORR-0BEF785BC409",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "b79e4bb5-d8f6-4074-b172-be1ae6f4c3d0",
+      "operator_username": "admin",
+      "execution_id": "5bcecb41-0d5a-4bd8-9710-61b6047a39a7",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.489827"
+    }
+  },
+  {
+    "record_id": 80,
+    "correlation_id": "CORR-474E89E0ED07",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a2c910f3-cd44-45b7-9027-4623b50638f7",
+      "operator_username": "admin",
+      "execution_id": "345311e6-1afd-4cc8-8fdc-e8f970422f93",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.627285"
+    }
+  },
+  {
+    "record_id": 81,
+    "correlation_id": "CORR-E9A050D06685",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "1809884a-699b-4155-9912-8aa3aa5a755d",
+      "operator_username": "admin",
+      "execution_id": "f266268c-9bd7-4412-82b4-df4f7d8e9e5c",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.770721"
+    }
+  },
+  {
+    "record_id": 82,
+    "correlation_id": "CORR-33313B715D8F",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "873e2383-288d-40a6-b32d-3c5edc5a9991",
+      "operator_username": "admin",
+      "execution_id": "136933ec-0915-4076-8288-db38c84db68e",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:17.911795"
+    }
+  },
+  {
+    "record_id": 83,
+    "correlation_id": "CORR-B86202A2E7F2",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "863530ed-c69a-433e-99c0-e1cefc49b450",
+      "operator_username": "admin",
+      "execution_id": "4e7ef130-46eb-4cfc-9d79-1731f746eea7",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:18.051691"
+    }
+  },
+  {
+    "record_id": 84,
+    "correlation_id": "CORR-0099C2DE8AB1",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "e477b707-abaf-4d9f-8bcf-1ed1f5f8b49b",
+      "operator_username": "admin",
+      "execution_id": "3fd8c64f-cb67-4f2a-9137-a1f231011ee9",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:18.192004"
+    }
+  },
+  {
+    "record_id": 85,
+    "correlation_id": "CORR-EEE7CD54FE82",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "64b93b86-7700-4fd9-b413-0e917e479a70",
+      "operator_username": "admin",
+      "execution_id": "efe1fa73-4698-4580-b43f-254dbc709159",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:18.728327"
+    }
+  },
+  {
+    "record_id": 86,
+    "correlation_id": "CORR-0F3601C68254",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "ad7947ad-ac95-49a5-bfe6-21d32f2eab14",
+      "operator_username": "admin",
+      "execution_id": "f37f3f9f-aee8-41a3-a6e1-0471d56a890f",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:18.943927"
+    }
+  },
+  {
+    "record_id": 87,
+    "correlation_id": "CORR-576CCFFFEDBC",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "40e91caf-fed2-4c31-85ae-ba53f31dbb5e",
+      "operator_username": "admin",
+      "execution_id": "b50d5a13-1d4d-4b6e-b400-fbf3b06a1d60",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.070973"
+    }
+  },
+  {
+    "record_id": 88,
+    "correlation_id": "CORR-BE589721F85D",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "4589be71-a05f-407a-9858-f2dfbe7c5bb1",
+      "operator_username": "admin",
+      "execution_id": "fb8d4c7f-ed9c-47b6-9573-391b82ceed2d",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.199960"
+    }
+  },
+  {
+    "record_id": 89,
+    "correlation_id": "CORR-AABF7E69F00E",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a94a66e7-ec00-448f-a8e4-6164e28db013",
+      "operator_username": "admin",
+      "execution_id": "f1e123bf-13d2-4e94-8b90-1b7b94816617",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.339728"
+    }
+  },
+  {
+    "record_id": 90,
+    "correlation_id": "CORR-E95F11D97697",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "700268ad-94c2-4139-8469-b744041647ee",
+      "operator_username": "admin",
+      "execution_id": "d30a92c3-5cbe-48ae-b3fb-ef5dfdfef88e",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.480303"
+    }
+  },
+  {
+    "record_id": 91,
+    "correlation_id": "CORR-407261DDC233",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "4ed7cd64-596b-4f2e-9c1b-1f17cbd16463",
+      "operator_username": "admin",
+      "execution_id": "b36640bd-5737-4e6f-81c0-6ec79d88f5e1",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.617302"
+    }
+  },
+  {
+    "record_id": 92,
+    "correlation_id": "CORR-5E18F231BA15",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "f1024c23-9e69-421e-b7fb-a025ecea48ea",
+      "operator_username": "admin",
+      "execution_id": "2ca3485f-9463-4d42-aae5-e4093abbb38e",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.774042"
+    }
+  },
+  {
+    "record_id": 93,
+    "correlation_id": "CORR-F9935486922D",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "0115fed4-6a3b-4b76-8897-fc07015554b2",
+      "operator_username": "admin",
+      "execution_id": "a11f230d-c7dd-4d8a-bf68-7ee21e170903",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:19.993071"
+    }
+  },
+  {
+    "record_id": 94,
+    "correlation_id": "CORR-F084C4D632DE",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "c0218803-8fd4-4d35-ad26-8a4f70ca19c4",
+      "operator_username": "admin",
+      "execution_id": "8188ec1b-a9bc-44fb-88da-7c5d98943272",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.167385"
+    }
+  },
+  {
+    "record_id": 95,
+    "correlation_id": "CORR-9B34A12C46BE",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a34425b6-861f-4f0f-9917-9ca4aa333f78",
+      "operator_username": "admin",
+      "execution_id": "77d95c83-39f0-40d3-84df-6eb3a75ce376",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.301695"
+    }
+  },
+  {
+    "record_id": 96,
+    "correlation_id": "CORR-F6D32EE12A9D",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "b1998224-db48-407d-8a41-21dc35f3df40",
+      "operator_username": "admin",
+      "execution_id": "fe6932c9-60d4-42ac-85a1-f9d12892d91a",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.435007"
+    }
+  },
+  {
+    "record_id": 97,
+    "correlation_id": "CORR-1487968B6527",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "ccd99acd-ba20-4d02-9e12-5af87b4e3c99",
+      "operator_username": "admin",
+      "execution_id": "53e4ba4a-a272-45a7-8880-c851a097f707",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.573708"
+    }
+  },
+  {
+    "record_id": 98,
+    "correlation_id": "CORR-BEC2F566CFF4",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "a9df5ff5-3e03-4e5c-84c6-a81633bd35ea",
+      "operator_username": "admin",
+      "execution_id": "7690db0d-5cc9-4c26-846c-a49b29259172",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.708052"
+    }
+  },
+  {
+    "record_id": 99,
+    "correlation_id": "CORR-A59A603CE8B9",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "561fbc41-9565-4a2b-bb20-cdbfe212fc34",
+      "operator_username": "admin",
+      "execution_id": "3ddb44d5-eade-4872-96cc-6bfc6a6e7f7f",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.839667"
+    }
+  },
+  {
+    "record_id": 100,
+    "correlation_id": "CORR-C05407D4A0B4",
+    "event_type": "LEAVER",
+    "verification": {
+      "is_complete": true,
+      "audit_log_id": "34b02e2f-b738-4fbd-bd41-ced8870dc453",
+      "operator_username": "admin",
+      "execution_id": "37d3b4c1-eb50-4076-9a99-89430afa7637",
+      "step_count": 9,
+      "provisioning_logs_count": 3,
+      "timestamp": "2026-11-05T03:55:20.971172"
+    }
+  }
+]

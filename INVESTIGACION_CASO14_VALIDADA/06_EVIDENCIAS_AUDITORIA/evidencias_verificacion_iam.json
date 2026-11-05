@@ -1,0 +1,3872 @@
+[
+  {
+    "record_id": 1,
+    "email": "carlos.mendoza_560@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 2,
+    "email": "mariana.silva_894@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 3,
+    "email": "mateo.navarro_1355@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 4,
+    "email": "ana.gomez_80@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 5,
+    "email": "jorge.torres_1642@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 6,
+    "email": "lucia.morales_1934@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 7,
+    "email": "diego.vargas_797@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 8,
+    "email": "valeria.castillo_1362@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 9,
+    "email": "fernando.flores_403@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 10,
+    "email": "camila.rojas_74@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 11,
+    "email": "gabriel.paredes_1940@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 12,
+    "email": "daniela.salazar_1206@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 13,
+    "email": "alejandro.cardenas_1018@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 14,
+    "email": "paula.herrera_1630@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 15,
+    "email": "ricardo.medina_725@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 16,
+    "email": "elena.rios_621@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 17,
+    "email": "hugo.aguilar_183@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 18,
+    "email": "rosa.vega_120@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 19,
+    "email": "esteban.pena_314@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 20,
+    "email": "lorena.bravo_716@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 21,
+    "email": "javier.cruz_1633@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 22,
+    "email": "beatriz.guzman_1970@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 23,
+    "email": "rodrigo.delgado_2054@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 24,
+    "email": "susana.santana_2049@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 25,
+    "email": "pablo.campos_323@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 26,
+    "email": "adriana.figueroa_880@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 27,
+    "email": "ignacio.munoz_1911@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 28,
+    "email": "carmen.pacheco_1259@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 29,
+    "email": "felipe.ortiz_1369@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 30,
+    "email": "gloria.soto_207@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 31,
+    "email": "carlos.mendoza_1865@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 32,
+    "email": "mariana.silva_2024@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 33,
+    "email": "mateo.navarro_1204@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 34,
+    "email": "ana.gomez_1829@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 35,
+    "email": "jorge.torres_679@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 36,
+    "email": "lucia.morales_380@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 37,
+    "email": "diego.vargas_710@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 38,
+    "email": "valeria.castillo_470@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 39,
+    "email": "fernando.flores_1680@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 40,
+    "email": "camila.rojas_362@corp.local",
+    "event_type": "JOINER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_accounts_active": 3,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 41,
+    "email": "gabriel.paredes_1012@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 42,
+    "email": "daniela.salazar_1161@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 43,
+    "email": "alejandro.cardenas_728@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 44,
+    "email": "paula.herrera_618@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 45,
+    "email": "ricardo.medina_845@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 46,
+    "email": "elena.rios_1119@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 47,
+    "email": "hugo.aguilar_2008@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 48,
+    "email": "rosa.vega_412@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 49,
+    "email": "esteban.pena_868@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 50,
+    "email": "lorena.bravo_1622@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 51,
+    "email": "javier.cruz_1428@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 52,
+    "email": "beatriz.guzman_238@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 53,
+    "email": "rodrigo.delgado_1212@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 54,
+    "email": "susana.santana_1094@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 55,
+    "email": "pablo.campos_271@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 56,
+    "email": "adriana.figueroa_1985@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 57,
+    "email": "ignacio.munoz_793@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 58,
+    "email": "carmen.pacheco_353@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 59,
+    "email": "felipe.ortiz_1989@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 60,
+    "email": "gloria.soto_534@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 61,
+    "email": "carlos.mendoza_2053@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 62,
+    "email": "mariana.silva_444@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 63,
+    "email": "mateo.navarro_562@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 64,
+    "email": "ana.gomez_1736@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 65,
+    "email": "jorge.torres_2010@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 66,
+    "email": "lucia.morales_857@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 67,
+    "email": "diego.vargas_1931@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 68,
+    "email": "valeria.castillo_1304@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users",
+            "AD-Finance-Sensitive-Share"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 69,
+    "email": "fernando.flores_1539@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 0,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 70,
+    "email": "camila.rojas_351@corp.local",
+    "event_type": "MOVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": true
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": true
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "ACTIVE",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": true
+        }
+      },
+      "db_revoked_entitlements": 1,
+      "db_active_entitlements": 4,
+      "unauthorized_residual_privileges": 0,
+      "revocation_rate_pct": null
+    }
+  },
+  {
+    "record_id": 71,
+    "email": "gabriel.paredes_1004@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 72,
+    "email": "daniela.salazar_133@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 73,
+    "email": "alejandro.cardenas_1797@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 74,
+    "email": "paula.herrera_1079@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 75,
+    "email": "ricardo.medina_42@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 76,
+    "email": "elena.rios_1433@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 77,
+    "email": "hugo.aguilar_55@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 78,
+    "email": "rosa.vega_1876@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 79,
+    "email": "esteban.pena_986@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 80,
+    "email": "lorena.bravo_1869@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 81,
+    "email": "javier.cruz_1522@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 82,
+    "email": "beatriz.guzman_1127@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 83,
+    "email": "rodrigo.delgado_282@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees",
+            "GW-Security-Team-Auditors"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 84,
+    "email": "susana.santana_1649@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 85,
+    "email": "pablo.campos_991@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 86,
+    "email": "adriana.figueroa_492@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 87,
+    "email": "ignacio.munoz_179@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 88,
+    "email": "carmen.pacheco_1758@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 89,
+    "email": "felipe.ortiz_785@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 90,
+    "email": "gloria.soto_161@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 91,
+    "email": "carlos.mendoza_1761@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 92,
+    "email": "mariana.silva_1037@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 93,
+    "email": "mateo.navarro_1165@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 94,
+    "email": "ana.gomez_2032@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 95,
+    "email": "jorge.torres_58@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 96,
+    "email": "lucia.morales_1862@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 97,
+    "email": "diego.vargas_1457@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 98,
+    "email": "valeria.castillo_967@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 99,
+    "email": "fernando.flores_648@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  },
+  {
+    "record_id": 100,
+    "email": "camila.rojas_190@corp.local",
+    "event_type": "LEAVER",
+    "verification": {
+      "post_verification_ok": true,
+      "details": {
+        "Microsoft Entra ID / M365": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "Licencia M365 E5",
+            "Grupo SG-Developers-All"
+          ],
+          "sessions_active": false
+        },
+        "Active Directory On-Premises": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "AD-VPN-Users"
+          ],
+          "sessions_active": false
+        },
+        "Google Workspace Enterprise": {
+          "exists": true,
+          "status": "SUSPENDED",
+          "groups": [
+            "GW-All-Employees"
+          ],
+          "sessions_active": false
+        }
+      },
+      "total_accounts": 3,
+      "disabled_accounts_count": 3,
+      "accounts_disabled_rate_pct": 100.0,
+      "total_accesses_requiring_revocation": 6,
+      "verified_revoked_accesses": 6,
+      "revocation_rate_pct": 100.0,
+      "unauthorized_residual_privileges": 0
+    }
+  }
+]

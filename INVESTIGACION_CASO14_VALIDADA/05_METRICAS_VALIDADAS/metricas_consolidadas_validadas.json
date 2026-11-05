@@ -1,0 +1,144 @@
+{
+  "metadatos_estudio": {
+    "plataforma": "JML Security Automation (Caso 14)",
+    "benchmark_dataset": "IBM HR Analytics Employee Attrition & Performance",
+    "tamano_muestra_total_N": 100,
+    "distribucion_escenarios": {
+      "JOINER": 40,
+      "MOVER": 30,
+      "LEAVER": 30
+    },
+    "motor_ejecucion_dominante": "INTERNAL_DIRECT (FastAPI ASGI Engine)",
+    "entorno_conectores": "MockIAMAdapter (Entra ID, AD, Google Workspace)",
+    "fecha_calculo": "2026-11-05T03:57:08.843261"
+  },
+  "A_RESULTADOS_OBSERVADOS": {
+    "total_eventos_procesados": 100,
+    "eventos_exitosos_terminales": 100,
+    "eventos_fallidos": 0,
+    "tasa_exito_observada_pct": 100.0,
+    "cobertura_auditoria_verificada_pct": 100.0,
+    "verificacion_zero_trust_confirmada_pct": 100.0,
+    "permisos_otorgados_totales": {
+      "JOINER": 138,
+      "MOVER": 30,
+      "LEAVER": 0
+    },
+    "permisos_revocados_totales": {
+      "JOINER": 0,
+      "MOVER": 16,
+      "LEAVER": 0
+    },
+    "tasa_revocacion_efectiva_leaver_pct": 100.0,
+    "tasa_inhabilitacion_cuentas_leaver_pct": 100.0,
+    "cuentas_residuales_detectadas": 0,
+    "permisos_residuales_detectados": 0
+  },
+  "B_RESULTADOS_DERIVADOS": {
+    "estadistica_latencias_segundos": {
+      "global": {
+        "n": 100,
+        "mean": 0.0464,
+        "std": 0.0423,
+        "se": 0.0042,
+        "min": 0.0331,
+        "max": 0.4566,
+        "p25": 0.0386,
+        "p50_median": 0.0415,
+        "p75": 0.0438,
+        "iqr": 0.0052,
+        "p95": 0.0484,
+        "p99": 0.1205,
+        "ci_95": [
+          0.0381,
+          0.0547
+        ]
+      },
+      "joiner": {
+        "n": 40,
+        "mean": 0.0447,
+        "std": 0.0034,
+        "se": 0.0005,
+        "min": 0.0401,
+        "max": 0.0598,
+        "p25": 0.0429,
+        "p50_median": 0.044,
+        "p75": 0.0457,
+        "iqr": 0.0028,
+        "p95": 0.0495,
+        "p99": 0.0563,
+        "ci_95": [
+          0.0436,
+          0.0457
+        ]
+      },
+      "mover": {
+        "n": 30,
+        "mean": 0.0386,
+        "std": 0.0029,
+        "se": 0.0005,
+        "min": 0.0331,
+        "max": 0.0475,
+        "p25": 0.0367,
+        "p50_median": 0.0383,
+        "p75": 0.0399,
+        "iqr": 0.0032,
+        "p95": 0.0427,
+        "p99": 0.0461,
+        "ci_95": [
+          0.0376,
+          0.0397
+        ]
+      },
+      "leaver": {
+        "n": 30,
+        "mean": 0.0563,
+        "std": 0.0769,
+        "se": 0.014,
+        "min": 0.0362,
+        "max": 0.4566,
+        "p25": 0.0384,
+        "p50_median": 0.0401,
+        "p75": 0.0417,
+        "iqr": 0.0033,
+        "p95": 0.0839,
+        "p99": 0.3581,
+        "ci_95": [
+          0.0288,
+          0.0839
+        ]
+      }
+    },
+    "evaluacion_idempotencia": {
+      "casos_evaluados": 5,
+      "latencia_media_original_s": 0.0481,
+      "latencia_media_reintento_s": 0.0058,
+      "reduccion_latencia_pct": 87.9,
+      "cuentas_duplicadas_generadas": 0,
+      "entitlements_duplicados_generados": 0,
+      "tasa_idempotencia_efectiva_pct": 100.0
+    },
+    "resiliencia_pruebas_negativas": {
+      "casos_evaluados": 6,
+      "casos_gestionados_adecuadamente": 5,
+      "tasa_resiliencia_pct": 83.33
+    }
+  },
+  "C_ESCENARIOS_SIMULADOS": {
+    "descripcion": "Entorno controlado con MockIAMAdapter emulando respuestas de Microsoft Graph, LDAP Active Directory y Google Workspace Directory API.",
+    "supuestos_tecnicos": [
+      "Persistencia de estado en base de datos transaccional con soporte ACID.",
+      "Validación activa verify_account_status() antes de emisión de estado terminal.",
+      "Desacoplamiento entre orquestador y adaptadores de identidad."
+    ]
+  },
+  "D_SUPUESTOS_DE_COMPARACION": {
+    "descripcion": "Referencias operativas de mesa de ayuda tradicional IT tomadas de la literatura de la industria (Gartner / Ponemon Institute).",
+    "advertencia_metodologica": "Estos tiempos NO fueron medidos en el banco de pruebas experimental y constituyen baselines hipotéticos de comparación.",
+    "baselines_industria_horas": {
+      "JOINER_SLA_manual_horas": 8.0,
+      "MOVER_SLA_manual_horas": 24.0,
+      "LEAVER_SLA_manual_horas": 4.0
+    }
+  }
+}
