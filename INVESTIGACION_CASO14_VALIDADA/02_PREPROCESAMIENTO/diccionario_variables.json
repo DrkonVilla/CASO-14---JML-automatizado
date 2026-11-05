@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "dataset_title": "Dataset Experimental JML (Joiner-Mover-Leaver) Validado",
+    "base_benchmark": "IBM HR Analytics Employee Attrition & Performance",
+    "sha256": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
+    "total_records": 100
+  },
+  "variables": [
+    {
+      "name": "record_id",
+      "type": "Integer",
+      "category": "Identificador",
+      "description": "Índice correlativo secuencial del experimento (1 a 100)."
+    },
+    {
+      "name": "experimental_scenario_id",
+      "type": "String",
+      "category": "Identificador",
+      "description": "Código unívoco del escenario de prueba (SCEN-JOINER-xxx)."
+    },
+    {
+      "name": "event_type",
+      "type": "Categorical",
+      "category": "Diseño Experimental",
+      "values": [
+        "JOINER",
+        "MOVER",
+        "LEAVER"
+      ],
+      "description": "Fase del ciclo de vida IAM evaluada."
+    },
+    {
+      "name": "is_simulated_scenario",
+      "type": "Boolean",
+      "category": "Metodología",
+      "description": "Declara expresamente si el evento es un escenario experimental simulado."
+    },
+    {
+      "name": "effective_date",
+      "type": "Date (ISO 8601)",
+      "category": "Diseño Experimental",
+      "description": "Fecha efectiva de aplicación de la directiva de provisión."
+    },
+    {
+      "name": "employee_number",
+      "type": "String",
+      "category": "Identidad Pseudonimizada",
+      "description": "Identificador corporativo normalizado (EMP-IBM-xxxx)."
+    },
+    {
+      "name": "first_name",
+      "type": "String",
+      "category": "Identidad Pseudonimizada",
+      "description": "Nombre de pila asignado determinísticamente."
+    },
+    {
+      "name": "last_name",
+      "type": "String",
+      "category": "Identidad Pseudonimizada",
+      "description": "Apellido asignado determinísticamente."
+    },
+    {
+      "name": "email",
+      "type": "String (RFC 5322)",
+      "category": "Identidad Pseudonimizada",
+      "description": "Cuenta de correo corporativo para aprovisionamiento IAM."
+    },
+    {
+      "name": "national_id",
+      "type": "String",
+      "category": "Identidad Pseudonimizada",
+      "description": "Documento nacional de identidad generado para la prueba."
+    },
+    {
+      "name": "current_department",
+      "type": "String",
+      "category": "Catálogo JML",
+      "description": "Departamento funcional actual del colaborador."
+    },
+    {
+      "name": "current_position",
+      "type": "String",
+      "category": "Catálogo JML",
+      "description": "Cargo actual con matriz de entitlements asociada."
+    },
+    {
+      "name": "target_department",
+      "type": "String",
+      "category": "Catálogo JML (Mover)",
+      "description": "Departamento destino para eventos MOVER."
+    },
+    {
+      "name": "target_position",
+      "type": "String",
+      "category": "Catálogo JML (Mover)",
+      "description": "Puesto objetivo para el cálculo diferencial de permisos."
+    },
+    {
+      "name": "original_employee_number",
+      "type": "Integer",
+      "category": "Dato Original Auténtico",
+      "description": "EmployeeNumber original del dataset IBM HR."
+    },
+    {
+      "name": "original_age",
+      "type": "Integer",
+      "category": "Dato Original Auténtico",
+      "description": "Edad empírica registrada en IBM HR."
+    },
+    {
+      "name": "original_gender",
+      "type": "String",
+      "category": "Dato Original Auténtico",
+      "description": "Género registrado en el benchmark IBM."
+    },
+    {
+      "name": "original_department",
+      "type": "String",
+      "category": "Dato Original Auténtico",
+      "description": "Departamento original registrado por IBM Watson."
+    },
+    {
+      "name": "original_job_role",
+      "type": "String",
+      "category": "Dato Original Auténtico",
+      "description": "Cargo original en el dataset público IBM HR."
+    },
+    {
+      "name": "original_attrition",
+      "type": "String",
+      "category": "Dato Original Auténtico",
+      "values": [
+        "Yes",
+        "No"
+      ],
+      "description": "Variable objetivo de atrición original en IBM HR."
+    },
+    {
+      "name": "original_years_at_company",
+      "type": "Integer",
+      "category": "Dato Original Auténtico",
+      "description": "Años de servicio en la organización según IBM HR."
+    },
+    {
+      "name": "original_years_in_current_role",
+      "type": "Integer",
+      "category": "Dato Original Auténtico",
+      "description": "Años en el puesto actual según IBM HR."
+    },
+    {
+      "name": "original_monthly_income",
+      "type": "Integer (USD)",
+      "category": "Dato Original Auténtico",
+      "description": "Ingreso mensual registrado en el dataset IBM."
+    },
+    {
+      "name": "original_total_working_years",
+      "type": "Integer",
+      "category": "Dato Original Auténtico",
+      "description": "Años acumulados de experiencia laboral total."
+    },
+    {
+      "name": "original_education_field",
+      "type": "String",
+      "category": "Dato Original Auténtico",
+      "description": "Área de formación académica en el benchmark IBM."
+    },
+    {
+      "name": "original_job_satisfaction",
+      "type": "Integer (1-4)",
+      "category": "Dato Original Auténtico",
+      "description": "Nivel de satisfacción laboral (escala Likert)."
+    },
+    {
+      "name": "original_environment_satisfaction",
+      "type": "Integer (1-4)",
+      "category": "Dato Original Auténtico",
+      "description": "Satisfacción con el entorno de trabajo (Likert)."
+    }
+  ]
+}

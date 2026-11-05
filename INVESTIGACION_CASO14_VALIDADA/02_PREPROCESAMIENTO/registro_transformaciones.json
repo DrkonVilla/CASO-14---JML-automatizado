@@ -1,0 +1,47 @@
+{
+  "dataset_name": "IBM HR Analytics Employee Attrition & Performance Dataset",
+  "source_file": "WA_Fn-UseC_-HR-Employee-Attrition.csv",
+  "sha256_hash": "a5c31e38bd7fafc9bc333884eb181b06b41b8e5e488e8f7ccb27199fb3be7659",
+  "source_rows": 1470,
+  "selected_sample_size": 100,
+  "random_seed": 42,
+  "sampling_distribution": {
+    "JOINER": {
+      "count": 40,
+      "source_attrition_filter": "No",
+      "scenario_type": "Simulated initial hire"
+    },
+    "MOVER": {
+      "count": 30,
+      "source_attrition_filter": "No",
+      "scenario_type": "Simulated role transition with differential RBAC delta"
+    },
+    "LEAVER": {
+      "count": 30,
+      "source_attrition_filter": "Yes",
+      "scenario_type": "Empirical attrition termination scenario"
+    }
+  },
+  "pseudonymization": {
+    "technique": "Deterministic mapping from EmployeeNumber to RFC 5322 corporate email",
+    "first_names_count": 30,
+    "last_names_count": 30
+  },
+  "catalog_mapping": {
+    "departments_mapped": [
+      "Tecnología e Información",
+      "Ciberseguridad y Riesgos",
+      "Recursos Humanos",
+      "Finanzas y Contabilidad",
+      "Operaciones Comerciales"
+    ],
+    "positions_mapped": [
+      "Ingeniero de Software Senior",
+      "Administrador de Sistemas Cloud",
+      "Analista de Ciberseguridad",
+      "Analista de Nómina y Selección",
+      "Contador General",
+      "Líder de Operaciones Comerciales"
+    ]
+  }
+}
