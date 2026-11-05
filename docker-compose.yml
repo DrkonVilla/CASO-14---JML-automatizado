@@ -1,0 +1,123 @@
+services:
+  # ---------------------------------------------------------
+  # 1. Base de Datos Transaccional y de Auditoría (PostgreSQL)
+  # ---------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: jml_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jmldb}
+      POSTGRES_USER: ${POSTGRES_USER:-jml_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jml_secure_password_2026}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jml_admin} -d ${POSTGRES_DB:-jmldb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - jml_network
+
+  # ---------------------------------------------------------
+  # 2. Backend API REST & Motor JML (FastAPI + Python 3.12)
+  # ---------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jml_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-jml_admin}:${POSTGRES_PASSWORD:-jml_secure_password_2026}@postgres:5432/${POSTGRES_DB:-jmldb}
+      JWT_SECRET: ${JWT_SECRET:-jml-enterprise-jwt-super-secret-key-32-bytes!}
+      ENVIRONMENT: production
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000,http://localhost:3001,http://frontend:80
+      IAM_SIMULATOR_MODE: ${IAM_SIMULATOR_MODE:-false}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+      AD_SERVER: ${AD_SERVER:-}
+      AD_BIND_DN: ${AD_BIND_DN:-}
+      AD_BIND_PASSWORD: ${AD_BIND_PASSWORD:-}
+      AD_BASE_DN: ${AD_BASE_DN:-}
+      GOOGLE_WORKSPACE_CUSTOMER_ID: ${GOOGLE_WORKSPACE_CUSTOMER_ID:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - jml_network
+
+  # ---------------------------------------------------------
+  # 3. Motor de Automatización & Orquestación de Flujos (n8n)
+  # ---------------------------------------------------------
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: jml_n8n
+    restart: unless-stopped
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD:-admin12345}
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - BACKEND_API_URL=http://backend:8000
+      - JML_WEBHOOK_SECRET=${JML_WEBHOOK_SECRET:-jml-super-secure-webhook-secret-2026}
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - N8N_LOG_LEVEL=debug
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=${POSTGRES_DB:-jmldb}
+      - DB_POSTGRESDB_USER=${POSTGRES_USER:-jml_admin}
+      - DB_POSTGRESDB_PASSWORD=${POSTGRES_PASSWORD:-jml_secure_password_2026}
+      - DB_POSTGRESDB_SCHEMA=n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - jml_network
+
+  # ---------------------------------------------------------
+  # 4. Portal Web Frontend (React + Vite + Nginx)
+  # ---------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: jml_frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3001}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - jml_network
+
+volumes:
+  postgres_data:
+  n8n_data:
+
+networks:
+  jml_network:
+    driver: bridge
+

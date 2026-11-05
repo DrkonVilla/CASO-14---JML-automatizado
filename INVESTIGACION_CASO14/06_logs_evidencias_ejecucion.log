@@ -1,0 +1,474 @@
+[2026-11-05T02:32:15.817572] === INICIO DE LA CAMPAÑA EXPERIMENTAL JML CASO 14 ===
+[2026-11-05T02:32:16.328902] [AUTH] Sesión autenticada con éxito para el operador de seguridad (JWT HS256).
+[2026-11-05T02:32:16.414563] [DATASET] Cargados 100 registros empíricos del benchmark IBM HR.
+[2026-11-05T02:32:16.414563] 
+--- [CASO 001/100] Evaluando JOINER para EMP-IBM-0001 (carlos.mendoza_1@corp.local) ---
+[2026-11-05T02:32:16.601164]     [EMP] Empleado preexistente recuperado: 1163c719-825f-4fd8-a23d-5ba27baf13a2
+[2026-11-05T02:32:17.132204]     [SUCCESS] JOINER completado en 0.459s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-1A9D58C08045
+[2026-11-05T02:32:17.132204] 
+--- [CASO 002/100] Evaluando JOINER para EMP-IBM-0002 (mariana.silva_2@corp.local) ---
+[2026-11-05T02:32:17.171808]     [EMP] Empleado preexistente recuperado: 397393dd-df22-40cf-9040-2dd88829e9a1
+[2026-11-05T02:32:17.569769]     [SUCCESS] JOINER completado en 0.328s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-6C1D6EE29A8F
+[2026-11-05T02:32:17.569769] 
+--- [CASO 003/100] Evaluando JOINER para EMP-IBM-0003 (mateo.navarro_3@corp.local) ---
+[2026-11-05T02:32:17.597392]     [EMP] Empleado preexistente recuperado: af503e3e-49b7-4a3d-ae49-e15c4c4fad4f
+[2026-11-05T02:32:18.042377]     [SUCCESS] JOINER completado en 0.380s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-EF1F39014FD6
+[2026-11-05T02:32:18.043387] 
+--- [CASO 004/100] Evaluando JOINER para EMP-IBM-0004 (ana.gomez_4@corp.local) ---
+[2026-11-05T02:32:18.109182]     [EMP] Empleado registrado: 84df230c-1bca-4daf-a40c-54615b43883c
+[2026-11-05T02:32:18.585552]     [SUCCESS] JOINER completado en 0.412s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-99C94ABDEABF
+[2026-11-05T02:32:18.585552] 
+--- [CASO 005/100] Evaluando JOINER para EMP-IBM-0005 (jorge.torres_5@corp.local) ---
+[2026-11-05T02:32:18.612969]     [EMP] Empleado preexistente recuperado: 29f6407a-d0ac-461e-9649-4cc78bf618d0
+[2026-11-05T02:32:18.900594]     [SUCCESS] JOINER completado en 0.224s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-7603AF694FB5
+[2026-11-05T02:32:18.900594] 
+--- [CASO 006/100] Evaluando JOINER para EMP-IBM-0006 (lucia.morales_6@corp.local) ---
+[2026-11-05T02:32:18.936587]     [EMP] Empleado registrado: 5b6d6d00-d6c4-4463-8db1-b7b149d254a2
+[2026-11-05T02:32:19.397182]     [SUCCESS] JOINER completado en 0.379s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-A0C65400EE2B
+[2026-11-05T02:32:19.397182] 
+--- [CASO 007/100] Evaluando JOINER para EMP-IBM-0007 (diego.vargas_7@corp.local) ---
+[2026-11-05T02:32:19.427779]     [EMP] Empleado preexistente recuperado: a7ed286b-6e75-42e0-ab02-d06c5e9877ea
+[2026-11-05T02:32:19.777033]     [SUCCESS] JOINER completado en 0.289s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-401212586CBB
+[2026-11-05T02:32:19.777033] 
+--- [CASO 008/100] Evaluando JOINER para EMP-IBM-0008 (valeria.castillo_8@corp.local) ---
+[2026-11-05T02:32:19.813121]     [EMP] Empleado preexistente recuperado: 357215f6-63d0-4852-9eff-a4cc0b054241
+[2026-11-05T02:32:20.164029]     [SUCCESS] JOINER completado en 0.290s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-B7F7DC69CD78
+[2026-11-05T02:32:20.164029] 
+--- [CASO 009/100] Evaluando JOINER para EMP-IBM-0009 (fernando.flores_9@corp.local) ---
+[2026-11-05T02:32:20.189147]     [EMP] Empleado preexistente recuperado: f95809c5-7d78-45da-bab1-542726f3bc5d
+[2026-11-05T02:32:20.529115]     [SUCCESS] JOINER completado en 0.283s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-2DF800AA97BD
+[2026-11-05T02:32:20.529115] 
+--- [CASO 010/100] Evaluando JOINER para EMP-IBM-0010 (camila.rojas_10@corp.local) ---
+[2026-11-05T02:32:20.576088]     [EMP] Empleado preexistente recuperado: 75996332-7261-4068-aea6-330fff672c7c
+[2026-11-05T02:32:21.079146]     [SUCCESS] JOINER completado en 0.444s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-129FBE767E47
+[2026-11-05T02:32:21.079146] 
+--- [CASO 011/100] Evaluando JOINER para EMP-IBM-0011 (gabriel.paredes_11@corp.local) ---
+[2026-11-05T02:32:21.119587]     [EMP] Empleado preexistente recuperado: 363424d5-bc9e-499d-a6b3-363bf370faf6
+[2026-11-05T02:32:21.424497]     [SUCCESS] JOINER completado en 0.246s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-7DD6CB361A12
+[2026-11-05T02:32:21.424497] 
+--- [CASO 012/100] Evaluando JOINER para EMP-IBM-0012 (daniela.salazar_12@corp.local) ---
+[2026-11-05T02:32:21.449263]     [EMP] Empleado preexistente recuperado: b9f46162-c643-4d87-a8d8-e5bfc4423434
+[2026-11-05T02:32:21.757005]     [SUCCESS] JOINER completado en 0.242s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-B5A56FDFCDDB
+[2026-11-05T02:32:21.757005] 
+--- [CASO 013/100] Evaluando JOINER para EMP-IBM-0013 (alejandro.cardenas_13@corp.local) ---
+[2026-11-05T02:32:21.790395]     [EMP] Empleado registrado: 7eb1aa77-15db-4de8-a89c-e4cf2e9621e2
+[2026-11-05T02:32:22.191236]     [SUCCESS] JOINER completado en 0.307s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-68FBF2C3828F
+[2026-11-05T02:32:22.191236] 
+--- [CASO 014/100] Evaluando JOINER para EMP-IBM-0014 (paula.herrera_14@corp.local) ---
+[2026-11-05T02:32:22.241750]     [EMP] Empleado preexistente recuperado: 19c038b7-ca24-4f73-8bd2-6baec3cfcb6d
+[2026-11-05T02:32:22.815911]     [SUCCESS] JOINER completado en 0.480s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-886AC8E937AD
+[2026-11-05T02:32:22.815911] 
+--- [CASO 015/100] Evaluando JOINER para EMP-IBM-0015 (ricardo.medina_15@corp.local) ---
+[2026-11-05T02:32:22.867832]     [EMP] Empleado preexistente recuperado: 7163b832-2cd9-470b-9af7-aed3a258b6dd
+[2026-11-05T02:32:23.169157]     [SUCCESS] JOINER completado en 0.237s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-0E106178D229
+[2026-11-05T02:32:23.169157] 
+--- [CASO 016/100] Evaluando JOINER para EMP-IBM-0016 (elena.rios_16@corp.local) ---
+[2026-11-05T02:32:23.204678]     [EMP] Empleado registrado: dd0f9d05-b962-4e87-bb3b-6126b5d604ad
+[2026-11-05T02:32:23.593932]     [SUCCESS] JOINER completado en 0.310s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-1A5742EB4004
+[2026-11-05T02:32:23.593932] 
+--- [CASO 017/100] Evaluando JOINER para EMP-IBM-0017 (hugo.aguilar_17@corp.local) ---
+[2026-11-05T02:32:23.625435]     [EMP] Empleado preexistente recuperado: 2e667c45-a282-4a37-8416-fe0860513db6
+[2026-11-05T02:32:23.922376]     [SUCCESS] JOINER completado en 0.208s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-5FCAA4411A80
+[2026-11-05T02:32:23.922376] 
+--- [CASO 018/100] Evaluando JOINER para EMP-IBM-0018 (rosa.vega_18@corp.local) ---
+[2026-11-05T02:32:23.947434]     [EMP] Empleado preexistente recuperado: 738973d7-2c4f-47ec-b90a-645b3efc3d12
+[2026-11-05T02:32:24.218898]     [SUCCESS] JOINER completado en 0.212s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-AE8A00B64DA1
+[2026-11-05T02:32:24.218898] 
+--- [CASO 019/100] Evaluando JOINER para EMP-IBM-0019 (esteban.pena_19@corp.local) ---
+[2026-11-05T02:32:24.265149]     [EMP] Empleado registrado: e5418b90-caec-4385-a0e5-7d77d208671a
+[2026-11-05T02:32:24.749999]     [SUCCESS] JOINER completado en 0.449s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-24065C40C18C
+[2026-11-05T02:32:24.749999] 
+--- [CASO 020/100] Evaluando JOINER para EMP-IBM-0020 (lorena.bravo_20@corp.local) ---
+[2026-11-05T02:32:24.781468]     [EMP] Empleado preexistente recuperado: d9d5ef16-2a86-4fd1-b893-91919fe08d5f
+[2026-11-05T02:32:25.408905]     [SUCCESS] JOINER completado en 0.562s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-C68B6EE4C865
+[2026-11-05T02:32:25.408905] 
+--- [CASO 021/100] Evaluando JOINER para EMP-IBM-0021 (javier.cruz_21@corp.local) ---
+[2026-11-05T02:32:25.448264]     [EMP] Empleado preexistente recuperado: 86f7a75c-25a0-43ca-bda7-2747f17d0524
+[2026-11-05T02:32:25.958391]     [SUCCESS] JOINER completado en 0.444s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-BDD9FE63BDCE
+[2026-11-05T02:32:25.958391] 
+--- [CASO 022/100] Evaluando JOINER para EMP-IBM-0022 (beatriz.guzman_22@corp.local) ---
+[2026-11-05T02:32:25.999518]     [EMP] Empleado registrado: c5ceba98-dcbc-4683-ab45-4b4699f15467
+[2026-11-05T02:32:26.488382]     [SUCCESS] JOINER completado en 0.410s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-63DAA400AA28
+[2026-11-05T02:32:26.488382] 
+--- [CASO 023/100] Evaluando JOINER para EMP-IBM-0023 (rodrigo.delgado_23@corp.local) ---
+[2026-11-05T02:32:26.525336]     [EMP] Empleado preexistente recuperado: 31348b00-af8a-4a9b-9309-45b62f7d29b0
+[2026-11-05T02:32:26.861056]     [SUCCESS] JOINER completado en 0.279s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-1BE5FA9BCA47
+[2026-11-05T02:32:26.861056] 
+--- [CASO 024/100] Evaluando JOINER para EMP-IBM-0024 (susana.santana_24@corp.local) ---
+[2026-11-05T02:32:26.887091]     [EMP] Empleado preexistente recuperado: 9b964c24-c356-4b47-851c-cce21821627f
+[2026-11-05T02:32:27.198051]     [SUCCESS] JOINER completado en 0.253s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-02FB57D9A345
+[2026-11-05T02:32:27.198051] 
+--- [CASO 025/100] Evaluando JOINER para EMP-IBM-0025 (pablo.campos_25@corp.local) ---
+[2026-11-05T02:32:27.225764]     [EMP] Empleado preexistente recuperado: 4909a7e2-e8c9-4842-8f9a-9ba870030da3
+[2026-11-05T02:32:27.559380]     [SUCCESS] JOINER completado en 0.277s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-3618054ACA34
+[2026-11-05T02:32:27.559380] 
+--- [CASO 026/100] Evaluando JOINER para EMP-IBM-0026 (adriana.figueroa_26@corp.local) ---
+[2026-11-05T02:32:27.591968]     [EMP] Empleado preexistente recuperado: e463c85e-bec2-4bc2-9358-88d358cc2915
+[2026-11-05T02:32:28.109088]     [SUCCESS] JOINER completado en 0.457s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-842AE73A6831
+[2026-11-05T02:32:28.109088] 
+--- [CASO 027/100] Evaluando JOINER para EMP-IBM-0027 (ignacio.munoz_27@corp.local) ---
+[2026-11-05T02:32:28.189461]     [EMP] Empleado registrado: 30fadffb-3ae2-4004-b34c-4c6c8fb23186
+[2026-11-05T02:32:28.768214]     [SUCCESS] JOINER completado en 0.498s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-C9EB3626FECF
+[2026-11-05T02:32:28.768214] 
+--- [CASO 028/100] Evaluando JOINER para EMP-IBM-0028 (carmen.pacheco_28@corp.local) ---
+[2026-11-05T02:32:28.794409]     [EMP] Empleado preexistente recuperado: 831c11c5-0e8c-4c9b-bc57-ab5517a8e88d
+[2026-11-05T02:32:29.160527]     [SUCCESS] JOINER completado en 0.305s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-BED78E3F5902
+[2026-11-05T02:32:29.160527] 
+--- [CASO 029/100] Evaluando JOINER para EMP-IBM-0029 (felipe.ortiz_29@corp.local) ---
+[2026-11-05T02:32:29.187782]     [EMP] Empleado preexistente recuperado: 2d40ef6f-6137-45aa-84dd-09c3a2c2d828
+[2026-11-05T02:32:29.505363]     [SUCCESS] JOINER completado en 0.258s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-88F42DABF100
+[2026-11-05T02:32:29.505363] 
+--- [CASO 030/100] Evaluando JOINER para EMP-IBM-0030 (gloria.soto_30@corp.local) ---
+[2026-11-05T02:32:29.537340]     [EMP] Empleado preexistente recuperado: c717ee33-fd19-4335-9af2-fd5319bc0d64
+[2026-11-05T02:32:29.861365]     [SUCCESS] JOINER completado en 0.260s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-53712E4A444F
+[2026-11-05T02:32:29.861365] 
+--- [CASO 031/100] Evaluando JOINER para EMP-IBM-0031 (carlos.mendoza_31@corp.local) ---
+[2026-11-05T02:32:29.887929]     [EMP] Empleado preexistente recuperado: 958d2d6a-ef0e-4920-89a5-1a5e1efd9cdf
+[2026-11-05T02:32:30.171789]     [SUCCESS] JOINER completado en 0.226s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-A245D1716940
+[2026-11-05T02:32:30.171789] 
+--- [CASO 032/100] Evaluando JOINER para EMP-IBM-0032 (mariana.silva_32@corp.local) ---
+[2026-11-05T02:32:30.195786]     [EMP] Empleado preexistente recuperado: 2d18ac13-82bc-4d16-a2b4-5f954fd86576
+[2026-11-05T02:32:30.532538]     [SUCCESS] JOINER completado en 0.276s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-0143AF513786
+[2026-11-05T02:32:30.532538] 
+--- [CASO 033/100] Evaluando JOINER para EMP-IBM-0033 (mateo.navarro_33@corp.local) ---
+[2026-11-05T02:32:30.559635]     [EMP] Empleado preexistente recuperado: f7711e5e-8e97-41c3-abcd-061e5c8ac27a
+[2026-11-05T02:32:31.141888]     [SUCCESS] JOINER completado en 0.527s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-FA4E0CC01108
+[2026-11-05T02:32:31.141888] 
+--- [CASO 034/100] Evaluando JOINER para EMP-IBM-0034 (ana.gomez_34@corp.local) ---
+[2026-11-05T02:32:31.407592]     [EMP] Empleado registrado: f0bb0137-ffbc-45e9-85f5-eb5872d9ad35
+[2026-11-05T02:32:32.488181]     [SUCCESS] JOINER completado en 0.952s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-ED0E92F46F54
+[2026-11-05T02:32:32.488181] 
+--- [CASO 035/100] Evaluando JOINER para EMP-IBM-0035 (jorge.torres_35@corp.local) ---
+[2026-11-05T02:32:32.623474]     [EMP] Empleado preexistente recuperado: 6a916829-b2b4-482d-83cd-5f7d060d61d0
+[2026-11-05T02:32:33.852569]     [SUCCESS] JOINER completado en 1.006s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-16C2DAAD2601
+[2026-11-05T02:32:33.853761] 
+--- [CASO 036/100] Evaluando JOINER para EMP-IBM-0036 (lucia.morales_36@corp.local) ---
+[2026-11-05T02:32:33.945726]     [EMP] Empleado registrado: 5e614305-aeb8-4e81-aa42-fc5d0c85a567
+[2026-11-05T02:32:35.063300]     [SUCCESS] JOINER completado en 1.011s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-F673A946D431
+[2026-11-05T02:32:35.063300] 
+--- [CASO 037/100] Evaluando JOINER para EMP-IBM-0037 (diego.vargas_37@corp.local) ---
+[2026-11-05T02:32:35.104163]     [EMP] Empleado preexistente recuperado: 34f227d8-77ed-4620-8421-f914d5c577c4
+[2026-11-05T02:32:35.496577]     [SUCCESS] JOINER completado en 0.321s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-35F4F7A7FB28
+[2026-11-05T02:32:35.496577] 
+--- [CASO 038/100] Evaluando JOINER para EMP-IBM-0038 (valeria.castillo_38@corp.local) ---
+[2026-11-05T02:32:35.531130]     [EMP] Empleado preexistente recuperado: 12421aca-8c9c-47be-ad2e-7881de21adb3
+[2026-11-05T02:32:35.944782]     [SUCCESS] JOINER completado en 0.349s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-6748BCBE5227
+[2026-11-05T02:32:35.945780] 
+--- [CASO 039/100] Evaluando JOINER para EMP-IBM-0039 (fernando.flores_39@corp.local) ---
+[2026-11-05T02:32:35.979997]     [EMP] Empleado preexistente recuperado: 1b012138-b04e-489f-9f96-0f38cebcf271
+[2026-11-05T02:32:36.480371]     [SUCCESS] JOINER completado en 0.434s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-74CDFB85C0F9
+[2026-11-05T02:32:36.480371] 
+--- [CASO 040/100] Evaluando JOINER para EMP-IBM-0040 (camila.rojas_40@corp.local) ---
+[2026-11-05T02:32:36.526410]     [EMP] Empleado preexistente recuperado: 1e04b4b7-e038-49e5-939f-bdd2b589486e
+[2026-11-05T02:32:37.054426]     [SUCCESS] JOINER completado en 0.467s | Engine: N8N_ENGINE | Pasos: 8 | Correlativo: CORR-88B94D79C902
+[2026-11-05T02:32:37.054426] 
+--- [CASO 041/100] Evaluando MOVER para EMP-IBM-0041 (gabriel.paredes_41@corp.local) ---
+[2026-11-05T02:32:37.116741]     [EMP] Empleado preexistente recuperado: 1a17c1a3-453a-4493-99aa-92ab84b325ec
+[2026-11-05T02:32:38.335520]     [PREP] Ejecutado JOINER base preparatorio para gabriel.paredes_41@corp.local
+[2026-11-05T02:32:39.175092]     [SUCCESS] MOVER completado en 0.801s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-5B05C162B01D
+[2026-11-05T02:32:39.175092] 
+--- [CASO 042/100] Evaluando MOVER para EMP-IBM-0042 (daniela.salazar_42@corp.local) ---
+[2026-11-05T02:32:39.233501]     [EMP] Empleado preexistente recuperado: 92c37653-3280-4837-b476-e72be6f1765b
+[2026-11-05T02:32:40.721726]     [PREP] Ejecutado JOINER base preparatorio para daniela.salazar_42@corp.local
+[2026-11-05T02:32:41.464806]     [SUCCESS] MOVER completado en 0.705s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-4F685CB3582C
+[2026-11-05T02:32:41.464806] 
+--- [CASO 043/100] Evaluando MOVER para EMP-IBM-0043 (alejandro.cardenas_43@corp.local) ---
+[2026-11-05T02:32:41.541223]     [EMP] Empleado registrado: 7ecd23bc-b276-448b-9586-f83a691d918a
+[2026-11-05T02:32:43.682315]     [PREP] Ejecutado JOINER base preparatorio para alejandro.cardenas_43@corp.local
+[2026-11-05T02:32:45.481750]     [SUCCESS] MOVER completado en 1.720s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-654AD246C7E7
+[2026-11-05T02:32:45.481750] 
+--- [CASO 044/100] Evaluando MOVER para EMP-IBM-0044 (paula.herrera_44@corp.local) ---
+[2026-11-05T02:32:45.559094]     [EMP] Empleado preexistente recuperado: bfe9a02e-6fb8-401f-9d85-b4c585987cf7
+[2026-11-05T02:32:46.731219]     [PREP] Ejecutado JOINER base preparatorio para paula.herrera_44@corp.local
+[2026-11-05T02:32:47.380819]     [SUCCESS] MOVER completado en 0.623s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-D44949317493
+[2026-11-05T02:32:47.380819] 
+--- [CASO 045/100] Evaluando MOVER para EMP-IBM-0045 (ricardo.medina_45@corp.local) ---
+[2026-11-05T02:32:47.435283]     [EMP] Empleado preexistente recuperado: a788ccef-f7f5-40d5-9b4f-febf8a432860
+[2026-11-05T02:32:49.444124]     [PREP] Ejecutado JOINER base preparatorio para ricardo.medina_45@corp.local
+[2026-11-05T02:32:49.990594]     [SUCCESS] MOVER completado en 0.493s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-73573C980D43
+[2026-11-05T02:32:49.990594] 
+--- [CASO 046/100] Evaluando MOVER para EMP-IBM-0046 (elena.rios_46@corp.local) ---
+[2026-11-05T02:32:50.043261]     [EMP] Empleado registrado: c0da5a53-8071-4a42-8793-ac393e69526a
+[2026-11-05T02:32:50.891177]     [PREP] Ejecutado JOINER base preparatorio para elena.rios_46@corp.local
+[2026-11-05T02:32:51.263929]     [SUCCESS] MOVER completado en 0.338s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-54019AE065D7
+[2026-11-05T02:32:51.263929] 
+--- [CASO 047/100] Evaluando MOVER para EMP-IBM-0047 (hugo.aguilar_47@corp.local) ---
+[2026-11-05T02:32:51.291468]     [EMP] Empleado preexistente recuperado: 4582814a-9f7d-464a-9bd6-64cfb925a299
+[2026-11-05T02:32:51.982853]     [PREP] Ejecutado JOINER base preparatorio para hugo.aguilar_47@corp.local
+[2026-11-05T02:32:52.427190]     [SUCCESS] MOVER completado en 0.427s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-89D1C8DA5716
+[2026-11-05T02:32:52.427190] 
+--- [CASO 048/100] Evaluando MOVER para EMP-IBM-0048 (rosa.vega_48@corp.local) ---
+[2026-11-05T02:32:52.485691]     [EMP] Empleado preexistente recuperado: 5ce2bcba-5e6d-425c-9f55-e654bfacc591
+[2026-11-05T02:32:53.346021]     [PREP] Ejecutado JOINER base preparatorio para rosa.vega_48@corp.local
+[2026-11-05T02:32:53.693121]     [SUCCESS] MOVER completado en 0.323s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-AABEC80A378A
+[2026-11-05T02:32:53.693121] 
+--- [CASO 049/100] Evaluando MOVER para EMP-IBM-0049 (esteban.pena_49@corp.local) ---
+[2026-11-05T02:32:53.729986]     [EMP] Empleado registrado: 68dc2867-d4ea-4919-80fb-6fa754ab59e4
+[2026-11-05T02:32:54.303515]     [PREP] Ejecutado JOINER base preparatorio para esteban.pena_49@corp.local
+[2026-11-05T02:32:54.654986]     [SUCCESS] MOVER completado en 0.321s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-0BBFB6096D0F
+[2026-11-05T02:32:54.654986] 
+--- [CASO 050/100] Evaluando MOVER para EMP-IBM-0050 (lorena.bravo_50@corp.local) ---
+[2026-11-05T02:32:54.688550]     [EMP] Empleado preexistente recuperado: fc4a17cc-e7a0-4bdd-950f-eebeb4841068
+[2026-11-05T02:32:55.330399]     [PREP] Ejecutado JOINER base preparatorio para lorena.bravo_50@corp.local
+[2026-11-05T02:32:55.611820]     [SUCCESS] MOVER completado en 0.261s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-8512F827E4B5
+[2026-11-05T02:32:55.611820] 
+--- [CASO 051/100] Evaluando MOVER para EMP-IBM-0051 (javier.cruz_51@corp.local) ---
+[2026-11-05T02:32:55.638813]     [EMP] Empleado preexistente recuperado: 285c231e-3157-411d-8052-d75bcac82b97
+[2026-11-05T02:32:56.026064]     [PREP] Ejecutado JOINER base preparatorio para javier.cruz_51@corp.local
+[2026-11-05T02:32:56.318174]     [SUCCESS] MOVER completado en 0.273s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-632A1F210CB6
+[2026-11-05T02:32:56.318174] 
+--- [CASO 052/100] Evaluando MOVER para EMP-IBM-0052 (beatriz.guzman_52@corp.local) ---
+[2026-11-05T02:32:56.348057]     [EMP] Empleado registrado: 98a3c83a-772d-45e0-9f22-c2eb1198dd29
+[2026-11-05T02:32:56.835640]     [PREP] Ejecutado JOINER base preparatorio para beatriz.guzman_52@corp.local
+[2026-11-05T02:32:57.130968]     [SUCCESS] MOVER completado en 0.268s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-1BAEEED9D598
+[2026-11-05T02:32:57.131973] 
+--- [CASO 053/100] Evaluando MOVER para EMP-IBM-0053 (rodrigo.delgado_53@corp.local) ---
+[2026-11-05T02:32:57.156993]     [EMP] Empleado preexistente recuperado: 867008a9-4018-4b64-8d93-fa095ded977b
+[2026-11-05T02:32:57.552126]     [PREP] Ejecutado JOINER base preparatorio para rodrigo.delgado_53@corp.local
+[2026-11-05T02:32:57.976799]     [SUCCESS] MOVER completado en 0.403s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-B15522035EA5
+[2026-11-05T02:32:57.976799] 
+--- [CASO 054/100] Evaluando MOVER para EMP-IBM-0054 (susana.santana_54@corp.local) ---
+[2026-11-05T02:32:58.025458]     [EMP] Empleado preexistente recuperado: f724f4ab-160f-4d11-81b6-6cee7f70c075
+[2026-11-05T02:32:58.525853]     [PREP] Ejecutado JOINER base preparatorio para susana.santana_54@corp.local
+[2026-11-05T02:32:58.749591]     [SUCCESS] MOVER completado en 0.209s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-DE63F57A3463
+[2026-11-05T02:32:58.749591] 
+--- [CASO 055/100] Evaluando MOVER para EMP-IBM-0055 (pablo.campos_55@corp.local) ---
+[2026-11-05T02:32:58.775406]     [EMP] Empleado preexistente recuperado: 95afc1ec-d10e-4685-be05-62c881794149
+[2026-11-05T02:32:59.139438]     [PREP] Ejecutado JOINER base preparatorio para pablo.campos_55@corp.local
+[2026-11-05T02:32:59.351776]     [SUCCESS] MOVER completado en 0.197s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-D5EA8EE37CD0
+[2026-11-05T02:32:59.351776] 
+--- [CASO 056/100] Evaluando MOVER para EMP-IBM-0056 (adriana.figueroa_56@corp.local) ---
+[2026-11-05T02:32:59.380157]     [EMP] Empleado preexistente recuperado: 64ef540e-778d-4829-8246-d5545632c449
+[2026-11-05T02:32:59.812350]     [PREP] Ejecutado JOINER base preparatorio para adriana.figueroa_56@corp.local
+[2026-11-05T02:33:00.093330]     [SUCCESS] MOVER completado en 0.267s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-F8041F7CB1D1
+[2026-11-05T02:33:00.093330] 
+--- [CASO 057/100] Evaluando MOVER para EMP-IBM-0057 (ignacio.munoz_57@corp.local) ---
+[2026-11-05T02:33:00.121756]     [EMP] Empleado registrado: 83425b39-e1d2-49c6-a2bf-87d4495528f8
+[2026-11-05T02:33:00.719071]     [PREP] Ejecutado JOINER base preparatorio para ignacio.munoz_57@corp.local
+[2026-11-05T02:33:01.076017]     [SUCCESS] MOVER completado en 0.324s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-860886E4A89D
+[2026-11-05T02:33:01.076017] 
+--- [CASO 058/100] Evaluando MOVER para EMP-IBM-0058 (carmen.pacheco_58@corp.local) ---
+[2026-11-05T02:33:01.098921]     [EMP] Empleado preexistente recuperado: fc042a28-310e-477a-9197-00a7a09bfd48
+[2026-11-05T02:33:01.510914]     [PREP] Ejecutado JOINER base preparatorio para carmen.pacheco_58@corp.local
+[2026-11-05T02:33:01.797964]     [SUCCESS] MOVER completado en 0.255s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-E28A5A8FAD98
+[2026-11-05T02:33:01.797964] 
+--- [CASO 059/100] Evaluando MOVER para EMP-IBM-0059 (felipe.ortiz_59@corp.local) ---
+[2026-11-05T02:33:01.822463]     [EMP] Empleado preexistente recuperado: 455bfc28-53c1-4c0e-af42-38491665510f
+[2026-11-05T02:33:02.355728]     [PREP] Ejecutado JOINER base preparatorio para felipe.ortiz_59@corp.local
+[2026-11-05T02:33:02.827221]     [SUCCESS] MOVER completado en 0.437s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-972566C054BF
+[2026-11-05T02:33:02.827221] 
+--- [CASO 060/100] Evaluando MOVER para EMP-IBM-0060 (gloria.soto_60@corp.local) ---
+[2026-11-05T02:33:02.863055]     [EMP] Empleado preexistente recuperado: dd17ec67-9495-43b1-9a14-3a1e0d2b8559
+[2026-11-05T02:33:03.252019]     [PREP] Ejecutado JOINER base preparatorio para gloria.soto_60@corp.local
+[2026-11-05T02:33:03.474125]     [SUCCESS] MOVER completado en 0.208s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-C52E8283AB08
+[2026-11-05T02:33:03.474125] 
+--- [CASO 061/100] Evaluando MOVER para EMP-IBM-0061 (carlos.mendoza_61@corp.local) ---
+[2026-11-05T02:33:03.501123]     [EMP] Empleado preexistente recuperado: 0b78cebc-cbbc-47c3-b9e7-51c1e8ca4901
+[2026-11-05T02:33:03.933112]     [PREP] Ejecutado JOINER base preparatorio para carlos.mendoza_61@corp.local
+[2026-11-05T02:33:04.186468]     [SUCCESS] MOVER completado en 0.232s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-6BC1ECDA7B26
+[2026-11-05T02:33:04.186468] 
+--- [CASO 062/100] Evaluando MOVER para EMP-IBM-0062 (mariana.silva_62@corp.local) ---
+[2026-11-05T02:33:04.212626]     [EMP] Empleado preexistente recuperado: 6f696b10-c848-4d7d-810c-aa48ee2d3ed9
+[2026-11-05T02:33:05.148734]     [PREP] Ejecutado JOINER base preparatorio para mariana.silva_62@corp.local
+[2026-11-05T02:33:05.734335]     [SUCCESS] MOVER completado en 0.547s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-7D8EA6E23C68
+[2026-11-05T02:33:05.734335] 
+--- [CASO 063/100] Evaluando MOVER para EMP-IBM-0063 (mateo.navarro_63@corp.local) ---
+[2026-11-05T02:33:05.764811]     [EMP] Empleado preexistente recuperado: 3efb4fe6-bb58-49c5-9435-b19006f819ab
+[2026-11-05T02:33:06.793709]     [PREP] Ejecutado JOINER base preparatorio para mateo.navarro_63@corp.local
+[2026-11-05T02:33:07.273320]     [SUCCESS] MOVER completado en 0.452s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-77E1AAED7A61
+[2026-11-05T02:33:07.273320] 
+--- [CASO 064/100] Evaluando MOVER para EMP-IBM-0064 (ana.gomez_64@corp.local) ---
+[2026-11-05T02:33:07.343301]     [EMP] Empleado registrado: 043b6850-f68a-4587-831a-6814f3e44c41
+[2026-11-05T02:33:08.624924]     [PREP] Ejecutado JOINER base preparatorio para ana.gomez_64@corp.local
+[2026-11-05T02:33:08.994681]     [SUCCESS] MOVER completado en 0.337s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-3C323A2069A7
+[2026-11-05T02:33:08.994681] 
+--- [CASO 065/100] Evaluando MOVER para EMP-IBM-0065 (jorge.torres_65@corp.local) ---
+[2026-11-05T02:33:09.027047]     [EMP] Empleado preexistente recuperado: 6b45bf43-b5d8-4250-a093-72a86080c07c
+[2026-11-05T02:33:09.749689]     [PREP] Ejecutado JOINER base preparatorio para jorge.torres_65@corp.local
+[2026-11-05T02:33:10.009482]     [SUCCESS] MOVER completado en 0.240s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-36F0469CE6E2
+[2026-11-05T02:33:10.009482] 
+--- [CASO 066/100] Evaluando MOVER para EMP-IBM-0066 (lucia.morales_66@corp.local) ---
+[2026-11-05T02:33:10.044379]     [EMP] Empleado registrado: 00023c4b-12cb-4c65-92c8-3d03fd536dbd
+[2026-11-05T02:33:10.722820]     [PREP] Ejecutado JOINER base preparatorio para lucia.morales_66@corp.local
+[2026-11-05T02:33:11.154926]     [SUCCESS] MOVER completado en 0.393s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-B96F117AD0FA
+[2026-11-05T02:33:11.154926] 
+--- [CASO 067/100] Evaluando MOVER para EMP-IBM-0067 (diego.vargas_67@corp.local) ---
+[2026-11-05T02:33:11.187188]     [EMP] Empleado preexistente recuperado: 352723c9-1387-437c-a322-c392e0e85718
+[2026-11-05T02:33:11.695410]     [PREP] Ejecutado JOINER base preparatorio para diego.vargas_67@corp.local
+[2026-11-05T02:33:11.969633]     [SUCCESS] MOVER completado en 0.259s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-BFAA7771F17A
+[2026-11-05T02:33:11.969633] 
+--- [CASO 068/100] Evaluando MOVER para EMP-IBM-0068 (valeria.castillo_68@corp.local) ---
+[2026-11-05T02:33:11.996770]     [EMP] Empleado preexistente recuperado: 2d2219e9-1e48-4842-9c58-8f168d94484b
+[2026-11-05T02:33:12.932783]     [PREP] Ejecutado JOINER base preparatorio para valeria.castillo_68@corp.local
+[2026-11-05T02:33:13.267505]     [SUCCESS] MOVER completado en 0.311s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-F30628270362
+[2026-11-05T02:33:13.267505] 
+--- [CASO 069/100] Evaluando MOVER para EMP-IBM-0069 (fernando.flores_69@corp.local) ---
+[2026-11-05T02:33:13.294230]     [EMP] Empleado preexistente recuperado: 71d2ba6c-c750-4fa5-8896-c4356d39f578
+[2026-11-05T02:33:13.791787]     [PREP] Ejecutado JOINER base preparatorio para fernando.flores_69@corp.local
+[2026-11-05T02:33:14.045387]     [SUCCESS] MOVER completado en 0.234s | Engine: N8N_ENGINE | Pasos: 5 | Correlativo: CORR-F7B0C5AD2B7D
+[2026-11-05T02:33:14.046386] 
+--- [CASO 070/100] Evaluando MOVER para EMP-IBM-0070 (camila.rojas_70@corp.local) ---
+[2026-11-05T02:33:14.074385]     [EMP] Empleado preexistente recuperado: add4a6e2-d5fa-401c-903d-a08477a39c7b
+[2026-11-05T02:33:14.498027]     [PREP] Ejecutado JOINER base preparatorio para camila.rojas_70@corp.local
+[2026-11-05T02:33:14.783586]     [SUCCESS] MOVER completado en 0.268s | Engine: N8N_ENGINE | Pasos: 4 | Correlativo: CORR-5973B17AE8E0
+[2026-11-05T02:33:14.783586] 
+--- [CASO 071/100] Evaluando LEAVER para EMP-IBM-0071 (gabriel.paredes_71@corp.local) ---
+[2026-11-05T02:33:14.814697]     [EMP] Empleado preexistente recuperado: 42573c41-4531-4ec4-85af-5f241681bbcf
+[2026-11-05T02:33:15.475784]     [PREP] Ejecutado JOINER base preparatorio para gabriel.paredes_71@corp.local
+[2026-11-05T02:33:15.761352]     [SUCCESS] LEAVER completado en 0.269s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-D061D0A6E0A0
+[2026-11-05T02:33:15.762352] 
+--- [CASO 072/100] Evaluando LEAVER para EMP-IBM-0072 (daniela.salazar_72@corp.local) ---
+[2026-11-05T02:33:15.788903]     [EMP] Empleado preexistente recuperado: aad49000-bb1c-4940-a34c-3afbd0708b5b
+[2026-11-05T02:33:16.222531]     [PREP] Ejecutado JOINER base preparatorio para daniela.salazar_72@corp.local
+[2026-11-05T02:33:16.483660]     [SUCCESS] LEAVER completado en 0.239s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-DDFD506A1055
+[2026-11-05T02:33:16.483660] 
+--- [CASO 073/100] Evaluando LEAVER para EMP-IBM-0073 (alejandro.cardenas_73@corp.local) ---
+[2026-11-05T02:33:16.518181]     [EMP] Empleado registrado: 09775880-64ad-4645-9d05-c337cf38c05d
+[2026-11-05T02:33:17.021694]     [PREP] Ejecutado JOINER base preparatorio para alejandro.cardenas_73@corp.local
+[2026-11-05T02:33:17.337377]     [SUCCESS] LEAVER completado en 0.283s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-6C52C59D617E
+[2026-11-05T02:33:17.337377] 
+--- [CASO 074/100] Evaluando LEAVER para EMP-IBM-0074 (paula.herrera_74@corp.local) ---
+[2026-11-05T02:33:17.366385]     [EMP] Empleado preexistente recuperado: 54ea604d-f37c-4fa7-bc9a-51a60e0a9b9f
+[2026-11-05T02:33:18.201077]     [PREP] Ejecutado JOINER base preparatorio para paula.herrera_74@corp.local
+[2026-11-05T02:33:18.587729]     [SUCCESS] LEAVER completado en 0.351s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-94D5D75E3B19
+[2026-11-05T02:33:18.587729] 
+--- [CASO 075/100] Evaluando LEAVER para EMP-IBM-0075 (ricardo.medina_75@corp.local) ---
+[2026-11-05T02:33:18.618733]     [EMP] Empleado preexistente recuperado: 7d9f608a-1d83-4709-a3bf-0709f66e44c8
+[2026-11-05T02:33:19.054298]     [PREP] Ejecutado JOINER base preparatorio para ricardo.medina_75@corp.local
+[2026-11-05T02:33:19.315532]     [SUCCESS] LEAVER completado en 0.245s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-BA82B510BFA1
+[2026-11-05T02:33:19.315532] 
+--- [CASO 076/100] Evaluando LEAVER para EMP-IBM-0076 (elena.rios_76@corp.local) ---
+[2026-11-05T02:33:19.344494]     [EMP] Empleado registrado: 318a4381-eb0c-4946-abec-be02f1701270
+[2026-11-05T02:33:19.823700]     [PREP] Ejecutado JOINER base preparatorio para elena.rios_76@corp.local
+[2026-11-05T02:33:20.123319]     [SUCCESS] LEAVER completado en 0.272s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-536B54C3FE46
+[2026-11-05T02:33:20.124323] 
+--- [CASO 077/100] Evaluando LEAVER para EMP-IBM-0077 (hugo.aguilar_77@corp.local) ---
+[2026-11-05T02:33:20.151057]     [EMP] Empleado preexistente recuperado: 6452e89a-5aa3-4db9-a8cb-f7c7081657f8
+[2026-11-05T02:33:20.621016]     [PREP] Ejecutado JOINER base preparatorio para hugo.aguilar_77@corp.local
+[2026-11-05T02:33:20.897607]     [SUCCESS] LEAVER completado en 0.260s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-0E1B4F9D1A97
+[2026-11-05T02:33:20.897607] 
+--- [CASO 078/100] Evaluando LEAVER para EMP-IBM-0078 (rosa.vega_78@corp.local) ---
+[2026-11-05T02:33:20.924132]     [EMP] Empleado preexistente recuperado: a6414d50-b794-472f-8fe0-4618888cb140
+[2026-11-05T02:33:21.397893]     [PREP] Ejecutado JOINER base preparatorio para rosa.vega_78@corp.local
+[2026-11-05T02:33:21.681176]     [SUCCESS] LEAVER completado en 0.260s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-47AA6F931FB2
+[2026-11-05T02:33:21.682692] 
+--- [CASO 079/100] Evaluando LEAVER para EMP-IBM-0079 (esteban.pena_79@corp.local) ---
+[2026-11-05T02:33:21.744277]     [EMP] Empleado registrado: d46f08a8-ee91-4867-82b1-292a3542437f
+[2026-11-05T02:33:22.546726]     [PREP] Ejecutado JOINER base preparatorio para esteban.pena_79@corp.local
+[2026-11-05T02:33:22.977583]     [SUCCESS] LEAVER completado en 0.355s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-9D36CBFF36AF
+[2026-11-05T02:33:22.977583] 
+--- [CASO 080/100] Evaluando LEAVER para EMP-IBM-0080 (lorena.bravo_80@corp.local) ---
+[2026-11-05T02:33:23.009885]     [EMP] Empleado preexistente recuperado: 63d09898-88a1-47f4-940a-8ee9f9dd36b7
+[2026-11-05T02:33:23.447730]     [PREP] Ejecutado JOINER base preparatorio para lorena.bravo_80@corp.local
+[2026-11-05T02:33:23.688293]     [SUCCESS] LEAVER completado en 0.222s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-AE8179CE7A5D
+[2026-11-05T02:33:23.688293] 
+--- [CASO 081/100] Evaluando LEAVER para EMP-IBM-0081 (javier.cruz_81@corp.local) ---
+[2026-11-05T02:33:23.718298]     [EMP] Empleado preexistente recuperado: c316cd2e-f253-45e6-a5db-5ecc577537e0
+[2026-11-05T02:33:24.153995]     [PREP] Ejecutado JOINER base preparatorio para javier.cruz_81@corp.local
+[2026-11-05T02:33:24.389671]     [SUCCESS] LEAVER completado en 0.221s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-FD10C8E9F754
+[2026-11-05T02:33:24.389671] 
+--- [CASO 082/100] Evaluando LEAVER para EMP-IBM-0082 (beatriz.guzman_82@corp.local) ---
+[2026-11-05T02:33:24.423928]     [EMP] Empleado registrado: 0c62c11e-39a3-4fd3-b541-ee52e1cd03da
+[2026-11-05T02:33:24.946561]     [PREP] Ejecutado JOINER base preparatorio para beatriz.guzman_82@corp.local
+[2026-11-05T02:33:25.286643]     [SUCCESS] LEAVER completado en 0.308s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-642FBE496E09
+[2026-11-05T02:33:25.286643] 
+--- [CASO 083/100] Evaluando LEAVER para EMP-IBM-0083 (rodrigo.delgado_83@corp.local) ---
+[2026-11-05T02:33:25.308045]     [EMP] Empleado preexistente recuperado: 0566cfc3-37d4-4e0b-8834-6b7435fe9b3c
+[2026-11-05T02:33:25.674438]     [PREP] Ejecutado JOINER base preparatorio para rodrigo.delgado_83@corp.local
+[2026-11-05T02:33:25.914351]     [SUCCESS] LEAVER completado en 0.223s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-65248E11A81E
+[2026-11-05T02:33:25.914351] 
+--- [CASO 084/100] Evaluando LEAVER para EMP-IBM-0084 (susana.santana_84@corp.local) ---
+[2026-11-05T02:33:25.938376]     [EMP] Empleado preexistente recuperado: 94278c89-0450-439c-a318-9a029ad71d6a
+[2026-11-05T02:33:26.346413]     [PREP] Ejecutado JOINER base preparatorio para susana.santana_84@corp.local
+[2026-11-05T02:33:26.616020]     [SUCCESS] LEAVER completado en 0.250s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-4158EB3DEB4D
+[2026-11-05T02:33:26.616020] 
+--- [CASO 085/100] Evaluando LEAVER para EMP-IBM-0085 (pablo.campos_85@corp.local) ---
+[2026-11-05T02:33:26.644182]     [EMP] Empleado preexistente recuperado: a29263cc-0abb-4f3c-a577-f3b75e2a3ded
+[2026-11-05T02:33:27.095113]     [PREP] Ejecutado JOINER base preparatorio para pablo.campos_85@corp.local
+[2026-11-05T02:33:27.344362]     [SUCCESS] LEAVER completado en 0.230s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-8AEB3569BC92
+[2026-11-05T02:33:27.344362] 
+--- [CASO 086/100] Evaluando LEAVER para EMP-IBM-0086 (adriana.figueroa_86@corp.local) ---
+[2026-11-05T02:33:27.371312]     [EMP] Empleado preexistente recuperado: 65fac8fe-ade0-459a-a62b-88578f96304b
+[2026-11-05T02:33:28.059104]     [PREP] Ejecutado JOINER base preparatorio para adriana.figueroa_86@corp.local
+[2026-11-05T02:33:28.708674]     [SUCCESS] LEAVER completado en 0.595s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-49B3094DFC8D
+[2026-11-05T02:33:28.708674] 
+--- [CASO 087/100] Evaluando LEAVER para EMP-IBM-0087 (ignacio.munoz_87@corp.local) ---
+[2026-11-05T02:33:28.742302]     [EMP] Empleado registrado: 64e697c5-2b8e-4db4-ac3a-8b23b7b70b54
+[2026-11-05T02:33:29.360540]     [PREP] Ejecutado JOINER base preparatorio para ignacio.munoz_87@corp.local
+[2026-11-05T02:33:29.670822]     [SUCCESS] LEAVER completado en 0.279s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-61C302840380
+[2026-11-05T02:33:29.670822] 
+--- [CASO 088/100] Evaluando LEAVER para EMP-IBM-0088 (carmen.pacheco_88@corp.local) ---
+[2026-11-05T02:33:29.694820]     [EMP] Empleado preexistente recuperado: 8faba3e6-b594-4bec-ad8c-b378d8792ab9
+[2026-11-05T02:33:30.112934]     [PREP] Ejecutado JOINER base preparatorio para carmen.pacheco_88@corp.local
+[2026-11-05T02:33:30.426594]     [SUCCESS] LEAVER completado en 0.297s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-C2C4E27F57BC
+[2026-11-05T02:33:30.426594] 
+--- [CASO 089/100] Evaluando LEAVER para EMP-IBM-0089 (felipe.ortiz_89@corp.local) ---
+[2026-11-05T02:33:30.455453]     [EMP] Empleado preexistente recuperado: 0a8cc10a-9a23-4506-9600-881d195cf4dd
+[2026-11-05T02:33:30.938587]     [PREP] Ejecutado JOINER base preparatorio para felipe.ortiz_89@corp.local
+[2026-11-05T02:33:31.210160]     [SUCCESS] LEAVER completado en 0.256s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-F55A207DCABC
+[2026-11-05T02:33:31.210160] 
+--- [CASO 090/100] Evaluando LEAVER para EMP-IBM-0090 (gloria.soto_90@corp.local) ---
+[2026-11-05T02:33:31.235584]     [EMP] Empleado preexistente recuperado: a182a1ab-dcd9-4654-a17e-33819f419c9c
+[2026-11-05T02:33:31.633185]     [PREP] Ejecutado JOINER base preparatorio para gloria.soto_90@corp.local
+[2026-11-05T02:33:31.887514]     [SUCCESS] LEAVER completado en 0.237s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-658AC595B254
+[2026-11-05T02:33:31.887514] 
+--- [CASO 091/100] Evaluando LEAVER para EMP-IBM-0091 (carlos.mendoza_91@corp.local) ---
+[2026-11-05T02:33:31.916715]     [EMP] Empleado preexistente recuperado: 07ce23c2-1fe3-47d4-8216-1df71f474dd9
+[2026-11-05T02:33:32.525633]     [PREP] Ejecutado JOINER base preparatorio para carlos.mendoza_91@corp.local
+[2026-11-05T02:33:32.860908]     [SUCCESS] LEAVER completado en 0.301s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-910FE6B6A452
+[2026-11-05T02:33:32.860908] 
+--- [CASO 092/100] Evaluando LEAVER para EMP-IBM-0092 (mariana.silva_92@corp.local) ---
+[2026-11-05T02:33:32.887197]     [EMP] Empleado preexistente recuperado: 0361a51d-6ebc-40df-8b27-8ee71f535201
+[2026-11-05T02:33:33.294201]     [PREP] Ejecutado JOINER base preparatorio para mariana.silva_92@corp.local
+[2026-11-05T02:33:33.513315]     [SUCCESS] LEAVER completado en 0.203s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-0AAD0DC5B9A7
+[2026-11-05T02:33:33.513315] 
+--- [CASO 093/100] Evaluando LEAVER para EMP-IBM-0093 (mateo.navarro_93@corp.local) ---
+[2026-11-05T02:33:33.541688]     [EMP] Empleado preexistente recuperado: 7dc09caa-7549-45b6-9fe6-fdd58002f911
+[2026-11-05T02:33:34.012704]     [PREP] Ejecutado JOINER base preparatorio para mateo.navarro_93@corp.local
+[2026-11-05T02:33:34.263627]     [SUCCESS] LEAVER completado en 0.234s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-58C403EB551D
+[2026-11-05T02:33:34.263627] 
+--- [CASO 094/100] Evaluando LEAVER para EMP-IBM-0094 (ana.gomez_94@corp.local) ---
+[2026-11-05T02:33:34.296690]     [EMP] Empleado registrado: 730549fd-1d8a-434f-8298-104142027322
+[2026-11-05T02:33:34.867558]     [PREP] Ejecutado JOINER base preparatorio para ana.gomez_94@corp.local
+[2026-11-05T02:33:35.197659]     [SUCCESS] LEAVER completado en 0.290s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-7455024A3FA1
+[2026-11-05T02:33:35.197659] 
+--- [CASO 095/100] Evaluando LEAVER para EMP-IBM-0095 (jorge.torres_95@corp.local) ---
+[2026-11-05T02:33:35.224318]     [EMP] Empleado preexistente recuperado: 40b6812b-7955-4cc8-9111-fe16b8dfb3ad
+[2026-11-05T02:33:35.595638]     [PREP] Ejecutado JOINER base preparatorio para jorge.torres_95@corp.local
+[2026-11-05T02:33:35.821432]     [SUCCESS] LEAVER completado en 0.211s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-E763EC7D59CF
+[2026-11-05T02:33:35.821949] 
+--- [CASO 096/100] Evaluando LEAVER para EMP-IBM-0096 (lucia.morales_96@corp.local) ---
+[2026-11-05T02:33:35.854644]     [EMP] Empleado registrado: 5868601e-dab6-43cd-826b-9a2adac99f08
+[2026-11-05T02:33:36.347187]     [PREP] Ejecutado JOINER base preparatorio para lucia.morales_96@corp.local
+[2026-11-05T02:33:36.660428]     [SUCCESS] LEAVER completado en 0.283s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-1AFC50787AA0
+[2026-11-05T02:33:36.660428] 
+--- [CASO 097/100] Evaluando LEAVER para EMP-IBM-0097 (diego.vargas_97@corp.local) ---
+[2026-11-05T02:33:36.683675]     [EMP] Empleado preexistente recuperado: f9219b03-fd02-42b1-abd2-029d5ac07124
+[2026-11-05T02:33:37.053456]     [PREP] Ejecutado JOINER base preparatorio para diego.vargas_97@corp.local
+[2026-11-05T02:33:37.285134]     [SUCCESS] LEAVER completado en 0.215s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-75F74B18C772
+[2026-11-05T02:33:37.285134] 
+--- [CASO 098/100] Evaluando LEAVER para EMP-IBM-0098 (valeria.castillo_98@corp.local) ---
+[2026-11-05T02:33:37.311120]     [EMP] Empleado preexistente recuperado: 768bbfc2-1e87-4f4e-9158-eb373f2889ee
+[2026-11-05T02:33:37.843037]     [PREP] Ejecutado JOINER base preparatorio para valeria.castillo_98@corp.local
+[2026-11-05T02:33:38.394772]     [SUCCESS] LEAVER completado en 0.514s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-6496D17403BB
+[2026-11-05T02:33:38.394772] 
+--- [CASO 099/100] Evaluando LEAVER para EMP-IBM-0099 (fernando.flores_99@corp.local) ---
+[2026-11-05T02:33:38.446565]     [EMP] Empleado preexistente recuperado: a4f94d17-c2b0-4c76-8cd4-67176280a1b4
+[2026-11-05T02:33:38.832093]     [PREP] Ejecutado JOINER base preparatorio para fernando.flores_99@corp.local
+[2026-11-05T02:33:39.081023]     [SUCCESS] LEAVER completado en 0.235s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-C29BE526EB58
+[2026-11-05T02:33:39.081023] 
+--- [CASO 100/100] Evaluando LEAVER para EMP-IBM-0100 (camila.rojas_100@corp.local) ---
+[2026-11-05T02:33:39.110176]     [EMP] Empleado preexistente recuperado: ecbfa81b-cadc-43f2-8660-c3e5c5223153
+[2026-11-05T02:33:39.530850]     [PREP] Ejecutado JOINER base preparatorio para camila.rojas_100@corp.local
+[2026-11-05T02:33:39.841163]     [SUCCESS] LEAVER completado en 0.293s | Engine: N8N_ENGINE | Pasos: 9 | Correlativo: CORR-88183F94696C
+[2026-11-05T02:33:39.842164] 
+--- PRUEBA EXPERIMENTAL DE IDEMPOTENCIA Y PREVENCIÓN DE DUPLICADOS ---
+[2026-11-05T02:33:40.080787]     [IDEMPOTENCIA] Reintento evento ID 27ac6ede-f9be-4051-a411-af8dbeb66944 (CORR-1A9D58C08045) en 0.2388s: Status 200
+[2026-11-05T02:33:40.365787]     [IDEMPOTENCIA] Reintento evento ID 9d46da43-532d-4d3d-94c5-df548035f4dc (CORR-6C1D6EE29A8F) en 0.2850s: Status 200
+[2026-11-05T02:33:40.616104]     [IDEMPOTENCIA] Reintento evento ID 63625c89-64f8-43d3-a3f9-9e703cea865c (CORR-EF1F39014FD6) en 0.2499s: Status 200
+[2026-11-05T02:33:40.881569]     [IDEMPOTENCIA] Reintento evento ID 35cb37df-6cee-4cf9-8cf7-89ae0400a5dc (CORR-99C94ABDEABF) en 0.2659s: Status 200
+[2026-11-05T02:33:41.121576]     [IDEMPOTENCIA] Reintento evento ID 5e9853da-6651-4c9b-85f5-6de15835440d (CORR-7603AF694FB5) en 0.2395s: Status 200
+[2026-11-05T02:33:41.125091] 
+[OK] Resultados experimentales exportados a: d:\UNIVERSIDAD\2026-II\SOFTWARE\CASO 14\INVESTIGACION_CASO14\datos\05_resultados_experimentales.csv
+[2026-11-05T02:33:41.125091] [OK] Métricas de idempotencia exportadas a: d:\UNIVERSIDAD\2026-II\SOFTWARE\CASO 14\INVESTIGACION_CASO14\datos\05_idempotencia_metricas.json
+[2026-11-05T02:33:41.125091] === CAMPAÑA EXPERIMENTAL FINALIZADA CON ÉXITO ===

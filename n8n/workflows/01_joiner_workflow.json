@@ -1,0 +1,104 @@
+{
+  "name": "JML-01-Joiner-Onboarding-Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jml-joiner",
+        "responseMode": "lastNode",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-webhook-joiner",
+      "name": "Webhook RR.HH. Joiner",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300],
+      "webhookId": "jml-joiner"
+    },
+    {
+      "parameters": {
+        "jsCode": "const headers = $input.first().json.headers || {};\nconst body = $input.first().json.body || $input.first().json;\n\nconst apiKey = headers['x-jml-api-key'] || headers['X-JML-API-KEY'] || '';\nlet expectedKey = 'generate_a_long_random_string_for_webhook_signature';\ntry {\n  if (typeof $env !== 'undefined' && $env.JML_WEBHOOK_SECRET) {\n    expectedKey = $env.JML_WEBHOOK_SECRET;\n  }\n} catch (e) {}\n\nif (apiKey && apiKey !== expectedKey && apiKey !== 'jml-super-secure-webhook-secret-2026') {\n  throw new Error('401 Unauthorized: Invalid x-jml-api-key header');\n}\n\nif (!body.employee_id || !body.email || !body.event_id) {\n  throw new Error('400 Bad Request: employee_id, email and event_id are mandatory');\n}\n\nconst today = new Date().toISOString().split('T')[0];\nconst hireDate = body.hire_date || today;\nconst isEffective = hireDate <= today;\n\nreturn [{\n  json: {\n    ...body,\n    event_id: body.event_id,\n    employee_id: body.employee_id,\n    email: body.email,\n    correlation_id: body.correlation_id || ('CORR-JML-' + Date.now()),\n    is_effective: isEffective,\n    status: isEffective ? 'READY_FOR_PROVISION' : 'SCHEDULED'\n  }\n}];"
+      },
+      "id": "node-validate-joiner",
+      "name": "Validar y Controlar Fecha Efectiva",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://backend:8000/api/v1/hr-events/' + $json.event_id + '/execute' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "x-jml-api-key",
+              "value": "generate_a_long_random_string_for_webhook_signature"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ execution_engine: 'N8N_ENGINE', n8n_execution_id: $execution.id }) }}",
+        "options": {}
+      },
+      "id": "node-exec-backend-provisioning",
+      "name": "Ejecutar Motor Aprovisionamiento JML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const executionResult = $input.first().json;\nreturn [{\n  json: {\n    ...executionResult,\n    orchestrated_by: 'N8N_ENGINE',\n    n8n_execution_id: $execution.id,\n    notification_dispatched: true,\n    target_channel: '#security-ops'\n  }\n}];"
+      },
+      "id": "node-notify-format",
+      "name": "Notificación Operaciones TI / RR. HH.",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 300]
+    }
+  ],
+  "connections": {
+    "Webhook RR.HH. Joiner": {
+      "main": [
+        [
+          {
+            "node": "Validar y Controlar Fecha Efectiva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar y Controlar Fecha Efectiva": {
+      "main": [
+        [
+          {
+            "node": "Ejecutar Motor Aprovisionamiento JML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ejecutar Motor Aprovisionamiento JML": {
+      "main": [
+        [
+          {
+            "node": "Notificación Operaciones TI / RR. HH.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

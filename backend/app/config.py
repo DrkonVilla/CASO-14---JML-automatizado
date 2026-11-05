@@ -1,0 +1,59 @@
+import os
+from typing import List
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    PROJECT_NAME: str = "JML Security Automation Platform"
+    VERSION: str = "1.0.0"
+    API_V1_STR: str = "/api/v1"
+    
+    # Security & Tokens
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "jml-super-secure-production-secret-key-change-in-prod-2026")
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 8  # 8 hours
+    
+    # Database
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./jml_platform.db")
+    
+    # CORS
+    BACKEND_CORS_ORIGINS: List[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:3000",
+    ]
+    
+    # n8n Integration
+    N8N_BASE_URL: str = os.getenv("N8N_BASE_URL", "http://n8n:5678")
+    N8N_WEBHOOK_URL: str = os.getenv("N8N_WEBHOOK_URL", "http://n8n:5678/webhook/jml-joiner")
+    N8N_API_KEY: str = os.getenv("N8N_API_KEY", "generate_a_long_random_string_for_webhook_signature")
+    JML_WEBHOOK_SECRET: str = os.getenv("JML_WEBHOOK_SECRET", "generate_a_long_random_string_for_webhook_signature")
+    
+    # AI / LLM Configuration
+    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    AI_MODEL: str = os.getenv("AI_MODEL", "gpt-4o-mini")
+    
+    # Simulated vs Real IAM
+    USE_MOCK_IAM: bool = (os.getenv("USE_MOCK_IAM", "").lower() in ("true", "1", "yes")) or (os.getenv("IAM_SIMULATOR_MODE", "true").lower() in ("true", "1", "yes"))
+    
+    # Corporate Identity Integrations (when real mode is enabled)
+    MS_GRAPH_TENANT_ID: str = os.getenv("MS_GRAPH_TENANT_ID", "")
+    MS_GRAPH_CLIENT_ID: str = os.getenv("MS_GRAPH_CLIENT_ID", "")
+    MS_GRAPH_CLIENT_SECRET: str = os.getenv("MS_GRAPH_CLIENT_SECRET", "")
+    
+    GOOGLE_WORKSPACE_ADMIN_EMAIL: str = os.getenv("GOOGLE_WORKSPACE_ADMIN_EMAIL", "")
+    GOOGLE_SERVICE_ACCOUNT_KEY_PATH: str = os.getenv("GOOGLE_SERVICE_ACCOUNT_KEY_PATH", "")
+    
+    LDAP_SERVER_URL: str = os.getenv("LDAP_SERVER_URL", "ldaps://ad.corp.local:636")
+    LDAP_BIND_DN: str = os.getenv("LDAP_BIND_DN", "")
+    LDAP_BIND_PASSWORD: str = os.getenv("LDAP_BIND_PASSWORD", "")
+    LDAP_BASE_DN: str = os.getenv("LDAP_BASE_DN", "DC=corp,DC=local")
+
+    class Config:
+        case_sensitive = True
+        env_file = ".env"
+        extra = "ignore"
+
+settings = Settings()
+

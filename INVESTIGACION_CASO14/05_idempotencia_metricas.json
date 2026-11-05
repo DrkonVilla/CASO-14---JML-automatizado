@@ -1,0 +1,32 @@
+[
+  {
+    "correlation_id": "CORR-1A9D58C08045",
+    "original_latency": 0.4587,
+    "idempotency_latency": 0.2388,
+    "status_code": 200
+  },
+  {
+    "correlation_id": "CORR-6C1D6EE29A8F",
+    "original_latency": 0.3282,
+    "idempotency_latency": 0.285,
+    "status_code": 200
+  },
+  {
+    "correlation_id": "CORR-EF1F39014FD6",
+    "original_latency": 0.38,
+    "idempotency_latency": 0.2499,
+    "status_code": 200
+  },
+  {
+    "correlation_id": "CORR-99C94ABDEABF",
+    "original_latency": 0.412,
+    "idempotency_latency": 0.2659,
+    "status_code": 200
+  },
+  {
+    "correlation_id": "CORR-7603AF694FB5",
+    "original_latency": 0.2241,
+    "idempotency_latency": 0.2395,
+    "status_code": 200
+  }
+]

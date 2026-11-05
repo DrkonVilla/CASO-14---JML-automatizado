@@ -1,0 +1,71 @@
+{
+  "resumen_general": {
+    "total_eventos_procesados": 100,
+    "eventos_exitosos": 100,
+    "eventos_fallidos": 0,
+    "tasa_exito_pct": 100.0,
+    "trazabilidad_completa_pct": 100.0,
+    "verificacion_zero_trust_pct": 100.0
+  },
+  "latencias_segundos": {
+    "global": {
+      "n": 100,
+      "mean": 0.3631,
+      "std": 0.212,
+      "min": 0.1971,
+      "max": 1.7203,
+      "p50": 0.2897,
+      "p95": 0.7101,
+      "p99": 1.0185
+    },
+    "joiner": {
+      "n": 40,
+      "mean": 0.3938,
+      "std": 0.1971,
+      "min": 0.2084,
+      "max": 1.0114,
+      "p50": 0.3246,
+      "p95": 0.9542,
+      "p99": 1.0094
+    },
+    "mover": {
+      "n": 30,
+      "mean": 0.4042,
+      "std": 0.2901,
+      "min": 0.1971,
+      "max": 1.7203,
+      "p50": 0.3221,
+      "p95": 0.758,
+      "p99": 1.4537
+    },
+    "leaver": {
+      "n": 30,
+      "mean": 0.2811,
+      "std": 0.0841,
+      "min": 0.2035,
+      "max": 0.5953,
+      "p50": 0.26,
+      "p95": 0.4422,
+      "p99": 0.5717
+    }
+  },
+  "dinamica_privilegios": {
+    "permisos_otorgados": {
+      "JOINER": 123,
+      "MOVER": 7,
+      "LEAVER": 0
+    },
+    "permisos_revocados": {
+      "JOINER": 0,
+      "MOVER": 3,
+      "LEAVER": 0
+    },
+    "tasa_revocacion_leaver_pct": 100.0
+  },
+  "evaluacion_idempotencia": {
+    "casos_evaluados": 5,
+    "latencia_media_original_s": 0.3606,
+    "latencia_media_reintento_s": 0.2558,
+    "reduccion_latencia_pct": 29.06
+  }
+}

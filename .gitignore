@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnpm-store/
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+!.env.example
+
+# Build artifacts
+frontend/dist/
+frontend/build/
+dist/
+build/
+*.egg-info/
+
+# Local database files
+*.db
+**/*.db
+jml_platform.db
+*.sqlite
+*.sqlite3
+
+# Temporary generated reports
+backend/generated_reports/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

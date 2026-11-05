@@ -1,0 +1,110 @@
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Users,
+  UserCheck,
+  GitBranch,
+  ShieldAlert,
+  FileCheck2,
+  BookOpen,
+  Cpu,
+  History,
+  FileDown,
+  Sparkles,
+  ShieldCheck,
+  LogOut
+} from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+
+interface SidebarProps {
+  pendingApprovalsCount?: number;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ pendingApprovalsCount = 0 }) => {
+  const { user, logout, hasRole } = useAuth();
+
+  const navItems = [
+    { to: '/dashboard', label: 'Dashboard Ejecutivo', icon: LayoutDashboard },
+    { to: '/employees', label: 'Colaboradores RRHH', icon: Users },
+    { to: '/hr-events', label: 'Eventos JML (Ciclo)', icon: UserCheck },
+    {
+      to: '/approvals',
+      label: 'Aprobaciones',
+      icon: FileCheck2,
+      badge: pendingApprovalsCount > 0 ? pendingApprovalsCount : undefined
+    },
+    { to: '/playbooks', label: 'Playbooks JML', icon: BookOpen },
+    { to: '/integrations', label: 'Integraciones IAM', icon: Cpu },
+    { to: '/audit', label: 'Auditoría y Bitácora', icon: History },
+    { to: '/incidents', label: 'Gestión de Incidencias', icon: ShieldAlert },
+    { to: '/reports', label: 'Reportes y Evidencia', icon: FileDown },
+    { to: '/ai-assistant', label: 'Asistente IA Seguridad', icon: Sparkles, highlight: true }
+  ];
+
+  return (
+    <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-screen select-none">
+      {/* Brand Header */}
+      <div className="h-16 flex items-center px-6 gap-3 border-b border-slate-800 bg-slate-950/40">
+        <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
+          <ShieldCheck className="w-5 h-5" />
+        </div>
+        <div>
+          <h1 className="font-bold text-sm tracking-wide text-white leading-none">JML SECURITY</h1>
+          <span className="text-[10px] text-cyan-400 font-medium tracking-wider">ISO 27001 AUTOMATION</span>
+        </div>
+      </div>
+
+      {/* Navigation Links */}
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) =>
+              `flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                isActive
+                  ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+              } ${item.highlight ? 'border border-purple-500/30 bg-purple-500/5 text-purple-300' : ''}`
+            }
+          >
+            <div className="flex items-center gap-3">
+              <item.icon className="w-4 h-4 flex-shrink-0" />
+              <span>{item.label}</span>
+            </div>
+            {item.badge !== undefined && (
+              <span className="px-2 py-0.5 text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-full animate-pulse">
+                {item.badge}
+              </span>
+            )}
+          </NavLink>
+        ))}
+      </nav>
+
+      {/* User Footer */}
+      <div className="p-4 border-t border-slate-800 bg-slate-950/60">
+        <div className="flex items-center justify-between mb-2">
+          <div className="overflow-hidden">
+            <p className="text-xs font-semibold text-slate-200 truncate">{user?.full_name || user?.username}</p>
+            <span className="inline-block text-[10px] font-medium px-2 py-0.5 mt-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700">
+              {user?.roles?.[0]?.name || 'Usuario'}
+            </span>
+          </div>
+          <button
+            onClick={logout}
+            title="Cerrar sesión"
+            className="p-1.5 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 transition"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="flex items-center gap-2 mt-2 pt-2 border-t border-slate-800/80">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="text-[10px] text-slate-400">Zero Trust Guard: Activo</span>
+        </div>
+      </div>
+    </aside>
+  );
+};
+
