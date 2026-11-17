@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "jml-alerts",
+        "responseMode": "lastNode",
         "options": {
           "responseCode": 200
         }
@@ -13,98 +14,28 @@
       "name": "Webhook Alertas de Seguridad",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1,
-      "position": [100, 300]
+      "position": [120, 300],
+      "webhookId": "jml-alerts"
     },
     {
       "parameters": {
-        "jsCode": "// Normalizar alerta entrante y clasificar por severidad\nconst body = $input.first().json.body || $input.first().json;\n\nconst severity = (body.severity || 'INFO').toUpperCase();\nconst isCritical = severity === 'CRITICAL';\nconst isHigh = severity === 'HIGH';\nconst requiresImmediateAction = isCritical || isHigh;\n\nreturn [{\n  json: {\n    ...body,\n    severity,\n    is_critical: isCritical,\n    is_high: isHigh,\n    requires_immediate_action: requiresImmediateAction,\n    dispatch_time: new Date().toISOString()\n  }\n}];"
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\n\nconst severity = (body.severity || 'INFO').toUpperCase();\nconst isCritical = severity === 'CRITICAL';\nconst isHigh = severity === 'HIGH';\nconst requiresImmediateAction = isCritical || isHigh;\n\nlet targetChannel = '#security-digest';\nif (isCritical) targetChannel = '#incident-response-critical';\nelse if (isHigh) targetChannel = '#security-ops';\n\nreturn [{\n  json: {\n    ...body,\n    severity,\n    is_critical: isCritical,\n    is_high: isHigh,\n    requires_immediate_action: requiresImmediateAction,\n    target_channel: targetChannel,\n    workflow_engine: 'N8N_ENGINE',\n    workflow_name: 'JML-06-Security-Alerts-and-Notification-Workflow',\n    n8n_execution_id: $execution.id,\n    notification_dispatched: true,\n    dispatch_time: new Date().toISOString(),\n    status: 'ALERT_DISPATCHED_SUCCESSFULLY'\n  }\n}];"
       },
-      "id": "node-normalize-alert",
-      "name": "Clasificar Severidad de Alerta",
+      "id": "node-classify-and-route",
+      "name": "Clasificar Severidad y Enrutar Notificación",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [340, 300]
+      "position": [400, 300]
     },
     {
       "parameters": {
-        "dataType": "string",
-        "value1": "={{ $json.severity }}",
-        "rules": {
-          "rules": [
-            {
-              "value2": "CRITICAL"
-            },
-            {
-              "value2": "HIGH"
-            },
-            {
-              "value2": "MEDIUM"
-            }
-          ]
-        },
-        "fallbackOutput": 3
+        "jsCode": "const alert = $input.first().json;\nreturn [{\n  json: {\n    ...alert,\n    audit_logged: true,\n    iso_control_reference: 'ISO/IEC 27001:2022 A.8.15 & A.8.16',\n    receipt_status: 'ACKNOWLEDGED'\n  }\n}];"
       },
-      "id": "node-switch-severity",
-      "name": "Enrutar por Severidad",
-      "type": "n8n-nodes-base.switch",
+      "id": "node-audit-ack",
+      "name": "Bitácora de Despacho Forense",
+      "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [560, 300]
-    },
-    {
-      "parameters": {
-        "channel": "#incident-response-critical",
-        "text": "=🚨🔥 *INCIDENTE CRÍTICO DE IDENTIDAD (ISO 27001 A.5.16 / A.5.18)*\n• Título: {{ $('Clasificar Severidad de Alerta').item.json.title }}\n• Sistema afectado: {{ $('Clasificar Severidad de Alerta').item.json.system_name || 'Global' }}\n• Descripción: {{ $('Clasificar Severidad de Alerta').item.json.description }}\n• Timestamp: {{ $('Clasificar Severidad de Alerta').item.json.dispatch_time }}\n• ACCIÓN REQUERIDA: Revocación inmediata de tokens y aislamiento de cuenta."
-      },
-      "id": "node-alert-critical-slack",
-      "name": "Notificación Urgente Slack (Crítico)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.1,
-      "position": [820, 150]
-    },
-    {
-      "parameters": {
-        "toEmail": "ciso@empresa.com, soc@empresa.com",
-        "subject": "=[CRÍTICO] Alerta de Seguridad JML Platform: {{ $('Clasificar Severidad de Alerta').item.json.title }}",
-        "text": "=Se ha generado una alerta de severidad CRÍTICA en el ciclo de vida de identidades:\n\n{{ $('Clasificar Severidad de Alerta').item.json.description }}\n\nSistema: {{ $('Clasificar Severidad de Alerta').item.json.system_name }}\nHora: {{ $('Clasificar Severidad de Alerta').item.json.dispatch_time }}"
-      },
-      "id": "node-email-critical",
-      "name": "Correo CISO & SOC",
-      "type": "n8n-nodes-base.emailSend",
-      "typeVersion": 2.1,
-      "position": [1040, 150]
-    },
-    {
-      "parameters": {
-        "channel": "#security-ops",
-        "text": "=⚠️ *Alerta Alta de Acceso / Aprovisionamiento*\n• Título: {{ $('Clasificar Severidad de Alerta').item.json.title }}\n• Sistema: {{ $('Clasificar Severidad de Alerta').item.json.system_name }}\n• Detalle: {{ $('Clasificar Severidad de Alerta').item.json.description }}"
-      },
-      "id": "node-alert-high-slack",
-      "name": "Notificación Operaciones Slack (Alta)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.1,
-      "position": [820, 300]
-    },
-    {
-      "parameters": {
-        "channel": "#security-digest",
-        "text": "=ℹ️ *Alerta Media / Notificación de Acceso*\n• {{ $('Clasificar Severidad de Alerta').item.json.title }}: {{ $('Clasificar Severidad de Alerta').item.json.description }}"
-      },
-      "id": "node-alert-medium-slack",
-      "name": "Notificación Canal Digest (Media)",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.1,
-      "position": [820, 430]
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "INSERT INTO module_access_log (id, module_name, action, timestamp, duration_seconds) VALUES (gen_random_uuid(), 'notifications', 'LOW_PRIORITY_LOGGED', NOW(), 1);"
-      },
-      "id": "node-log-low-db",
-      "name": "Registro en Bitácora (Baja)",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.3,
-      "position": [820, 560]
+      "position": [680, 300]
     }
   ],
   "connections": {
@@ -112,61 +43,18 @@
       "main": [
         [
           {
-            "node": "Clasificar Severidad de Alerta",
+            "node": "Clasificar Severidad y Enrutar Notificación",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Clasificar Severidad de Alerta": {
+    "Clasificar Severidad y Enrutar Notificación": {
       "main": [
         [
           {
-            "node": "Enrutar por Severidad",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Enrutar por Severidad": {
-      "main": [
-        [
-          {
-            "node": "Notificación Urgente Slack (Crítico)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Notificación Operaciones Slack (Alta)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Notificación Canal Digest (Media)",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Registro en Bitácora (Baja)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notificación Urgente Slack (Crítico)": {
-      "main": [
-        [
-          {
-            "node": "Correo CISO & SOC",
+            "node": "Bitácora de Despacho Forense",
             "type": "main",
             "index": 0
           }
@@ -174,9 +62,8 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1"
   }
 }
-

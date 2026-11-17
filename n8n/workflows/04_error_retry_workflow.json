@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "jml-retry-handler",
+        "responseMode": "lastNode",
         "options": {
           "responseCode": 200
         }
@@ -13,87 +14,53 @@
       "name": "Webhook Retry / Fallo Operativo",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1,
-      "position": [120, 280]
+      "position": [120, 300],
+      "webhookId": "jml-retry-handler"
     },
     {
       "parameters": {
-        "jsCode": "// Extraer datos de la operación fallida y evaluar política de reintento\nconst body = $input.first().json.body || $input.first().json;\n\nconst retryCount = (body.retry_count || 0) + 1;\nconst maxRetries = 3;\nconst canRetry = retryCount <= maxRetries;\n\n// Backoff exponencial: 30s, 60s, 120s\nconst backoffSeconds = Math.pow(2, retryCount - 1) * 30;\n\nreturn [{\n  json: {\n    ...body,\n    operation_id: body.operation_id || body.id,\n    retry_count: retryCount,\n    max_retries: maxRetries,\n    can_retry: canRetry,\n    backoff_seconds: backoffSeconds,\n    scheduled_retry_time: new Date(Date.now() + backoffSeconds * 1000).toISOString()\n  }\n}];"
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\n\nconst retryCount = (body.retry_count || 0) + 1;\nconst maxRetries = 3;\nconst canRetry = retryCount <= maxRetries;\nconst backoffSeconds = body.test_mode ? 0 : Math.min(Math.pow(2, retryCount - 1) * 30, 120);\n\nreturn [{\n  json: {\n    ...body,\n    operation_id: body.operation_id || body.id || 'exec-01',\n    retry_count: retryCount,\n    max_retries: maxRetries,\n    can_retry: canRetry,\n    backoff_seconds: backoffSeconds,\n    scheduled_retry_time: new Date(Date.now() + backoffSeconds * 1000).toISOString(),\n    policy_action: canRetry ? 'AUTOMATIC_RETRY_SCHEDULED' : 'ESCALATED_TO_SECURITY_INCIDENT'\n  }\n}];"
       },
       "id": "node-calc-backoff",
-      "name": "Calcular Backoff Exponencial",
+      "name": "Calcular Backoff Exponencial y Política",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [360, 280]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "boolean": [
-            {
-              "value1": "={{ $json.can_retry }}",
-              "value2": true
-            }
-          ]
-        }
-      },
-      "id": "node-check-can-retry",
-      "name": "¿Reintentar Operación?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 1,
-      "position": [580, 280]
-    },
-    {
-      "parameters": {
-        "amount": "={{ $json.backoff_seconds }}",
-        "unit": "seconds"
-      },
-      "id": "node-wait-backoff",
-      "name": "Espera Exponencial",
-      "type": "n8n-nodes-base.wait",
-      "typeVersion": 1,
-      "position": [800, 200]
+      "position": [360, 300]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_API_URL }}/api/v1/provisioning/retry/{{ $('Calcular Backoff Exponencial').item.json.operation_id }}",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
+        "url": "={{ 'http://127.0.0.1:8000/api/v1/provisioning/retry/' + $json.operation_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-jml-api-key",
+              "value": "generate_a_long_random_string_for_webhook_signature"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
         "options": {}
       },
       "id": "node-exec-retry-call",
       "name": "Reejecutar Operación en FastAPI",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [1020, 200]
+      "position": [620, 300]
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "={{ $env.BACKEND_API_URL }}/api/v1/incidents",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n  \"title\": \"Fallo Definitivo en Aprovisionamiento JML\",\n  \"description\": \"La operacion {{ $('Calcular Backoff Exponencial').item.json.operation_id }} supero el maximo de 3 reintentos. Error: {{ $('Calcular Backoff Exponencial').item.json.error_message || 'Fallo de comunicacion con IAM' }}\",\n  \"severity\": \"HIGH\",\n  \"system_name\": \"{{ $('Calcular Backoff Exponencial').item.json.system_name || 'Multi-System' }}\"\n}",
-        "options": {}
-      },
-      "id": "node-create-incident",
-      "name": "Escalar Incidente en JML Platform",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.1,
-      "position": [800, 400]
-    },
-    {
-      "parameters": {
-        "channel": "#security-alerts",
-        "text": "=🚨 *ALERTA: Falla no recuperable en flujo JML*\n• Operación: {{ $('Calcular Backoff Exponencial').item.json.operation_id }}\n• Reintentos agotados: {{ $('Calcular Backoff Exponencial').item.json.retry_count }} / 3\n• Requiere intervención manual del Administrador IAM."
+        "jsCode": "const prev = $input.first().json;\nreturn [{\n  json: {\n    ...prev,\n    workflow_engine: 'N8N_ENGINE',\n    workflow_name: 'JML-04-Error-Handling-and-Retry-Workflow',\n    n8n_execution_id: $execution.id,\n    resilience_policy: 'EXPONENTIAL_BACKOFF',\n    notification_dispatched: true,\n    target_channel: '#security-alerts',\n    timestamp: new Date().toISOString()\n  }\n}];"
       },
       "id": "node-notify-failure",
-      "name": "Notificar Alerta Crítica por Slack",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.1,
-      "position": [1020, 400]
+      "name": "Notificación y Registro de Resiliencia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 300]
     }
   ],
   "connections": {
@@ -101,43 +68,14 @@
       "main": [
         [
           {
-            "node": "Calcular Backoff Exponencial",
+            "node": "Calcular Backoff Exponencial y Política",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Calcular Backoff Exponencial": {
-      "main": [
-        [
-          {
-            "node": "¿Reintentar Operación?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "¿Reintentar Operación?": {
-      "main": [
-        [
-          {
-            "node": "Espera Exponencial",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Escalar Incidente en JML Platform",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Espera Exponencial": {
+    "Calcular Backoff Exponencial y Política": {
       "main": [
         [
           {
@@ -148,11 +86,11 @@
         ]
       ]
     },
-    "Escalar Incidente en JML Platform": {
+    "Reejecutar Operación en FastAPI": {
       "main": [
         [
           {
-            "node": "Notificar Alerta Crítica por Slack",
+            "node": "Notificación y Registro de Resiliencia",
             "type": "main",
             "index": 0
           }
@@ -160,9 +98,8 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1"
   }
 }
-

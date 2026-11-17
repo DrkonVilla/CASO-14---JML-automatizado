@@ -16,8 +16,11 @@ import {
 } from 'lucide-react';
 import { ApiService, ApiError } from '../services/api';
 import { Employee, Department, Position } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Employees: React.FC = () => {
+  const { hasPermission } = useAuth();
+  const canWrite = hasPermission('employees:write');
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [positions, setPositions] = useState<Position[]>([]);
@@ -191,22 +194,29 @@ export const Employees: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setShowImportModal(true)}
-            className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center gap-2"
-          >
-            <Upload className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Importar CSV</span>
-          </button>
-          <button
-            onClick={openAddModal}
-            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2 cursor-pointer"
-          >
-            <UserPlus className="w-3.5 h-3.5" />
-            <span>Nuevo Colaborador</span>
-          </button>
-        </div>
+        {canWrite ? (
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setShowImportModal(true)}
+              className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center gap-2"
+            >
+              <Upload className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Importar CSV</span>
+            </button>
+            <button
+              onClick={openAddModal}
+              className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2 cursor-pointer"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>Nuevo Colaborador</span>
+            </button>
+          </div>
+        ) : (
+          <div className="px-3 py-1.5 bg-slate-800/60 border border-slate-700/60 rounded-lg text-slate-400 text-xs flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-slate-500" />
+            <span>Modo Consulta (Solo Lectura)</span>
+          </div>
+        )}
       </div>
 
       {/* Global Success Notification */}

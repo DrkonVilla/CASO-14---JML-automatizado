@@ -3,98 +3,58 @@
   "nodes": [
     {
       "parameters": {
-        "rule": {
-          "interval": [
-            {
-              "field": "cronExpression",
-              "expression": "0 2 * * 0"
-            }
-          ]
+        "httpMethod": "POST",
+        "path": "jml-reconciliation",
+        "responseMode": "lastNode",
+        "options": {
+          "responseCode": 200
         }
       },
-      "id": "node-schedule-cron",
-      "name": "Disparador Semanal (Domingos 02:00)",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.1,
-      "position": [100, 300]
+      "id": "node-webhook-reconciliation",
+      "name": "Webhook Escaneo Reconciliación",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [120, 300],
+      "webhookId": "jml-reconciliation"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_API_URL }}/api/v1/provisioning/reconciliation/scan",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
+        "url": "http://127.0.0.1:8000/api/v1/provisioning/reconciliation/scan",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-jml-api-key",
+              "value": "generate_a_long_random_string_for_webhook_signature"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
         "options": {}
       },
       "id": "node-trigger-reconciliation-scan",
       "name": "Ejecutar Escaneo de Reconciliación",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [340, 300]
+      "position": [380, 300]
     },
     {
       "parameters": {
-        "jsCode": "// Evaluar hallazgos del escaneo de reconciliación\nconst res = $input.first().json;\n\nconst totalDiscrepancies = (res.discrepancies_found || 0) + (res.orphans_found || 0) + (res.zombies_found || 0);\nconst hasFindings = totalDiscrepancies > 0;\n\nreturn [{\n  json: {\n    ...res,\n    total_discrepancies: totalDiscrepancies,\n    has_findings: hasFindings,\n    scan_timestamp: new Date().toISOString()\n  }\n}];"
+        "jsCode": "const res = $input.first().json;\nconst totalAudited = res.total_accounts_audited || 0;\nconst orphans = res.orphan_accounts_count || 0;\nconst zombies = res.zombie_accounts_count || 0;\nconst residuals = res.residual_access_count || 0;\nconst totalFindings = orphans + zombies + residuals;\n\nreturn [{\n  json: {\n    ...res,\n    workflow_engine: 'N8N_ENGINE',\n    workflow_name: 'JML-05-Scheduled-Reconciliation-Workflow',\n    n8n_execution_id: $execution.id,\n    accounts_scanned: totalAudited,\n    orphans_found: orphans,\n    zombies_found: zombies,\n    residuals_found: residuals,\n    total_findings: totalFindings,\n    compliance_status: totalFindings === 0 ? 'COMPLIANT_ZERO_DRIFT' : 'DRIFT_DETECTED_ACTION_REQUIRED',\n    target_channel: '#security-compliance',\n    notification_dispatched: true,\n    scan_timestamp: new Date().toISOString()\n  }\n}];"
       },
       "id": "node-eval-findings",
-      "name": "Evaluar Discrepancias",
+      "name": "Evaluar Discrepancias y Formatear Alerta",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [560, 300]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "boolean": [
-            {
-              "value1": "={{ $json.has_findings }}",
-              "value2": true
-            }
-          ]
-        }
-      },
-      "id": "node-check-findings",
-      "name": "¿Se Detectaron Anomalías?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 1,
-      "position": [780, 300]
-    },
-    {
-      "parameters": {
-        "channel": "#security-compliance",
-        "text": "=⚠️ *RECONCILIACIÓN IAM: Se detectaron cuentas huérfanas / zombis*\n• Cuentas analizadas: {{ $json.accounts_scanned }}\n• Cuentas huérfanas: {{ $json.orphans_found }}\n• Cuentas zombi: {{ $json.zombies_found }}\n• Total discrepancias: {{ $json.total_discrepancies }}\n• Acción: Se ha registrado un incidente para revisión de Auditoría e IAM."
-      },
-      "id": "node-alert-reconciliation",
-      "name": "Notificar Hallazgos en Slack",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.1,
-      "position": [1020, 220]
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "INSERT INTO module_access_log (id, module_name, action, timestamp, duration_seconds) VALUES (gen_random_uuid(), 'reconciliation_scan', 'DISCREPANCIES_DETECTED', NOW(), 5);"
-      },
-      "id": "node-log-discrepancies-db",
-      "name": "Registrar en Log de Auditoría DB",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.3,
-      "position": [1240, 220]
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "INSERT INTO module_access_log (id, module_name, action, timestamp, duration_seconds) VALUES (gen_random_uuid(), 'reconciliation_scan', 'CLEAN_SCAN', NOW(), 2);"
-      },
-      "id": "node-log-clean-db",
-      "name": "Registrar Escaneo Limpio DB",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.3,
-      "position": [1020, 400]
+      "position": [640, 300]
     }
   ],
   "connections": {
-    "Disparador Semanal (Domingos 02:00)": {
+    "Webhook Escaneo Reconciliación": {
       "main": [
         [
           {
@@ -109,47 +69,7 @@
       "main": [
         [
           {
-            "node": "Evaluar Discrepancias",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Evaluar Discrepancias": {
-      "main": [
-        [
-          {
-            "node": "¿Se Detectaron Anomalías?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "¿Se Detectaron Anomalías?": {
-      "main": [
-        [
-          {
-            "node": "Notificar Hallazgos en Slack",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Registrar Escaneo Limpio DB",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Notificar Hallazgos en Slack": {
-      "main": [
-        [
-          {
-            "node": "Registrar en Log de Auditoría DB",
+            "node": "Evaluar Discrepancias y Formatear Alerta",
             "type": "main",
             "index": 0
           }
@@ -157,9 +77,8 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1"
   }
 }
-

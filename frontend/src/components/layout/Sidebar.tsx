@@ -22,25 +22,42 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ pendingApprovalsCount = 0 }) => {
-  const { user, logout, hasRole } = useAuth();
+  const { user, logout, hasAnyRole, hasPermission } = useAuth();
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard Ejecutivo', icon: LayoutDashboard },
-    { to: '/employees', label: 'Colaboradores RRHH', icon: Users },
-    { to: '/hr-events', label: 'Eventos JML (Ciclo)', icon: UserCheck },
+    { to: '/employees', label: 'Colaboradores RRHH', icon: Users, permission: 'employees:read' },
+    { to: '/hr-events', label: 'Eventos JML (Ciclo)', icon: UserCheck, permission: 'hr_events:read' },
     {
       to: '/approvals',
       label: 'Aprobaciones',
       icon: FileCheck2,
+      permission: 'approvals:read',
       badge: pendingApprovalsCount > 0 ? pendingApprovalsCount : undefined
     },
-    { to: '/playbooks', label: 'Playbooks JML', icon: BookOpen },
-    { to: '/integrations', label: 'Integraciones IAM', icon: Cpu },
-    { to: '/audit', label: 'Auditoría y Bitácora', icon: History },
-    { to: '/incidents', label: 'Gestión de Incidencias', icon: ShieldAlert },
-    { to: '/reports', label: 'Reportes y Evidencia', icon: FileDown },
-    { to: '/ai-assistant', label: 'Asistente IA Seguridad', icon: Sparkles, highlight: true }
+    {
+      to: '/playbooks',
+      label: 'Playbooks JML',
+      icon: BookOpen,
+      roles: ['Superadministrador', 'Administrador IAM', 'Operador TI', 'Auditor']
+    },
+    {
+      to: '/integrations',
+      label: 'Integraciones IAM',
+      icon: Cpu,
+      roles: ['Superadministrador', 'Administrador IAM']
+    },
+    { to: '/audit', label: 'Auditoría y Bitácora', icon: History, permission: 'audit:read' },
+    { to: '/incidents', label: 'Gestión de Incidencias', icon: ShieldAlert, permission: 'incidents:read' },
+    { to: '/reports', label: 'Reportes y Evidencia', icon: FileDown, permission: 'reports:read' },
+    { to: '/ai-assistant', label: 'Asistente IA Seguridad', icon: Sparkles, highlight: true, permission: 'ai:read' }
   ];
+
+  const visibleNavItems = navItems.filter((item) => {
+    if (item.permission && !hasPermission(item.permission)) return false;
+    if (item.roles && !hasAnyRole(item.roles)) return false;
+    return true;
+  });
 
   return (
     <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-screen select-none">
@@ -57,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ pendingApprovalsCount = 0 }) =
 
       {/* Navigation Links */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {navItems.map((item) => (
+        {visibleNavItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

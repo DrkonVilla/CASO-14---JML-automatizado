@@ -6,6 +6,7 @@ interface AuthContextType extends AuthState {
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   hasRole: (roleName: string) => boolean;
+  hasAnyRole: (roles: string[]) => boolean;
   hasPermission: (permCode: string) => boolean;
 }
 
@@ -81,18 +82,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const hasRole = (roleName: string): boolean => {
     if (!state.user) return false;
     if (state.user.is_superuser) return true;
-    return state.user.roles.some(r => r.name.toLowerCase() === roleName.toLowerCase());
+    return (state.user.roles || []).some(
+      r => r.name.toLowerCase() === roleName.toLowerCase()
+    );
+  };
+
+  const hasAnyRole = (roles: string[]): boolean => {
+    if (!state.user) return false;
+    if (state.user.is_superuser) return true;
+    return roles.some(roleName => hasRole(roleName));
   };
 
   const hasPermission = (permCode: string): boolean => {
     if (!state.user) return false;
     if (state.user.is_superuser) return true;
-    const userPerms = state.user.permissions || [];
-    return userPerms.includes('*') || userPerms.includes(permCode);
+    if ((state.user.roles || []).some(r => r.name.toLowerCase() === 'superadministrador')) {
+      return true;
+    }
+
+    const directPerms = state.user.permissions || [];
+    const rolePerms = (state.user.roles || []).flatMap(r =>
+      (r.permissions || []).map((p: any) => (typeof p === 'string' ? p : p.code))
+    );
+    const allPerms = new Set([...directPerms, ...rolePerms]);
+
+    if (allPerms.has('*') || allPerms.has(permCode)) {
+      return true;
+    }
+
+    // Check wildcard module permission like 'employees:*'
+    const [mod] = permCode.split(':');
+    if (mod && (allPerms.has(`${mod}:*`) || allPerms.has(`${mod}:all`))) {
+      return true;
+    }
+
+    return false;
   };
 
   return (
-    <AuthContext.Provider value={{ ...state, login, logout, hasRole, hasPermission }}>
+    <AuthContext.Provider value={{ ...state, login, logout, hasRole, hasAnyRole, hasPermission }}>
       {children}
     </AuthContext.Provider>
   );

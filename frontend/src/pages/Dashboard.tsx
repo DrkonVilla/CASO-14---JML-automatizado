@@ -15,13 +15,21 @@ import {
   Cpu,
   Layers,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  RotateCcw,
+  Search,
+  BellRing,
+  Zap
 } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { DashboardKPIs } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
+  const { hasAnyRole } = useAuth();
+  const canManageIAM = hasAnyRole(['Superadministrador', 'Administrador IAM']);
+  const canViewPlaybooks = hasAnyRole(['Superadministrador', 'Administrador IAM', 'Operador TI', 'Auditor']);
   const [data, setData] = useState<{
     kpis: DashboardKPIs;
     department_distribution: { department: string; count: number }[];
@@ -59,6 +67,69 @@ export const Dashboard: React.FC = () => {
 
   const { kpis, department_distribution, connected_systems, recent_reconciliation } = data;
   const hasAnomalies = kpis.orphan_accounts > 0 || kpis.zombie_accounts > 0 || kpis.residual_access_detected > 0;
+
+  const n8nWorkflows = [
+    {
+      id: '7yfVots9MKe7mR7l',
+      file: '01_joiner_workflow.json',
+      title: 'JML-01 · Onboarding Automatizado (Joiner)',
+      description: 'Aprovisionamiento coordinado en Entra ID, Active Directory y Google Workspace aplicando matriz RBAC.',
+      trigger: 'Webhook (/webhook/jml-joiner)',
+      policy: 'ISO 27001 A.5.16',
+      badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      icon: UserPlus
+    },
+    {
+      id: 'cQqcQALQlUABioLu',
+      file: '02_mover_workflow.json',
+      title: 'JML-02 · Cambio de Puesto Diferencial (Mover)',
+      description: 'Cálculo delta de privilegios (Current \\ Target) para revocar accesos obsoletos y evitar acumulación de permisos.',
+      trigger: 'Webhook (/webhook/jml-mover)',
+      policy: 'ISO 27001 A.5.18',
+      badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
+      icon: ArrowRightLeft
+    },
+    {
+      id: 'HQbTkqSFAZrJT0vk',
+      file: '03_leaver_workflow.json',
+      title: 'JML-03 · Baja Segura y Revocación Total (Leaver)',
+      description: 'Suspensión no destructiva, revocación inmediata de tokens de sesión y retención legal de buzones.',
+      trigger: 'Webhook (/webhook/jml-leaver)',
+      policy: 'ISO 27001 A.5.18 & A.8.15',
+      badgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+      icon: UserX
+    },
+    {
+      id: 'k9fVots9MKe7mR74',
+      file: '04_error_retry_workflow.json',
+      title: 'JML-04 · Reintentos y Resiliencia (Backoff Exponencial)',
+      description: 'Políticas de reintento automático con retroceso exponencial (30s, 60s, 120s) ante fallos transitorios en APIs IAM.',
+      trigger: 'Webhook (/webhook/jml-retry-handler)',
+      policy: 'Alta Disponibilidad IAM',
+      badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+      icon: RotateCcw
+    },
+    {
+      id: 'p8qBQALQlUABioL5',
+      file: '05_reconciliation_workflow.json',
+      title: 'JML-05 · Conciliación Periódica y Cuentas Huérfanas',
+      description: 'Auditorías programadas (cron) para cotejar identidades activas en sistemas vs. directorio autoritativo.',
+      trigger: 'Cron Semanal & Webhook (/webhook/jml-reconciliation)',
+      policy: 'ISO 27001 A.5.16 (Zero Drift)',
+      badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
+      icon: Search
+    },
+    {
+      id: 'w7bTkqSFAZrJT0v6',
+      file: '06_alerts_notification_workflow.json',
+      title: 'JML-06 · Alertas de Incidentes y Notificaciones',
+      description: 'Clasificación de anomalías por severidad (Crítica, Alta, Media, Baja) y enrutamiento multicanal a SOC/CISO.',
+      trigger: 'Webhook (/webhook/jml-alerts)',
+      policy: 'ISO 27001 A.8.15 & A.8.16',
+      badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+      icon: BellRing
+    }
+  ];
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
@@ -206,13 +277,15 @@ export const Dashboard: React.FC = () => {
               <h3 className="text-sm font-semibold text-white">Sistemas IAM Conectados</h3>
               <p className="text-xs text-slate-400">Estado de los conectores de identidad y aprovisionamiento</p>
             </div>
-            <button
-              onClick={() => navigate('/integrations')}
-              className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1"
-            >
-              <span>Ver Configuración</span>
-              <ExternalLink className="w-3 h-3" />
-            </button>
+            {canManageIAM && (
+              <button
+                onClick={() => navigate('/integrations')}
+                className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1"
+              >
+                <span>Ver Configuración</span>
+                <ExternalLink className="w-3 h-3" />
+              </button>
+            )}
           </div>
 
           <div className="space-y-3">
@@ -275,6 +348,90 @@ export const Dashboard: React.FC = () => {
               );
             })}
           </div>
+        </div>
+      </div>
+
+      {/* Third Row: Active n8n Automation Workflows */}
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <h3 className="text-base font-bold text-white tracking-tight">
+                Flujos de Automatización y Orquestación n8n (Motor Activo)
+              </h3>
+            </div>
+            <p className="text-xs text-slate-400 mt-1">
+              Workflows sincronizados y operativos en el motor n8n para el ciclo Joiner-Mover-Leaver y resiliencia IAM
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            {canViewPlaybooks && (
+              <button
+                onClick={() => navigate('/playbooks')}
+                className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20"
+              >
+                <span>Ver Playbooks JML</span>
+                <ExternalLink className="w-3 h-3" />
+              </button>
+            )}
+            {canManageIAM && (
+              <a
+                href="http://localhost:5678"
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs text-slate-300 hover:text-white font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700"
+              >
+                <span>Editor n8n (5678)</span>
+                <ExternalLink className="w-3 h-3 text-slate-400" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {n8nWorkflows.map((wf) => {
+            const Icon = wf.icon;
+            return (
+              <div
+                key={wf.id}
+                className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${wf.badgeColor}`}>
+                      {wf.file}
+                    </span>
+                    <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      Activo
+                    </span>
+                  </div>
+
+                  <div className="flex items-start gap-3 mt-3">
+                    <div className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-cyan-400 flex-shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-200">{wf.title}</h4>
+                      <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{wf.description}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-800/80 space-y-1.5 text-[10px] font-mono text-slate-400">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">Disparador:</span>
+                    <span className="text-slate-300 truncate max-w-[200px]">{wf.trigger}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500">Normativa:</span>
+                    <span className="text-cyan-400 font-semibold">{wf.policy}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

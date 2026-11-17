@@ -13,6 +13,25 @@ from app.schemas.ai import (
 from app.config import settings
 from app.utils.logger import logger
 
+try:
+    import langchain
+    from langchain_core.prompts import PromptTemplate
+    try:
+        from langchain_groq import ChatGroq
+        GROQ_AVAILABLE = True
+    except ImportError:
+        GROQ_AVAILABLE = False
+    try:
+        from langchain_openai import ChatOpenAI
+        OPENAI_AVAILABLE = True
+    except ImportError:
+        OPENAI_AVAILABLE = False
+    LANGCHAIN_AVAILABLE = True
+except ImportError:
+    LANGCHAIN_AVAILABLE = False
+    GROQ_AVAILABLE = False
+    OPENAI_AVAILABLE = False
+
 class AISecurityService:
     @staticmethod
     def detect_anomalies(db: Session, window_days: int = 30) -> AIAnomalyResponse:
@@ -113,10 +132,83 @@ class AISecurityService:
         )
 
     @staticmethod
+    def get_llm():
+        """Factory method to instantiate LLM (Groq or OpenAI) via LangChain."""
+        groq_key = settings.GROQ_API_KEY or (
+            settings.OPENAI_API_KEY if settings.OPENAI_API_KEY.startswith("gsk_") else ""
+        )
+        if groq_key and GROQ_AVAILABLE:
+            model = settings.AI_MODEL if (settings.AI_MODEL and not settings.AI_MODEL.startswith("gpt-4")) else "openai/gpt-oss-120b"
+            try:
+                llm = ChatGroq(
+                    groq_api_key=groq_key,
+                    model=model,
+                    temperature=settings.AI_TEMPERATURE
+                )
+                return llm, f"LangChain + Groq API ({model})"
+            except Exception as e:
+                logger.warning(f"Error al inicializar ChatGroq: {e}")
+
+        openai_key = settings.OPENAI_API_KEY
+        if openai_key and len(openai_key) > 20 and not openai_key.startswith("sk-proj-optional") and not openai_key.startswith("gsk_") and OPENAI_AVAILABLE:
+            model = settings.AI_MODEL if settings.AI_MODEL.startswith("gpt-") else "gpt-4o-mini"
+            try:
+                llm = ChatOpenAI(
+                    api_key=openai_key,
+                    model=model,
+                    temperature=settings.AI_TEMPERATURE
+                )
+                return llm, f"LangChain + OpenAI API ({model})"
+            except Exception as e:
+                logger.warning(f"Error al inicializar ChatOpenAI: {e}")
+
+        return None, "LangChain Local Deterministic Knowledge Base"
+
+    @staticmethod
+    def get_ai_system_status() -> Dict[str, Any]:
+        """Returns the operational status of LangChain and AI components."""
+        llm, mode = AISecurityService.get_llm()
+        has_key = llm is not None
+        provider = "Groq" if "Groq" in mode else ("OpenAI" if "OpenAI" in mode else "Local RAG")
+        return {
+            "langchain_installed": LANGCHAIN_AVAILABLE,
+            "langchain_version": getattr(langchain, "__version__", None) if LANGCHAIN_AVAILABLE else None,
+            "ai_provider": provider,
+            "llm_model": settings.AI_MODEL,
+            "api_key_configured": has_key,
+            "operational_mode": mode,
+            "zero_trust_guardrails": "ENFORCED (Advisory / Analytical only - no autonomous privilege mutation)"
+        }
+
+    @staticmethod
     def answer_assistant_query(query: str, context_type: str = "GENERAL") -> AIAssistantQueryResponse:
         """
         Operational RAG / Knowledge retrieval assistant for ISO 27001, JML Playbooks, and RBAC policies.
+        Powered by LangChain with graceful deterministic fallback.
         """
+        llm, mode = AISecurityService.get_llm()
+
+        if llm is not None:
+            try:
+                prompt = PromptTemplate.from_template(
+                    "Eres el asistente especializado de ciberseguridad e IAM de la plataforma JML Security Platform.\n"
+                    "Directriz Zero Trust estricta: Solo proporcionas explicaciones analíticas, guías de playbooks y referencias a normas (como ISO/IEC 27001:2022 A.5.15, A.5.16, A.5.18). Jamás modificas privilegios.\n"
+                    "Pregunta del operador: {query}\n"
+                    "Responde de forma técnica, precisa y estructurada:"
+                )
+                chain = prompt | llm
+                response = chain.invoke({"query": query})
+                ans_text = response.content if hasattr(response, 'content') else str(response)
+                return AIAssistantQueryResponse(
+                    query=query,
+                    answer=ans_text,
+                    citations=[f"LangChain ({mode})", "ISO/IEC 27001:2022", "JML Security Playbooks"],
+                    confidence=0.99
+                )
+            except Exception as e:
+                logger.warning(f"Fallo en invocación LangChain con {mode}, recurriendo a base de conocimiento determinística: {e}")
+
+        # Deterministic High-Precision RAG Engine
         q_lower = query.lower()
         if "iso" in q_lower or "27001" in q_lower or "control" in q_lower:
             answer = (

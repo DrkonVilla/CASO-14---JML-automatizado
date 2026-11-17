@@ -13,12 +13,28 @@ if db_url.startswith("postgresql://"):
 connect_args = {}
 if db_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
+else:
+    # Set short connect timeout for PostgreSQL so fallback to SQLite is fast when running outside Docker
+    connect_args = {"connect_timeout": 3}
 
-engine = create_engine(
-    db_url,
-    connect_args=connect_args,
-    pool_pre_ping=True
-)
+try:
+    engine = create_engine(
+        db_url,
+        connect_args=connect_args,
+        pool_pre_ping=True
+    )
+    # Test connection if PostgreSQL
+    if not db_url.startswith("sqlite"):
+        with engine.connect() as test_conn:
+            pass
+except Exception as e:
+    # Fallback to local SQLite when PostgreSQL host is not reachable outside Docker
+    db_url = "sqlite:///./jml_platform.db"
+    connect_args = {"check_same_thread": False}
+    engine = create_engine(
+        db_url,
+        connect_args=connect_args
+    )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

@@ -147,7 +147,7 @@ def run_suite():
         ev = create_hr_event(ev_in, hr_user, db)
         joiner_event_id = ev.id
 
-        exec_res = execute_hr_event(ev.id, admin_user, db)
+        exec_res = execute_hr_event(ev.id, admin_user, db, direct=True)
         assert exec_res.status == "SUCCESS"
         assert len(exec_res.steps) >= 3
 
@@ -159,7 +159,7 @@ def run_suite():
 
     # 5. JML Idempotency check
     def t5():
-        dup_exec = execute_hr_event(joiner_event_id, admin_user, db)
+        dup_exec = execute_hr_event(joiner_event_id, admin_user, db, direct=True)
         assert dup_exec.status == "SUCCESS"
     assert_test("Módulo 4: Garantía de Idempotencia en eventos Joiner duplicados", t5)
 
@@ -174,7 +174,7 @@ def run_suite():
             payload={"target_department_id": fin_dept.id, "target_position_id": fin_pos.id}
         )
         ev = create_hr_event(ev_in, hr_user, db)
-        exec_res = execute_hr_event(ev.id, admin_user, db)
+        exec_res = execute_hr_event(ev.id, admin_user, db, direct=True)
         assert exec_res.status == "SUCCESS"
 
         emp = db.query(Employee).filter(Employee.id == new_emp_id).first()
@@ -189,7 +189,7 @@ def run_suite():
             effective_date=date.today()
         )
         ev = create_hr_event(ev_in, hr_user, db)
-        exec_res = execute_hr_event(ev.id, admin_user, db)
+        exec_res = execute_hr_event(ev.id, admin_user, db, direct=True)
         assert exec_res.status == "SUCCESS"
 
         emp = db.query(Employee).filter(Employee.id == new_emp_id).first()

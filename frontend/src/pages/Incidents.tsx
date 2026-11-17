@@ -2,8 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { ShieldAlert, AlertCircle, CheckCircle, Clock, Search, X, Sparkles } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { SecurityIncident } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Incidents: React.FC = () => {
+  const { hasPermission } = useAuth();
+  const canManageIncidents = hasPermission('incidents:write');
   const [incidents, setIncidents] = useState<SecurityIncident[]>([]);
   const [selectedInc, setSelectedInc] = useState<SecurityIncident | null>(null);
   const [resolutionNotes, setResolutionNotes] = useState('');
@@ -99,12 +102,18 @@ export const Incidents: React.FC = () => {
                     </span>
                   </td>
                   <td className="px-5 py-3.5 text-right">
-                    <button
-                      onClick={() => setSelectedInc(inc)}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold ml-auto"
-                    >
-                      Gestionar
-                    </button>
+                    {canManageIncidents ? (
+                      <button
+                        onClick={() => setSelectedInc(inc)}
+                        className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold ml-auto"
+                      >
+                        Gestionar
+                      </button>
+                    ) : (
+                      <span className="text-[11px] text-slate-500 font-medium">
+                        Monitoreo
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

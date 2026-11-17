@@ -11,11 +11,20 @@ export interface User {
   permissions?: string[];
 }
 
+export interface Permission {
+  id?: string;
+  code: string;
+  module?: string;
+  action?: string;
+  description?: string;
+}
+
 export interface Role {
   id: string;
   name: string;
   description?: string;
   is_system_role: boolean;
+  permissions?: Permission[];
 }
 
 export interface AuthState {

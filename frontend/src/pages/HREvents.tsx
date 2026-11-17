@@ -17,8 +17,12 @@ import {
 } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { HREvent, Employee, WorkflowExecution } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 
 export const HREvents: React.FC = () => {
+  const { hasPermission } = useAuth();
+  const canWriteEvent = hasPermission('hr_events:write');
+  const canExecute = hasPermission('provisioning:execute');
   const [events, setEvents] = useState<HREvent[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [departments, setDepartments] = useState<any[]>([]);
@@ -133,13 +137,15 @@ export const HREvents: React.FC = () => {
           </p>
         </div>
 
-        <button
-          onClick={() => setShowNewEventModal(true)}
-          className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2"
-        >
-          <UserCheck className="w-3.5 h-3.5" />
-          <span>Registrar Evento de RR. HH.</span>
-        </button>
+        {canWriteEvent && (
+          <button
+            onClick={() => setShowNewEventModal(true)}
+            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2"
+          >
+            <UserCheck className="w-3.5 h-3.5" />
+            <span>Registrar Evento de RR. HH.</span>
+          </button>
+        )}
       </div>
 
       {/* Events Table */}
@@ -200,23 +206,29 @@ export const HREvents: React.FC = () => {
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       {ev.status === 'PENDING' ? (
-                        <button
-                          onClick={() => handleExecute(ev.id)}
-                          disabled={isExecuting}
-                          className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-cyan-600/20 transition flex items-center gap-1.5 ml-auto disabled:opacity-50"
-                        >
-                          {isExecuting ? (
-                            <>
-                              <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                              <span>Ejecutando...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Play className="w-3 h-3" />
-                              <span>Ejecutar Flujo</span>
-                            </>
-                          )}
-                        </button>
+                        canExecute ? (
+                          <button
+                            onClick={() => handleExecute(ev.id)}
+                            disabled={isExecuting}
+                            className="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-cyan-600/20 transition flex items-center gap-1.5 ml-auto disabled:opacity-50"
+                          >
+                            {isExecuting ? (
+                              <>
+                                <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                <span>Ejecutando...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Play className="w-3 h-3" />
+                                <span>Ejecutar Flujo</span>
+                              </>
+                            )}
+                          </button>
+                        ) : (
+                          <span className="px-2.5 py-1 text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full inline-block">
+                            Pendiente TI
+                          </span>
+                        )
                       ) : (
                         <span className="text-[11px] text-slate-500 font-medium italic">
                           Completado

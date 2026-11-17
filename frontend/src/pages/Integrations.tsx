@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Cpu, CheckCircle2, AlertTriangle, RefreshCw, Server, ShieldCheck, Zap, ExternalLink } from 'lucide-react';
 import { ApiService } from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Integrations: React.FC = () => {
+  const { hasAnyRole } = useAuth();
+  const canManageIntegrations = hasAnyRole(['Superadministrador', 'Administrador IAM']);
   const [integrations, setIntegrations] = useState<any[]>([]);
   const [testingId, setTestingId] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<any | null>(null);
@@ -76,27 +79,31 @@ export const Integrations: React.FC = () => {
 
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
               <span className="text-[11px] text-slate-500">Cifrado TLS v1.3 • Zero Trust</span>
-              <div className="flex items-center gap-2">
-                {item.id === 'n8n-engine' && (
-                  <a
-                    href="http://localhost:5678"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-1.5 bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-400 border border-cyan-500/30 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
+              {canManageIntegrations ? (
+                <div className="flex items-center gap-2">
+                  {item.id === 'n8n-engine' && (
+                    <a
+                      href="http://localhost:5678"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-1.5 bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-400 border border-cyan-500/30 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Abrir Consola</span>
+                    </a>
+                  )}
+                  <button
+                    onClick={() => handleTestConnection(item.id)}
+                    disabled={testingId === item.id}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-medium transition flex items-center gap-2"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Abrir Consola</span>
-                  </a>
-                )}
-                <button
-                  onClick={() => handleTestConnection(item.id)}
-                  disabled={testingId === item.id}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-medium transition flex items-center gap-2"
-                >
-                  <Zap className={`w-3.5 h-3.5 ${testingId === item.id ? 'animate-bounce text-cyan-400' : 'text-amber-400'}`} />
-                  <span>Probar Conectividad</span>
-                </button>
-              </div>
+                    <Zap className={`w-3.5 h-3.5 ${testingId === item.id ? 'animate-bounce text-cyan-400' : 'text-amber-400'}`} />
+                    <span>Probar Conectividad</span>
+                  </button>
+                </div>
+              ) : (
+                <span className="text-[11px] text-slate-400 font-mono">Conector en Servicio</span>
+              )}
             </div>
           </div>
         ))}

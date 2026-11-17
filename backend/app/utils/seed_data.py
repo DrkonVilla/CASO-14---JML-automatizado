@@ -279,6 +279,33 @@ def seed_database(db: Session):
             "description": "Revocación inmediata de tokens de sesión, suspensión de cuentas y retención de información.",
             "requires_approval": False,
             "workflow_definition": {"steps": ["revoke_sessions", "disable_accounts", "verify_status", "archive_flag", "notify_security"]}
+        },
+        {
+            "code": "PB-RETRY-EXP",
+            "name": "Playbook de Resiliencia y Reintentos (Exponential Backoff)",
+            "event_type": "RETRY",
+            "version": "1.0.0",
+            "description": "Aplica políticas de reintento automático con retroceso exponencial ante caídas temporales de APIs de proveedores IAM.",
+            "requires_approval": False,
+            "workflow_definition": {"steps": ["eval_failure", "calc_backoff", "wait_delay", "retry_fastapi", "escalate_incident_if_exhausted"]}
+        },
+        {
+            "code": "PB-RECON-CRON",
+            "name": "Playbook de Conciliación Periódica (Detección de Huérfanas)",
+            "event_type": "RECONCILIATION",
+            "version": "1.0.0",
+            "description": "Auditorías programadas para cotejar identidades activas vs. directorio autoritativo y detectar cuentas zombi o huérfanas.",
+            "requires_approval": False,
+            "workflow_definition": {"steps": ["cron_trigger", "scan_target_systems", "compare_authoritative_hr", "flag_orphans", "alert_compliance", "audit_log"]}
+        },
+        {
+            "code": "PB-ALERT-SOC",
+            "name": "Playbook de Enrutamiento y Notificación de Alertas",
+            "event_type": "SECURITY_ALERT",
+            "version": "1.0.0",
+            "description": "Clasificación de incidentes por severidad (Crítica, Alta, Media, Baja) y despacho multicanal a CISO, SOC y equipos TI.",
+            "requires_approval": False,
+            "workflow_definition": {"steps": ["ingest_alert", "classify_severity", "route_switch", "notify_slack", "email_ciso", "log_audit_db"]}
         }
     ]
     for pb in playbooks:

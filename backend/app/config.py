@@ -30,9 +30,12 @@ class Settings(BaseSettings):
     N8N_API_KEY: str = os.getenv("N8N_API_KEY", "generate_a_long_random_string_for_webhook_signature")
     JML_WEBHOOK_SECRET: str = os.getenv("JML_WEBHOOK_SECRET", "generate_a_long_random_string_for_webhook_signature")
     
-    # AI / LLM Configuration
+    # AI / LLM Configuration (Groq & OpenAI support)
+    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
-    AI_MODEL: str = os.getenv("AI_MODEL", "gpt-4o-mini")
+    AI_PROVIDER: str = os.getenv("AI_PROVIDER", "groq")
+    AI_MODEL: str = os.getenv("AI_MODEL", os.getenv("LLM_MODEL", "openai/gpt-oss-120b"))
+    AI_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.0"))
     
     # Simulated vs Real IAM
     USE_MOCK_IAM: bool = (os.getenv("USE_MOCK_IAM", "").lower() in ("true", "1", "yes")) or (os.getenv("IAM_SIMULATOR_MODE", "true").lower() in ("true", "1", "yes"))

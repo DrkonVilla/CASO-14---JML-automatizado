@@ -92,5 +92,14 @@ def logout(
 
 @router.get("/me", response_model=UserResponse)
 def get_current_user_profile(current_user: User = Depends(get_current_user)):
-    return current_user
+    user_data = UserResponse.model_validate(current_user)
+    if current_user.is_superuser:
+        user_data.permissions = ["*"]
+    else:
+        perms = set()
+        for role in current_user.roles:
+            for p in role.permissions:
+                perms.add(p.code)
+        user_data.permissions = sorted(list(perms))
+    return user_data
 

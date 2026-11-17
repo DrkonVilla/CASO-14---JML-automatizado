@@ -164,8 +164,9 @@ export class ApiService {
     });
   }
 
-  static async executeHREvent(eventId: string) {
-    return this.request<any>(`/hr-events/${eventId}/execute`, {
+  static async executeHREvent(eventId: string, direct: boolean = true) {
+    const query = direct ? '?direct=true' : '';
+    return this.request<any>(`/hr-events/${eventId}/execute${query}`, {
       method: 'POST'
     });
   }

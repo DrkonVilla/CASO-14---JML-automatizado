@@ -93,6 +93,7 @@ def get_execution_details(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ejecución no encontrada")
     return execution
 
+@router.post("/retry/{execution_id}", response_model=WorkflowExecutionResponse)
 @router.post("/executions/{execution_id}/retry", response_model=WorkflowExecutionResponse)
 def retry_execution(
     execution_id: str,
@@ -110,6 +111,7 @@ def retry_execution(
     return JMLEngine.process_event(db, execution.hr_event_id, operator_user=current_user)
 
 @router.post("/reconcile")
+@router.post("/reconciliation/scan")
 def trigger_reconciliation(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)

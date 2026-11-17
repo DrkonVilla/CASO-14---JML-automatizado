@@ -12,6 +12,12 @@ from app.models.auth import User
 
 router = APIRouter()
 
+@router.get("/status")
+def get_ai_status(
+    current_user: User = Depends(get_current_user)
+):
+    return AISecurityService.get_ai_system_status()
+
 @router.post("/anomalies", response_model=AIAnomalyResponse)
 def detect_anomalies(
     req: AIAnomalyDetectionRequest = AIAnomalyDetectionRequest(),

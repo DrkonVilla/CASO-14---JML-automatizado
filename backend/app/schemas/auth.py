@@ -103,6 +103,7 @@ class UserResponse(BaseModel):
     last_login: Optional[datetime] = None
     roles: List[RoleResponse] = []
     profile: Optional[UserProfileResponse] = None
+    permissions: List[str] = []
 
     class Config:
         from_attributes = True

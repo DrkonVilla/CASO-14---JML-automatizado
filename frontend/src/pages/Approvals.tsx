@@ -15,7 +15,8 @@ import { ApprovalRequest } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 
 export const Approvals: React.FC = () => {
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
+  const canApprove = hasPermission('approvals:approve');
   const [approvals, setApprovals] = useState<ApprovalRequest[]>([]);
   const [filter, setFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('PENDING');
   const [loading, setLoading] = useState(true);
@@ -176,12 +177,18 @@ export const Approvals: React.FC = () => {
                   </td>
                   <td className="px-5 py-3.5 text-right">
                     {req.status === 'PENDING' ? (
-                      <button
-                        onClick={() => setSelectedReq(req)}
-                        className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold transition ml-auto"
-                      >
-                        Evaluar Solicitud
-                      </button>
+                      canApprove ? (
+                        <button
+                          onClick={() => setSelectedReq(req)}
+                          className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold transition ml-auto"
+                        >
+                          Evaluar Solicitud
+                        </button>
+                      ) : (
+                        <span className="px-2.5 py-1 text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full inline-block">
+                          Pendiente Aprobador
+                        </span>
+                      )
                     ) : (
                       <span className="text-[11px] text-slate-500 font-medium">
                         {req.decision_reason || 'Dictamen cerrado'}
