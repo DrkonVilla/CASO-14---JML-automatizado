@@ -77,6 +77,63 @@ def _normalize_text(text: str) -> str:
 
 class AISecurityService:
     _last_gemini_error: Optional[str] = None
+    _cached_gemini_models: Optional[List[str]] = None
+
+    @staticmethod
+    def _get_candidate_gemini_models() -> List[str]:
+        """
+        Builds ordered candidate Gemini models prioritizing current active models
+        (gemini-3.5-flash-lite, gemini-3.8-flash) and optionally discovering live models
+        available to this API key via the Models API.
+        """
+        base = [
+            "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-3.5-flash",
+            "gemini-3.0-flash",
+            "gemini-2.5-flash",
+        ]
+        ordered: List[str] = []
+        # Prefer configured model first UNLESS it's a known deprecated 2.x default while newer 3.x models exist
+        cfg = (settings.GEMINI_MODEL or "").strip()
+        if cfg and not cfg.startswith(("gemini-2.0-", "gemini-2.5-")):
+            ordered.append(cfg)
+        for m in base:
+            if m not in ordered:
+                ordered.append(m)
+        if cfg and cfg not in ordered:
+            ordered.append(cfg)
+
+        # Append dynamically discovered flash models for this key (cached once)
+        if AISecurityService._cached_gemini_models is None and AISecurityService._has_valid_gemini_key():
+            discovered: List[str] = []
+            try:
+                if GEMINI_SDK_AVAILABLE and genai is not None:
+                    client = genai.Client(api_key=settings.GEMINI_API_KEY.strip())
+                    for model_obj in client.models.list():
+                        m_name = str(getattr(model_obj, "name", "") or "").replace("models/", "")
+                        if "gemini" in m_name and "flash" in m_name and "embedding" not in m_name:
+                            discovered.append(m_name)
+                elif HTTPX_AVAILABLE and httpx is not None:
+                    with httpx.Client(timeout=8.0) as client:
+                        r = client.get(
+                            "https://generativelanguage.googleapis.com/v1beta/models",
+                            headers={"x-goog-api-key": settings.GEMINI_API_KEY.strip()},
+                        )
+                        if r.status_code == 200:
+                            for item in r.json().get("models", []):
+                                m_name = str(item.get("name", "")).replace("models/", "")
+                                methods = item.get("supportedGenerationMethods", [])
+                                if "gemini" in m_name and "flash" in m_name and "generateContent" in methods:
+                                    discovered.append(m_name)
+            except Exception as e:
+                logger.warning(f"Gemini model auto-discovery skipped: {e}")
+            AISecurityService._cached_gemini_models = discovered[:6]
+
+        for dm in (AISecurityService._cached_gemini_models or []):
+            if dm not in ordered:
+                ordered.append(dm)
+        return ordered
 
     @staticmethod
     def _parse_json_safely(raw_text: str) -> Optional[Dict[str, Any]]:
@@ -412,10 +469,7 @@ class AISecurityService:
             f"Respond in {lang_name} as valid JSON."
         )
 
-        candidate_models: List[str] = []
-        for m in (settings.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"):
-            if m and m not in candidate_models:
-                candidate_models.append(m)
+        candidate_models = AISecurityService._get_candidate_gemini_models()
 
         # 1. Preferred: official google-genai SDK (tries configured model + fallbacks)
         if GEMINI_SDK_AVAILABLE and genai is not None:
@@ -441,13 +495,13 @@ class AISecurityService:
                     AISecurityService._last_gemini_error = f"SDK({model_name}): {str(e)[:220]}"
                     logger.warning(f"Gemini SDK call failed for {model_name}: {e}")
 
-        # 2. Secondary: Direct Gemini REST API via httpx
+        # 2. Secondary: Direct Gemini REST API via httpx (API key in header, never in URL logs)
         if HTTPX_AVAILABLE and httpx is not None:
             for model_name in candidate_models:
                 try:
                     url = (
                         f"https://generativelanguage.googleapis.com/v1beta/models/"
-                        f"{model_name}:generateContent?key={settings.GEMINI_API_KEY.strip()}"
+                        f"{model_name}:generateContent"
                     )
                     payload = {
                         "system_instruction": {"parts": [{"text": system_instruction}]},
@@ -458,7 +512,11 @@ class AISecurityService:
                         },
                     }
                     with httpx.Client(timeout=15.0) as client:
-                        r = client.post(url, json=payload)
+                        r = client.post(
+                            url,
+                            json=payload,
+                            headers={"x-goog-api-key": settings.GEMINI_API_KEY.strip()},
+                        )
                         r.raise_for_status()
                         data = r.json()
                         parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
@@ -741,13 +799,10 @@ class AISecurityService:
                 f"Transcribe the audio and respond in valid JSON."
             )
 
-            candidate_models: List[str] = []
-            for m in (settings.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"):
-                if m and m not in candidate_models:
-                    candidate_models.append(m)
+            candidate_models = AISecurityService._get_candidate_gemini_models()
 
             parsed: Optional[Dict[str, Any]] = None
-            model_used = settings.GEMINI_MODEL
+            model_used = candidate_models[0] if candidate_models else settings.GEMINI_MODEL
 
             # 1. Google GenAI SDK multimodal audio
             if GEMINI_SDK_AVAILABLE and genai is not None and genai_types is not None:
@@ -775,13 +830,13 @@ class AISecurityService:
                         AISecurityService._last_gemini_error = f"AudioSDK({m_name}): {str(e)[:220]}"
                         logger.warning(f"Gemini audio SDK failed for {m_name}: {e}")
 
-            # 2. REST API multimodal audio fallback
+            # 2. REST API multimodal audio fallback (API key passed securely in header)
             if parsed is None and HTTPX_AVAILABLE and httpx is not None:
                 for m_name in candidate_models:
                     try:
                         url = (
                             f"https://generativelanguage.googleapis.com/v1beta/models/"
-                            f"{m_name}:generateContent?key={settings.GEMINI_API_KEY.strip()}"
+                            f"{m_name}:generateContent"
                         )
                         payload = {
                             "system_instruction": {"parts": [{"text": system_instruction}]},
@@ -798,7 +853,11 @@ class AISecurityService:
                             },
                         }
                         with httpx.Client(timeout=25.0) as client:
-                            r = client.post(url, json=payload)
+                            r = client.post(
+                                url,
+                                json=payload,
+                                headers={"x-goog-api-key": settings.GEMINI_API_KEY.strip()},
+                            )
                             r.raise_for_status()
                             body = r.json()
                             parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])

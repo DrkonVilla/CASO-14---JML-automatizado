@@ -34,11 +34,11 @@ class Settings(BaseSettings):
     
     # AI / LLM Configuration (Google Gemini API primary, Groq & OpenAI secondary)
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
     AI_PROVIDER: str = os.getenv("AI_PROVIDER", "gemini")
-    AI_MODEL: str = os.getenv("AI_MODEL", os.getenv("LLM_MODEL", "gemini-2.5-flash"))
+    AI_MODEL: str = os.getenv("AI_MODEL", os.getenv("LLM_MODEL", "gemini-3.5-flash-lite"))
     AI_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.2"))
     
     # Simulated vs Real IAM

@@ -270,7 +270,7 @@ export const AIAssistant: React.FC = () => {
             <Cpu className="w-3.5 h-3.5 text-purple-400" />
             <span className="text-slate-400">{isEn ? 'Engine:' : 'Motor:'}</span>
             <span className="font-semibold text-cyan-400">
-              {aiStatus?.ai_provider || 'Google Gemini'} ({aiStatus?.gemini_model || 'gemini-2.5-flash'})
+              {aiStatus?.ai_provider || 'Google Gemini'} ({aiStatus?.gemini_model || 'gemini-3.5-flash-lite'})
             </span>
           </div>
           <button
