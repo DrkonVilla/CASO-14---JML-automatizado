@@ -6,6 +6,7 @@ export const Reports: React.FC = () => {
   const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [generatingType, setGeneratingType] = useState<string | null>(null);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   const loadHistory = async () => {
     try {
@@ -159,15 +160,24 @@ export const Reports: React.FC = () => {
                   </td>
                   <td className="px-5 py-3.5 text-right">
                     <button
-                      onClick={() => {
-                        const ext = (rep.file_format || 'pdf').toLowerCase();
-                        const filename = `${rep.report_title.replace(/\s+/g, '_')}.${ext}`;
-                        ApiService.downloadReport(rep.id, filename).catch((err) => alert(`Error al descargar: ${err.message}`));
+                      onClick={async () => {
+                        try {
+                          setDownloadingId(rep.id);
+                          const ext = (rep.file_format || 'pdf').toLowerCase();
+                          const cleanTitle = rep.report_title.replace(/[^\w\s-]/gi, '').replace(/\s+/g, '_');
+                          const filename = `${cleanTitle}.${ext}`;
+                          await ApiService.downloadReport(rep.id, filename);
+                        } catch (err: any) {
+                          alert(`Error al descargar: ${err.message}`);
+                        } finally {
+                          setDownloadingId(null);
+                        }
                       }}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition ml-auto"
+                      disabled={downloadingId === rep.id}
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition ml-auto"
                     >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Descargar</span>
+                      <Download className={`w-3.5 h-3.5 ${downloadingId === rep.id ? 'animate-bounce' : ''}`} />
+                      <span>{downloadingId === rep.id ? 'Descargando...' : 'Descargar'}</span>
                     </button>
                   </td>
                 </tr>

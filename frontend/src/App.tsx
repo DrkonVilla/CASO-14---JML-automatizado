@@ -1,7 +1,11 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { AuthProvider } from './contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 import { Layout } from './components/layout/Layout';
+
+// Pages
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Employees } from './pages/Employees';
@@ -14,111 +18,34 @@ import { Incidents } from './pages/Incidents';
 import { Reports } from './pages/Reports';
 import { AIAssistant } from './pages/AIAssistant';
 
-const ProtectedRoute: React.FC<{
-  permission?: string;
-  roles?: string[];
-  children: React.ReactNode;
-}> = ({ permission, roles, children }) => {
-  const { hasPermission, hasAnyRole } = useAuth();
-
-  if (permission && !hasPermission(permission)) {
-    return <Navigate to="/dashboard" replace />;
-  }
-  if (roles && !hasAnyRole(roles)) {
-    return <Navigate to="/dashboard" replace />;
-  }
-  return <>{children}</>;
-};
-
-export const App: React.FC = () => {
+export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route
-              path="employees"
-              element={
-                <ProtectedRoute permission="employees:read">
-                  <Employees />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="hr-events"
-              element={
-                <ProtectedRoute permission="hr_events:read">
-                  <HREvents />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="approvals"
-              element={
-                <ProtectedRoute permission="approvals:read">
-                  <Approvals />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="playbooks"
-              element={
-                <ProtectedRoute roles={['Superadministrador', 'Administrador IAM', 'Operador TI', 'Auditor']}>
-                  <Playbooks />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="integrations"
-              element={
-                <ProtectedRoute roles={['Superadministrador', 'Administrador IAM']}>
-                  <Integrations />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="audit"
-              element={
-                <ProtectedRoute permission="audit:read">
-                  <AuditLogs />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="incidents"
-              element={
-                <ProtectedRoute permission="incidents:read">
-                  <Incidents />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="reports"
-              element={
-                <ProtectedRoute permission="reports:read">
-                  <Reports />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="ai-assistant"
-              element={
-                <ProtectedRoute permission="ai:read">
-                  <AIAssistant />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
+    <ThemeProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<Login />} />
 
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<Navigate to="/dashboard" replace />} />
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="employees" element={<Employees />} />
+                <Route path="hr-events" element={<HREvents />} />
+                <Route path="approvals" element={<Approvals />} />
+                <Route path="playbooks" element={<Playbooks />} />
+                <Route path="integrations" element={<Integrations />} />
+                <Route path="audit" element={<AuditLogs />} />
+                <Route path="incidents" element={<Incidents />} />
+                <Route path="reports" element={<Reports />} />
+                <Route path="ai-assistant" element={<AIAssistant />} />
+              </Route>
+
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
-};
-export default App;
-
+}

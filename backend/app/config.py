@@ -15,7 +15,9 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./jml_platform.db")
     
-    # CORS
+    # CORS (combines local dev origins with CORS_ORIGINS / FRONTEND_URL env vars for cloud hosting)
+    CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "")
+    FRONTEND_URL: str = os.getenv("FRONTEND_URL", "")
     BACKEND_CORS_ORIGINS: List[str] = [
         "http://localhost:5173",
         "http://localhost:3000",
@@ -30,12 +32,14 @@ class Settings(BaseSettings):
     N8N_API_KEY: str = os.getenv("N8N_API_KEY", "generate_a_long_random_string_for_webhook_signature")
     JML_WEBHOOK_SECRET: str = os.getenv("JML_WEBHOOK_SECRET", "generate_a_long_random_string_for_webhook_signature")
     
-    # AI / LLM Configuration (Groq & OpenAI support)
+    # AI / LLM Configuration (Google Gemini API primary, Groq & OpenAI secondary)
+    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
-    AI_PROVIDER: str = os.getenv("AI_PROVIDER", "groq")
-    AI_MODEL: str = os.getenv("AI_MODEL", os.getenv("LLM_MODEL", "openai/gpt-oss-120b"))
-    AI_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.0"))
+    AI_PROVIDER: str = os.getenv("AI_PROVIDER", "gemini")
+    AI_MODEL: str = os.getenv("AI_MODEL", os.getenv("LLM_MODEL", "gemini-2.5-flash"))
+    AI_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.2"))
     
     # Simulated vs Real IAM
     USE_MOCK_IAM: bool = (os.getenv("USE_MOCK_IAM", "").lower() in ("true", "1", "yes")) or (os.getenv("IAM_SIMULATOR_MODE", "true").lower() in ("true", "1", "yes"))
@@ -59,4 +63,14 @@ class Settings(BaseSettings):
         extra = "ignore"
 
 settings = Settings()
+
+# Merge dynamic CORS origins from environment variables (Vercel / Render / custom domains)
+_extra_origins = []
+if settings.CORS_ORIGINS:
+    _extra_origins.extend([o.strip().rstrip("/") for o in settings.CORS_ORIGINS.split(",") if o.strip()])
+if settings.FRONTEND_URL:
+    _extra_origins.append(settings.FRONTEND_URL.strip().rstrip("/"))
+for _origin in _extra_origins:
+    if _origin and _origin not in settings.BACKEND_CORS_ORIGINS:
+        settings.BACKEND_CORS_ORIGINS.append(_origin)
 

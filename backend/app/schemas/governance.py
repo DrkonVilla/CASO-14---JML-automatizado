@@ -56,6 +56,12 @@ class ModuleAccessLogCreate(BaseModel):
     ip_address: Optional[str] = None
     user_agent: Optional[str] = None
 
+class UIEventLogCreate(BaseModel):
+    action: str  # THEME_CHANGE, LANGUAGE_CHANGE, VOICE_COMMAND_EXECUTED, etc.
+    resource: str = "UI_PREFERENCE"
+    status: str = "SUCCESS"
+    details: Optional[Dict[str, Any]] = None
+
 class ModuleAccessLogResponse(BaseModel):
     id: str
     user_id: Optional[str] = None

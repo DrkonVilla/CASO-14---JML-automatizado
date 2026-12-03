@@ -24,10 +24,13 @@ import {
 import { ApiService } from '../services/api';
 import { DashboardKPIs } from '../types';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const { hasAnyRole } = useAuth();
+  const { language, t } = useLanguage();
+  const isEn = language === 'en';
   const canManageIAM = hasAnyRole(['Superadministrador', 'Administrador IAM']);
   const canViewPlaybooks = hasAnyRole(['Superadministrador', 'Administrador IAM', 'Operador TI', 'Auditor']);
   const [data, setData] = useState<{
@@ -59,7 +62,7 @@ export const Dashboard: React.FC = () => {
       <div className="flex items-center justify-center h-96 text-slate-500">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono">CARGANDO MÉTRICAS JML Y CONCILIACIÓN...</p>
+          <p className="text-xs font-mono">{t('common.loading_metrics')}</p>
         </div>
       </div>
     );
@@ -136,26 +139,30 @@ export const Dashboard: React.FC = () => {
       {/* Title & Quick Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Centro de Control de Identidades y Accesos</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">
+            {isEn ? 'Identity & Access Operations Center' : 'Centro de Control de Identidades y Accesos'}
+          </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Monitoreo en tiempo real del ciclo Joiner – Mover – Leaver y cumplimiento ISO/IEC 27001:2022
+            {isEn
+              ? 'Real-time monitoring of Joiner – Mover – Leaver lifecycle and ISO/IEC 27001:2022 compliance'
+              : 'Monitoreo en tiempo real del ciclo Joiner – Mover – Leaver y cumplimiento ISO/IEC 27001:2022'}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/hr-events')}
-            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2"
+            className="keep-white px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold rounded-lg shadow-lg shadow-cyan-600/20 transition flex items-center gap-2"
           >
             <UserPlus className="w-3.5 h-3.5" />
-            <span>Gestionar Evento JML</span>
+            <span>{isEn ? 'Manage JML Event' : 'Gestionar Evento JML'}</span>
           </button>
           <button
             onClick={() => navigate('/reports')}
             className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition flex items-center gap-2"
           >
             <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Descargar Reporte</span>
+            <span>{isEn ? 'Download Report' : 'Descargar Reporte'}</span>
           </button>
         </div>
       </div>
@@ -193,45 +200,53 @@ export const Dashboard: React.FC = () => {
         {/* Colaboradores */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Colaboradores</span>
+            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+              {isEn ? 'Employees' : 'Colaboradores'}
+            </span>
             <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-white">{kpis.active_employees}</span>
-            <span className="text-xs text-slate-400">activos de {kpis.total_employees}</span>
+            <span className="text-xs text-slate-400">
+              {isEn ? `active of ${kpis.total_employees}` : `activos de ${kpis.total_employees}`}
+            </span>
           </div>
           <div className="mt-3 flex items-center gap-3 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2.5">
-            <span>+{kpis.pending_joiners} pendientes</span>
+            <span>+{kpis.pending_joiners} {isEn ? 'pending' : 'pendientes'}</span>
             <span>•</span>
-            <span className="text-rose-400">{kpis.terminated_employees} bajas</span>
+            <span className="text-rose-400">{kpis.terminated_employees} {isEn ? 'leavers' : 'bajas'}</span>
           </div>
         </div>
 
         {/* Cuentas Gestionadas */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Cuentas Cloud / AD</span>
+            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+              {isEn ? 'Cloud / AD Accounts' : 'Cuentas Cloud / AD'}
+            </span>
             <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
               <Layers className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-white">{kpis.active_accounts}</span>
-            <span className="text-xs text-slate-400">activas</span>
+            <span className="text-xs text-slate-400">{isEn ? 'active' : 'activas'}</span>
           </div>
           <div className="mt-3 flex items-center gap-3 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2.5">
-            <span className="text-amber-400">{kpis.suspended_accounts} suspendidas</span>
+            <span className="text-amber-400">{kpis.suspended_accounts} {isEn ? 'suspended' : 'suspendidas'}</span>
             <span>•</span>
-            <span className="text-rose-400">{kpis.orphan_accounts} huérfanas</span>
+            <span className="text-rose-400">{kpis.orphan_accounts} {isEn ? 'orphans' : 'huérfanas'}</span>
           </div>
         </div>
 
         {/* Automatizaciones JML */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Eventos JML Ejecutados</span>
+            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+              {isEn ? 'Executed JML Events' : 'Eventos JML Ejecutados'}
+            </span>
             <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <CheckCircle2 className="w-4 h-4" />
             </div>
@@ -243,9 +258,9 @@ export const Dashboard: React.FC = () => {
             <span className="text-xs text-emerald-400 font-semibold">{kpis.sla_compliance_rate}% SLA</span>
           </div>
           <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-800/80 pt-2.5">
-            <span>{kpis.joiners_processed} Altas</span>
-            <span>{kpis.movers_processed} Cambios</span>
-            <span>{kpis.leavers_processed} Bajas</span>
+            <span>{kpis.joiners_processed} {isEn ? 'Joiners' : 'Altas'}</span>
+            <span>{kpis.movers_processed} {isEn ? 'Movers' : 'Cambios'}</span>
+            <span>{kpis.leavers_processed} {isEn ? 'Leavers' : 'Bajas'}</span>
           </div>
         </div>
 

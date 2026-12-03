@@ -1,4 +1,7 @@
-const API_BASE = '/api/v1';
+const ENV_API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || '';
+const API_BASE = ENV_API_BASE
+  ? `${String(ENV_API_BASE).replace(/\/$/, '')}/api/v1`
+  : '/api/v1';
 
 export class ApiError extends Error {
   status: number;
@@ -239,6 +242,23 @@ export class ApiService {
     return this.request<any[]>('/audit/module-access');
   }
 
+  static async logUIEvent(action: string, resource: string = 'UI_PREFERENCE', details: Record<string, any> = {}) {
+    if (!localStorage.getItem('jml_token')) return;
+    try {
+      return await this.request('/audit/ui-event', {
+        method: 'POST',
+        body: JSON.stringify({
+          action,
+          resource,
+          status: 'SUCCESS',
+          details
+        })
+      });
+    } catch {
+      // Telemetry failures should not block user experience
+    }
+  }
+
   // --- Incidents ---
   static async getIncidents(severity?: string, status?: string) {
     const params = new URLSearchParams();
@@ -272,7 +292,8 @@ export class ApiService {
 
   static async downloadReport(reportId: string, filename: string) {
     const token = localStorage.getItem('jml_token');
-    const response = await fetch(`${API_BASE}/reports/download/${reportId}${token ? `?token=${token}` : ''}`, {
+    const queryParam = token ? `?token=${encodeURIComponent(token)}` : '';
+    const response = await fetch(`${API_BASE}/reports/download/${reportId}${queryParam}`, {
       headers: token ? { 'Authorization': `Bearer ${token}` } : {}
     });
     if (!response.ok) {
@@ -288,15 +309,25 @@ export class ApiService {
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
+    a.style.display = 'none';
     a.href = url;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
-    window.URL.revokeObjectURL(url);
-    document.body.removeChild(a);
+    // Do NOT revoke immediately: Chrome/Edge need time to read the stream into disk
+    setTimeout(() => {
+      window.URL.revokeObjectURL(url);
+      if (document.body.contains(a)) {
+        document.body.removeChild(a);
+      }
+    }, 10000);
   }
 
-  // --- AI Assistant ---
+  // --- AI Assistant (Google Gemini + Voice/UI Commands) ---
+  static async getAIStatus() {
+    return this.request<any>('/ai/status');
+  }
+
   static async detectAnomalies(windowDays: number = 30) {
     return this.request<any>('/ai/anomalies', {
       method: 'POST',
@@ -304,10 +335,22 @@ export class ApiService {
     });
   }
 
-  static async queryAIAssistant(query: string, contextType: string = 'GENERAL') {
+  static async queryAIAssistant(
+    query: string,
+    contextType: string = 'GENERAL',
+    language: 'es' | 'en' = 'es',
+    inputMode: 'text' | 'voice' = 'text',
+    currentTheme: 'dark' | 'light' = 'dark'
+  ) {
     return this.request<any>('/ai/assistant-query', {
       method: 'POST',
-      body: JSON.stringify({ query, context_type: contextType })
+      body: JSON.stringify({
+        query,
+        context_type: contextType,
+        language,
+        input_mode: inputMode,
+        current_theme: currentTheme
+      })
     });
   }
 

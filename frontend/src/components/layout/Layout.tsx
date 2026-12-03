@@ -3,11 +3,14 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
 import { NavigationTracker } from '../common/NavigationTracker';
+import { VoiceChatbotWidget } from '../common/VoiceChatbotWidget';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { ApiService } from '../../services/api';
 
 export const Layout: React.FC = () => {
   const { isAuthenticated, isLoading } = useAuth();
+  const { t } = useLanguage();
   const [pendingApprovalsCount, setPendingApprovalsCount] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
@@ -26,7 +29,7 @@ export const Layout: React.FC = () => {
   useEffect(() => {
     if (isAuthenticated) {
       fetchBadgeCounts();
-      const interval = setInterval(fetchBadgeCounts, 30000); // Poll every 30s for real-time alerts
+      const interval = setInterval(fetchBadgeCounts, 30000);
       return () => clearInterval(interval);
     }
   }, [isAuthenticated]);
@@ -36,7 +39,7 @@ export const Layout: React.FC = () => {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono tracking-wider">VERIFICANDO CREDENCIALES ZERO TRUST...</p>
+          <p className="text-xs font-mono tracking-wider">{t('common.verifying')}</p>
         </div>
       </div>
     );
@@ -47,7 +50,7 @@ export const Layout: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen bg-slate-950 overflow-hidden">
+    <div className="flex h-screen bg-slate-950 overflow-hidden transition-colors duration-200">
       <NavigationTracker />
       <Sidebar pendingApprovalsCount={pendingApprovalsCount} />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
@@ -56,7 +59,7 @@ export const Layout: React.FC = () => {
           <Outlet />
         </main>
       </div>
+      <VoiceChatbotWidget />
     </div>
   );
 };
-

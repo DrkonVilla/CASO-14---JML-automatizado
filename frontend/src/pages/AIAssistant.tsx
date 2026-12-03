@@ -1,74 +1,171 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Sparkles,
-  ShieldAlert,
-  Search,
-  AlertTriangle,
   Bot,
   Send,
+  ShieldAlert,
   BookOpen,
   CheckCircle,
-  HelpCircle,
-  ShieldCheck
+  Mic,
+  MicOff,
+  Volume2,
+  VolumeX,
+  Wand2,
+  CheckCircle2,
+  Cpu
 } from 'lucide-react';
 import { ApiService } from '../services/api';
+import { useTheme } from '../contexts/ThemeContext';
+import { useLanguage } from '../contexts/LanguageContext';
+
+interface UIAction {
+  type: string;
+  value: string;
+  label?: string;
+}
+
+interface ChatMessage {
+  sender: 'user' | 'ai';
+  text: string;
+  citations?: string[];
+  actions?: UIAction[];
+  provider?: string;
+  inputMode?: 'text' | 'voice';
+}
 
 export const AIAssistant: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'ANOMALIES' | 'ASSISTANT'>('ANOMALIES');
-  
-  // Anomaly Scanner State
-  const [windowDays, setWindowDays] = useState(30);
-  const [scanning, setScanning] = useState(false);
-  const [anomalyData, setAnomalyData] = useState<any | null>(null);
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { theme, setTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
 
-  // Q&A State
+  const [activeTab, setActiveTab] = useState<'ASSISTANT' | 'ANOMALIES'>('ASSISTANT');
+  const [aiStatus, setAiStatus] = useState<any>(null);
+
+  // Anomaly scanner state
+  const [windowDays, setWindowDays] = useState<number>(30);
+  const [scanning, setScanning] = useState(false);
+  const [anomalyData, setAnomalyData] = useState<any>(null);
+
+  // Chat + Voice state
   const [query, setQuery] = useState('');
   const [asking, setAsking] = useState(false);
-  const [messages, setMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string; citations?: string[] }>>([
-    {
-      sender: 'ai',
-      text: 'Hola, soy el Asistente de Ciberseguridad JML. Puedo orientarte sobre los controles ISO/IEC 27001:2022 (A.5.15, A.5.16, A.5.18), las reglas de cálculo diferencial en Movers o los procedimientos de baja segura en Leavers.',
-      citations: ['ISO/IEC 27001:2022', 'Guía de Arquitectura JML Platform']
+  const [listening, setListening] = useState(false);
+  const [ttsEnabled, setTtsEnabled] = useState(true);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+
+  const recognitionRef = useRef<any>(null);
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    ApiService.getAIStatus()
+      .then((res) => setAiStatus(res))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 0) {
+        return [{ sender: 'ai', text: t('ai.chat.welcome'), provider: 'Google Gemini' }];
+      }
+      return prev;
+    });
+  }, [t]);
+
+  useEffect(() => {
+    if (searchParams.get('scan') === '1') {
+      setActiveTab('ANOMALIES');
+      handleScanAnomalies();
     }
-  ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, asking]);
 
   const handleScanAnomalies = async () => {
+    setScanning(true);
     try {
-      setScanning(true);
       const res = await ApiService.detectAnomalies(windowDays);
       setAnomalyData(res);
-    } catch (err: any) {
-      alert(`Error al escanear anomalías: ${err.message}`);
+    } catch (err) {
+      console.error(err);
     } finally {
       setScanning(false);
     }
   };
 
-  const handleSendQuery = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!query.trim() || asking) return;
+  const speakText = (text: string, targetLang: 'es' | 'en') => {
+    if (!ttsEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = targetLang === 'en' ? 'en-US' : 'es-ES';
+      utterance.rate = 1.02;
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      // Optional TTS
+    }
+  };
 
-    const userText = query;
+  const executeActions = (actions: UIAction[], mode: 'text' | 'voice'): 'es' | 'en' => {
+    let targetLang: 'es' | 'en' = language;
+    const src = mode === 'voice' ? 'voice' : 'chatbot';
+    for (const act of actions || []) {
+      if (act.type === 'SET_THEME' && (act.value === 'dark' || act.value === 'light')) {
+        setTheme(act.value, src);
+      } else if (act.type === 'SET_LANGUAGE' && (act.value === 'es' || act.value === 'en')) {
+        setLanguage(act.value, src);
+        targetLang = act.value;
+      } else if (act.type === 'NAVIGATE' && act.value.startsWith('/')) {
+        if (act.value !== '/ai-assistant') navigate(act.value);
+      } else if (act.type === 'RUN_ANOMALY_SCAN') {
+        setActiveTab('ANOMALIES');
+        handleScanAnomalies();
+      }
+    }
+    return targetLang;
+  };
+
+  const submitQuery = async (textToSend: string, mode: 'text' | 'voice' = 'text') => {
+    const clean = textToSend.trim();
+    if (!clean || asking) return;
+
+    setVoiceError(null);
+    setMessages((prev) => [...prev, { sender: 'user', text: clean, inputMode: mode }]);
     setQuery('');
-    setMessages((prev) => [...prev, { sender: 'user', text: userText }]);
     setAsking(true);
 
     try {
-      const res = await ApiService.queryAIAssistant(userText);
+      const res = await ApiService.queryAIAssistant(clean, 'GENERAL', language, mode, theme);
+      const actions: UIAction[] = res.ui_actions || [];
+      const effectiveLang = executeActions(actions, mode);
+
       setMessages((prev) => [
         ...prev,
         {
           sender: 'ai',
           text: res.answer,
-          citations: res.citations
+          citations: res.citations,
+          actions,
+          provider: res.provider
         }
       ]);
-    } catch (err: any) {
+
+      const toSpeak = res.spoken_summary || res.answer;
+      if (toSpeak) speakText(toSpeak, effectiveLang);
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
           sender: 'ai',
-          text: `Error al procesar consulta: ${err.message}`
+          text:
+            language === 'en'
+              ? 'Error querying the Gemini AI service. Please try again.'
+              : 'Error al consultar el servicio de IA Gemini. Intenta nuevamente.'
         }
       ]);
     } finally {
@@ -76,46 +173,103 @@ export const AIAssistant: React.FC = () => {
     }
   };
 
-  return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header */}
-      <div>
-        <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2.5">
-          <Sparkles className="w-6 h-6 text-purple-400" />
-          <span>Inteligencia Artificial Aplicada a Ciberseguridad e IAM</span>
-        </h2>
-        <p className="text-xs text-slate-400 mt-1">
-          Detección analítica de anomalías, explicabilidad de desviaciones y asistencia operativa con salvaguardas estrictas
-        </p>
-      </div>
+  const handleSendQuery = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitQuery(query, 'text');
+  };
 
-      {/* Critical Zero Trust Guardrail Alert Banner */}
-      <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
-        <div className="text-xs">
-          <h3 className="font-semibold text-purple-300">Salvaguarda Crítica de Ciberseguridad y Zero Trust</h3>
-          <p className="text-slate-300 mt-0.5 leading-relaxed">
-            Ninguna recomendación o análisis generado por IA puede crear, modificar, retirar o elevar privilegios de forma automática.
-            Todas las decisiones de aprovisionamiento se rigen estrictamente por reglas determinísticas de negocio, políticas RBAC
-            aprobadas y segregación de funciones.
-          </p>
+  const toggleMicrophone = () => {
+    setVoiceError(null);
+    const SpeechRecognitionCtor =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognitionCtor) {
+      setVoiceError(t('ai.chat.mic_unsupported'));
+      return;
+    }
+
+    if (listening && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setListening(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognitionCtor();
+    recognition.lang = language === 'en' ? 'en-US' : 'es-ES';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.continuous = false;
+
+    recognition.onresult = (event: any) => {
+      const transcript = event?.results?.[0]?.[0]?.transcript || '';
+      setListening(false);
+      if (transcript.trim()) {
+        submitQuery(transcript.trim(), 'voice');
+      }
+    };
+
+    recognition.onerror = (event: any) => {
+      setListening(false);
+      if (event?.error && event.error !== 'no-speech') {
+        setVoiceError(`Mic: ${event.error}`);
+      }
+    };
+
+    recognition.onend = () => setListening(false);
+
+    recognitionRef.current = recognition;
+    setListening(true);
+    recognition.start();
+  };
+
+  const quickChips = [
+    { label: t('ai.widget.quick_dark'), cmd: language === 'en' ? 'Dark mode' : 'Modo oscuro' },
+    { label: t('ai.widget.quick_light'), cmd: language === 'en' ? 'Light mode' : 'Modo claro' },
+    { label: t('ai.widget.quick_en'), cmd: 'Cambia a inglés' },
+    { label: t('ai.widget.quick_es'), cmd: 'Switch to Spanish' },
+    { label: t('ai.widget.quick_audit'), cmd: language === 'en' ? 'Go to Audit' : 'Ir a auditoría' },
+    {
+      label: language === 'en' ? 'Explain ISO 27001 controls' : 'Explicar controles ISO 27001',
+      cmd: language === 'en' ? 'Explain ISO 27001 controls in JML' : '¿Qué controles ISO 27001 implementa la plataforma?'
+    }
+  ];
+
+  return (
+    <div className="space-y-6 max-w-6xl mx-auto">
+      {/* Header Banner */}
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="keep-white w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-purple-600/20 flex-shrink-0">
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-white tracking-tight">{t('ai.title')}</h2>
+            <p className="text-xs text-slate-400 mt-1">{t('ai.subtitle')}</p>
+            <p className="text-[11px] text-emerald-400 mt-2 font-medium">{t('ai.guardrail')}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] flex items-center gap-2">
+            <Cpu className="w-3.5 h-3.5 text-purple-400" />
+            <span className="text-slate-400">Engine:</span>
+            <span className="font-semibold text-cyan-400">
+              {aiStatus?.ai_provider || 'Google Gemini'} ({aiStatus?.gemini_model || 'gemini-2.5-flash'})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTtsEnabled((v) => !v)}
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 flex items-center gap-1.5 transition"
+          >
+            {ttsEnabled ? <Volume2 className="w-3.5 h-3.5 text-emerald-400" /> : <VolumeX className="w-3.5 h-3.5 text-slate-400" />}
+            <span>{ttsEnabled ? 'TTS ON' : 'TTS OFF'}</span>
+          </button>
         </div>
       </div>
 
-      {/* Tab Switcher */}
+      {/* Mode Switcher */}
       <div className="flex gap-3 border-b border-slate-800 pb-3">
-        <button
-          onClick={() => setActiveTab('ANOMALIES')}
-          className={`px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 ${
-            activeTab === 'ANOMALIES'
-              ? 'bg-purple-500/10 text-purple-300 border border-purple-500/30'
-              : 'text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          <Search className="w-4 h-4" />
-          <span>Escáner de Patrones Anómalos JML</span>
-        </button>
-
         <button
           onClick={() => setActiveTab('ASSISTANT')}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 ${
@@ -125,7 +279,18 @@ export const AIAssistant: React.FC = () => {
           }`}
         >
           <Bot className="w-4 h-4" />
-          <span>Asistente Operativo y RAG ISO 27001</span>
+          <span>{t('ai.tab.assistant')}</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('ANOMALIES')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2 ${
+            activeTab === 'ANOMALIES'
+              ? 'bg-purple-500/10 text-purple-300 border border-purple-500/30'
+              : 'text-slate-400 hover:text-slate-200'
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          <span>{t('ai.tab.anomalies')}</span>
         </button>
       </div>
 
@@ -134,10 +299,8 @@ export const AIAssistant: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-semibold text-white">Análisis Heurístico de Desviaciones de Acceso</h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Inspecciona registros de eventos de RR. HH. y aprovisionamiento en busca de acumulación de privilegios (privilege creep) o cuentas activas post-salida.
-              </p>
+              <h3 className="text-sm font-semibold text-white">{t('ai.scan.title')}</h3>
+              <p className="text-xs text-slate-400 mt-1">{t('ai.scan.desc')}</p>
             </div>
 
             <div className="flex items-center gap-3">
@@ -146,25 +309,25 @@ export const AIAssistant: React.FC = () => {
                 onChange={(e) => setWindowDays(Number(e.target.value))}
                 className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200"
               >
-                <option value={7}>Últimos 7 días</option>
-                <option value={30}>Últimos 30 días</option>
-                <option value={90}>Últimos 90 días</option>
+                <option value={7}>{t('ai.scan.days7')}</option>
+                <option value={30}>{t('ai.scan.days30')}</option>
+                <option value={90}>{t('ai.scan.days90')}</option>
               </select>
 
               <button
                 onClick={handleScanAnomalies}
                 disabled={scanning}
-                className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-purple-600/20 transition flex items-center gap-2 disabled:opacity-50"
+                className="keep-white px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-purple-600/20 transition flex items-center gap-2 disabled:opacity-50"
               >
                 {scanning ? (
                   <>
                     <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Analizando...</span>
+                    <span>{t('ai.scan.running')}</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>Iniciar Escaneo</span>
+                    <span>{t('ai.scan.btn')}</span>
                   </>
                 )}
               </button>
@@ -175,7 +338,7 @@ export const AIAssistant: React.FC = () => {
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-slate-400">Resumen del Análisis:</span>
+                  <span className="text-slate-400">Resumen:</span>
                   <p className="text-slate-200 font-medium mt-0.5">{anomalyData.analysis_summary}</p>
                 </div>
                 <div className="text-right">
@@ -204,11 +367,9 @@ export const AIAssistant: React.FC = () => {
                         {anom.severity}
                       </span>
                     </div>
-
                     <p className="text-xs text-slate-300 mt-2">{anom.description}</p>
-
                     <div className="mt-3 p-3 bg-slate-950 rounded-lg border border-slate-800/80 text-xs">
-                      <span className="text-purple-300 font-semibold block mb-1">Recomendación Sugerida de Seguridad:</span>
+                      <span className="text-purple-300 font-semibold block mb-1">Recommended Action:</span>
                       <p className="text-slate-400 text-[11px]">{anom.recommended_action}</p>
                     </div>
                   </div>
@@ -217,7 +378,11 @@ export const AIAssistant: React.FC = () => {
                 {anomalyData.anomalies?.length === 0 && (
                   <div className="p-8 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-xl">
                     <CheckCircle className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
-                    <p className="text-xs font-medium text-slate-300">No se detectaron patrones anómalos en el período analizado.</p>
+                    <p className="text-xs font-medium text-slate-300">
+                      {language === 'en'
+                        ? 'No anomalous patterns detected in the selected time window.'
+                        : 'No se detectaron patrones anómalos en el período analizado.'}
+                    </p>
                   </div>
                 )}
               </div>
@@ -226,9 +391,25 @@ export const AIAssistant: React.FC = () => {
         </div>
       )}
 
-      {/* Tab 2: Operational Q&A / RAG */}
+      {/* Tab 2: Gemini Voice & Text Chatbot */}
       {activeTab === 'ASSISTANT' && (
-        <div className="bg-slate-900 border border-slate-800 rounded-xl flex flex-col h-[600px] shadow-2xl overflow-hidden">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl flex flex-col h-[580px] shadow-2xl overflow-hidden">
+          {/* Quick Voice/Text Command Bar */}
+          <div className="px-4 py-3 border-b border-slate-800 bg-slate-950/60 flex flex-wrap items-center gap-2">
+            {quickChips.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => submitQuery(chip.cmd, 'text')}
+                disabled={asking}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-purple-500/20 text-slate-300 hover:text-purple-300 border border-slate-700 transition flex items-center gap-1.5"
+              >
+                <Wand2 className="w-3 h-3 text-purple-400" />
+                <span>{chip.label}</span>
+              </button>
+            ))}
+          </div>
+
           {/* Chat Messages */}
           <div className="flex-1 p-6 overflow-y-auto space-y-4">
             {messages.map((m, idx) => (
@@ -239,58 +420,111 @@ export const AIAssistant: React.FC = () => {
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${
                     m.sender === 'user'
-                      ? 'bg-cyan-600 text-white'
+                      ? 'keep-white bg-cyan-600 text-white'
                       : 'bg-purple-600/20 text-purple-300 border border-purple-500/30'
                   }`}
                 >
-                  {m.sender === 'user' ? 'TÚ' : <Bot className="w-4 h-4" />}
+                  {m.sender === 'user' ? t('ai.chat.you') : <Bot className="w-4 h-4" />}
                 </div>
 
                 <div
                   className={`p-4 rounded-2xl text-xs leading-relaxed ${
                     m.sender === 'user'
-                      ? 'bg-cyan-600 text-white rounded-tr-none'
+                      ? 'keep-white bg-cyan-600 text-white rounded-tr-none'
                       : 'bg-slate-950 text-slate-200 border border-slate-800 rounded-tl-none'
                   }`}
                 >
+                  {m.inputMode === 'voice' && (
+                    <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider opacity-85 mb-1">
+                      <Mic className="w-3 h-3" /> Voice Command
+                    </span>
+                  )}
                   <p className="whitespace-pre-line">{m.text}</p>
+
+                  {m.actions && m.actions.length > 0 && (
+                    <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex flex-wrap gap-1.5 items-center">
+                      <span className="text-[10px] text-slate-400">{t('ai.chat.actions_executed')}:</span>
+                      {m.actions.map((act, aIdx) => (
+                        <span
+                          key={aIdx}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                        >
+                          <CheckCircle2 className="w-3 h-3" />
+                          {act.label || `${act.type}: ${act.value}`}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {m.citations && m.citations.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center gap-2 text-[10px] text-slate-400">
                       <BookOpen className="w-3 h-3 text-purple-400" />
-                      <span>Fuentes: {m.citations.join(' • ')}</span>
+                      <span>
+                        {t('ai.chat.sources')}: {m.citations.join(' • ')}
+                      </span>
                     </div>
                   )}
                 </div>
               </div>
             ))}
+
             {asking && (
               <div className="flex gap-3">
                 <div className="w-8 h-8 rounded-full bg-purple-600/20 text-purple-300 border border-purple-500/30 flex items-center justify-center">
                   <Bot className="w-4 h-4 animate-spin" />
                 </div>
                 <div className="p-3 bg-slate-950 rounded-2xl border border-slate-800 text-xs text-slate-400 italic">
-                  Consultando base de conocimientos y directrices de seguridad...
+                  {t('ai.chat.thinking')}
                 </div>
               </div>
             )}
+
+            {listening && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2 animate-pulse">
+                <Mic className="w-4 h-4" />
+                <span>{t('ai.chat.listening')}</span>
+              </div>
+            )}
+
+            {voiceError && (
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs">
+                {voiceError}
+              </div>
+            )}
+
+            <div ref={chatEndRef} />
           </div>
 
-          {/* Prompt Input */}
-          <form onSubmit={handleSendQuery} className="p-4 border-t border-slate-800 bg-slate-950/80 flex gap-2">
+          {/* Prompt + Voice Input */}
+          <form onSubmit={handleSendQuery} className="p-4 border-t border-slate-800 bg-slate-950/80 flex gap-2 items-center">
+            <button
+              type="button"
+              onClick={toggleMicrophone}
+              title={listening ? t('ai.chat.mic_stop') : t('ai.chat.mic_start')}
+              className={`px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                listening
+                  ? 'keep-white bg-rose-600 text-white animate-pulse shadow-lg shadow-rose-600/30'
+                  : 'bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700'
+              }`}
+            >
+              {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              <span className="hidden sm:inline">{listening ? 'REC' : 'Voz'}</span>
+            </button>
+
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ej. ¿Cómo aplica el playbook MOVER el principio de mínimo privilegio?"
+              placeholder={t('ai.chat.placeholder')}
               className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
             />
             <button
               type="submit"
               disabled={asking || !query.trim()}
-              className="px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold transition disabled:opacity-50 flex items-center gap-2 shadow-md shadow-purple-600/20"
+              className="keep-white px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold transition disabled:opacity-50 flex items-center gap-2 shadow-md shadow-purple-600/20"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Preguntar</span>
+              <span>{t('ai.chat.send')}</span>
             </button>
           </form>
         </div>
@@ -298,4 +532,3 @@ export const AIAssistant: React.FC = () => {
     </div>
   );
 };
-

@@ -1,0 +1,105 @@
+{
+  "timestamp_utc": "2026-12-01T14:36:24.401282",
+  "experiment_1_zero_trust_ablation": {
+    "n_paired_events": 30,
+    "fire_and_forget_mean_ms": 109.058,
+    "fire_and_forget_median_ms": 103.058,
+    "zero_trust_probe_mean_ms": 107.85,
+    "zero_trust_probe_median_ms": 102.937,
+    "probing_overhead_ms": -1.208,
+    "probing_overhead_pct": -1.11,
+    "paired_wilcoxon_W": 224.0,
+    "paired_wilcoxon_p": 0.871208,
+    "silent_drift_faults_injected": 6,
+    "fire_and_forget_detection_rate_pct": 0.0,
+    "zero_trust_detection_rate_pct": 100.0
+  },
+  "experiment_2_noisy_rbac_isolation_forest": [
+    {
+      "benign_exception_noise_pct": 0,
+      "n_test": 90,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          83,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "benign_exception_noise_pct": 5,
+      "n_test": 90,
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1_score": 0.9231,
+      "roc_auc": 0.9983,
+      "confusion_matrix": [
+        [
+          83,
+          0
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    {
+      "benign_exception_noise_pct": 10,
+      "n_test": 90,
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1_score": 0.9333,
+      "roc_auc": 0.9983,
+      "confusion_matrix": [
+        [
+          82,
+          1
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "benign_exception_noise_pct": 15,
+      "n_test": 90,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          83,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    }
+  ],
+  "experiment_3_wan_http429_backoff_simulation": {
+    "n_events": 20,
+    "http_429_injected": 4,
+    "http_429_recovered_via_backoff": 4,
+    "recovery_rate_pct": 100.0,
+    "total_backoff_retries": 6,
+    "normal_wan_mean_s": 0.6319,
+    "normal_wan_p95_s": 0.7181,
+    "throttled_429_mean_s": 1.0416,
+    "throttled_429_max_s": 1.1862,
+    "overall_wan_mean_s": 0.7138,
+    "overall_wan_median_s": 0.6401,
+    "overall_wan_p95_s": 1.1747
+  }
+}

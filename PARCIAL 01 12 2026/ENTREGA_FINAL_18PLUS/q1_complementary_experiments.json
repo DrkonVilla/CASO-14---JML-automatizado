@@ -1,0 +1,94 @@
+{
+  "timestamp_utc": "2026-12-01T14:05:16.071673",
+  "experiment_b_webhook_callback_100": {
+    "n_events": 100,
+    "success_n8n_engine": 100,
+    "global_mean_s": 0.1188,
+    "global_std_s": 0.0474,
+    "global_median_s": 0.1097,
+    "global_p95_s": 0.1682,
+    "joiner_mean_s": 0.1172,
+    "mover_mean_s": 0.0956,
+    "leaver_mean_s": 0.1441
+  },
+  "experiment_a1_paired_idempotency_30": {
+    "n_pairs": 30,
+    "initial_mean_s": 0.111,
+    "initial_median_s": 0.1028,
+    "retry_mean_s": 0.0091,
+    "retry_median_s": 0.0073,
+    "speedup_pct": 91.83,
+    "duplicate_accounts": 0,
+    "duplicate_entitlements": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 1.862645149230957e-09,
+    "rosenthal_r": 0.8731
+  },
+  "experiment_a2_neg_suite_verified_6of6": {
+    "NEG-01": {
+      "expected": 502,
+      "observed": 502,
+      "incident": "INC-AAF18C44",
+      "ok": true
+    },
+    "NEG-02": {
+      "expected": 403,
+      "observed": 403,
+      "ok": true
+    },
+    "NEG-03": {
+      "expected": 409,
+      "observed": 409,
+      "ok": true
+    },
+    "NEG-04": {
+      "expected": 404,
+      "observed": 404,
+      "ok": true
+    },
+    "NEG-05": {
+      "expected": 401,
+      "observed": 401,
+      "ok": true
+    },
+    "NEG-06": {
+      "expected": 200,
+      "observed": 200,
+      "ok": true
+    }
+  },
+  "experiment_c_closed_loop_ml_leaver01": {
+    "blind_test_evaluated": 221,
+    "batch_inference_ms": 134.72,
+    "per_record_inference_ms": 0.61,
+    "positive_alerts_triggered": 20,
+    "true_positives_flagged": 14,
+    "false_positives_flagged": 6,
+    "hitl_approvals_persisted": 20,
+    "audit_logs_verified": 20,
+    "audit_traceability_pct": 100.0,
+    "alert_dispatch_mean_ms": 29.38,
+    "alert_dispatch_p95_ms": 32.13
+  },
+  "experiment_d_rbac_entitlement_isolation_forest": {
+    "n_total_identities": 300,
+    "n_train": 210,
+    "n_test": 90,
+    "ground_truth_creep_test": 7,
+    "flagged_anomalies_test": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        83,
+        0
+      ],
+      [
+        0,
+        7
+      ]
+    ]
+  }
+}

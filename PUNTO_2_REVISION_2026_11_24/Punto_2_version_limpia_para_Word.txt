@@ -1,0 +1,67 @@
+﻿PUNTO 2 ECUACIONES Y REVISIÓN METODOLÓGICA
+
+N.º | Fórmula | Variables | Uso | Origen | Explicación breve
+
+F1 | Estandarización numérica: z_{ij}=(x_{ij}-\mu_j)/s_j;  s_j^2=\frac{1}{n}\sum_i(x_{ij}-\mu_j)^2 | x_ij: valor de la variable j del registro i; mu_j y s_j: media y desviación de entrenamiento; n: registros usados para ajustar el escalador. | Llevar las variables numéricas a una escala comparable antes de entrenar. | Artículo, sec. 2.8. Código A, líneas 159-170: StandardScaler y fit_transform. Documentación de StandardScaler. | Inferida por ingeniería reversa; no explicitado en el artículo. La fórmula se reconstruye a partir del escalador invocado. El código lo ajusta sobre los 1 029 registros de entrenamiento antes de la validación cruzada; no lo reajusta dentro de cada pliegue. Si s_j = 0, el escalador usa factor 1.
+
+F2 | Ponderación por desbalance: w_c=\frac{n}{C n_c}; \quad r=\frac{n_-}{n_+}\approx5.2 | w_c: peso de clase c; C = 2 clases; n_c: tamaño de esa clase; n: total del ajuste; n_- y n_+: negativos y positivos. | Ponderar el entrenamiento de Random Forest, LightGBM e HistGradientBoosting; fijar scale_pos_weight en XGBoost. | Artículo, sec. 2.8. Código A, líneas 197-242, en especial 202, 215, 227 y 242. Documentación de RandomForestClassifier. | Inferida por ingeniería reversa; no explicitado en el artículo. La opción balanced deriva pesos inversos a la frecuencia en cada ajuste. XGBoost recibe el valor fijo 5.2; el comentario del código lo relaciona con 83.88/16.12. No consta un recálculo de ese cociente por pliegue.
+
+F3 | Pérdida del MLP con regularización L2: J(\theta)=-\frac{1}{n}\sum_{i=1}^{n}[y_i\log p_i+(1-y_i)\log(1-p_i)]+\frac{\alpha}{2n}\sum_{\ell}\|W_{\ell}\|_F^2 | y_i: atrición real, 0 o 1; p_i: probabilidad predicha; theta: pesos y sesgos; W_l: matriz de pesos de capa l; alpha = 0.001; n: tamaño del ajuste. | Ajustar la red neuronal mediante entropía cruzada binaria y penalización de pesos grandes. | Artículo, sec. 2.8. Código A, líneas 248-259: MLPClassifier, solver=adam y alpha=1e-3. Documentación de MLPClassifier. | Inferida por ingeniería reversa; no explicitado en el artículo. Es la expresión estándar asociada al estimador configurado, no una ecuación impresa en el artículo. El optimizador ejecutable es Adam; la mención de AdamW en el artículo y en un comentario no coincide con el parámetro solver.
+
+F4 | Combinación mediante stacking: \hat p(x)=\sigma(\beta_0+\sum_{m=1}^{M}\beta_m q_m(x)); \quad \sigma(u)=\frac{1}{1+e^{-u}} | q_m(x): probabilidad positiva del modelo base m; M: número de modelos disponibles; beta_0 y beta_m: parámetros del metamodelo; sigma: función logística. | Integrar predicciones base con una regresión logística regularizada L2. | Artículo, sec. 2.8. Código A, líneas 333-343: LogisticRegression(C=1.0), StackingClassifier(cv=5). Documentación de StackingClassifier. | Inferida por ingeniería reversa; no explicitado en el artículo. El metamodelo aprende a combinar probabilidades fuera de pliegue, no una simple votación mayoritaria. Los modelos base se reajustan con el entrenamiento completo. Sus coeficientes finales: no explicitado en el artículo.
+
+F5 | Agregación de la validación cruzada: \bar S=\frac{1}{5}\sum_{k=1}^{5}S_k; \quad s_{CV}=\sqrt{\frac{1}{5}\sum_{k=1}^{5}(S_k-\bar S)^2} | S_k: métrica obtenida en el pliegue k; S media: promedio; s_CV: dispersión entre los cinco pliegues, calculada con divisor 5. | Resumir F1 ponderado, ROC-AUC, PR-AUC y recall en Stratified 5-Fold dentro del 70% de entrenamiento. | Artículo, sec. 2.8. Código A, líneas 274-325: StratifiedKFold, model.fit, np.mean y np.std. | Inferida por ingeniería reversa; no explicitado en el artículo. Cada iteración ajusta con cuatro pliegues y evalúa en el quinto, conservando aproximadamente las proporciones de clase. np.std usa ddof=0; esta dispersión no es un error estándar ni un intervalo de confianza.
+
+F6 | F1 ponderado por soporte: F1_c=\frac{2TP_c}{2TP_c+FP_c+FN_c}; \quad F1_w=\sum_{c=0}^{1}\frac{n_c}{n}F1_c | TP_c, FP_c y FN_c: verdaderos positivos, falsos positivos y falsos negativos para clase c; n_c: soporte real; n: registros evaluados. | Cuantificar el equilibrio entre precisión y sensibilidad de ambas clases durante CV, validación y prueba. | Artículo, sec. 3.7 y tabla 7. Código A, líneas 298, 318, 508 y 532: f1_score(average=weighted). Documentación de f1_score. | Inferida por ingeniería reversa; no explicitado en el artículo. El promedio se pondera por la cantidad real de ejemplos de cada clase. No equivale al F1 de la clase positiva ni a ponderar por class_weight. La opción zero_division=0 asigna cero cuando el cociente no está definido.
+
+F7 | Área bajo las curvas ROC y precisión recall: A=\sum_{j=1}^{m-1}(u_{j+1}-u_j)\frac{v_j+v_{j+1}}{2} | (u_j,v_j): puntos ordenados por u creciente; m: puntos. En ROC: u=FP/(FP+TN), v=TP/(TP+FN). En PR: u=recall, v=TP/(TP+FP). | Medir discriminación probabilística mediante ROC-AUC y desempeño sobre positivos mediante PR-AUC. | Artículo, sec. 3.7, tabla 7 y figura 7. Código A, líneas 301-303 y 533-536: roc_auc_score y auc(recall, precision). Documentación de auc. | Inferida por ingeniería reversa; no explicitado en el artículo. El área se aproxima con trapecios; auc corrige la orientación cuando recall está en orden decreciente. El PR-AUC implementado no es average_precision_score. eval_metric=aucpr no demuestra que esta métrica se optimice en una búsqueda.
+
+F8 | Contraste pareado de McNemar: \chi^2=\frac{(|b-c|-1)^2}{b+c}; \quad p=P(\chi^2_1\geq\chi^2_{obs}) | b: casos donde A acierta y B falla; c: casos donde A falla y B acierta; chi2_1: distribución chi cuadrado con un grado de libertad. | Comparar errores pareados del stacking y de cada modelo base sobre los mismos registros de prueba. | Artículo, sec. 2.8 y 3.7. Código A, líneas 351-375: mcnemar_test; llamada en líneas 552-559. | Inferida por ingeniería reversa del artículo; fórmula explícita en el software. La expresión está escrita en el docstring y en las operaciones del software; en el artículo solo se nombra la prueba. Si b+c=0, el código devuelve estadístico 0 y p=1. Un contraste significativo indica diferencia, no establece por sí solo la dirección de superioridad.
+
+F9 | Estimación bayesiana de hiperparámetros: No explicitado en el artículo. | Función objetivo, espacio de búsqueda, regla de adquisición, prior y presupuesto: no explicitado en el artículo. | El artículo declara optimización bayesiana para estimar hiperparámetros; el código revisado no permite reconstruir esa optimización. | Artículo, sec. 2.8. Código A, líneas 191-259 y 479-503. Documento generador B, líneas 233-242: declaración de Optuna, no rutina de búsqueda. | Fórmula no explicitada; procedimiento declarado sin implementación localizada. Los valores se asignan directamente al construir los modelos. El generador de un prompt menciona TPE, PR-AUC y 50 ensayos, pero esas frases no ejecutan Optuna. No se atribuye una fórmula de adquisición ni un óptimo estimado sin evidencia ejecutable.
+
+F10 | Diferencias de conjuntos del algoritmo JML: \Delta_r=S_a\setminus S_o; \quad \Delta_g=S_o\setminus S_a; \quad S_n=(S_a\setminus\Delta_r)\cup\Delta_g=S_o | S_a: permisos actuales; S_o: permisos objetivo; Delta_r: permisos por revocar; Delta_g: permisos por conceder; S_n: permisos finales. | Calcular cambios de privilegios en una transición MOVER. Es el algoritmo determinista del sistema, no el entrenamiento predictivo. | Artículo, sec. 2.5, ecuaciones (1), (2) y (3); resultados en sec. 3.3 y tabla 4. | Fórmula explícita en el artículo; notación abreviada equivalente a las ecuaciones (1)-(3). Las diferencias identifican permisos obsoletos y nuevos; la actualización deja el conjunto final igual al autorizado. Se incluye como referencia explícita del software y se distingue de las fórmulas de aprendizaje, CV e hiperparámetros.
+
+
+
+RESUMEN ACADÉMICO
+
+El entrenamiento predictivo se desarrolla sobre 1 029 registros del benchmark IBM HR Analytics, con 220 registros reservados para validación y 221 para prueba. La estandarización y los pesos de clase preparan los datos para los clasificadores; la entropía cruzada regularizada describe el ajuste del MLP y la regresión logística combina las probabilidades base en el stacking. Estas expresiones se reconstruyen desde los estimadores invocados, porque el artículo no presenta sus ecuaciones de aprendizaje (Hermenegildo Pacheco et al., s. f., sec. 2.8; motor_entrenamiento_ia.py).
+
+La validación cruzada estratificada en cinco pliegues produce métricas que se resumen mediante promedio y desviación con divisor cinco. El F1 ponderado combina las dos clases según su soporte, mientras que ROC-AUC y PR-AUC evalúan las probabilidades a distintos umbrales. McNemar contrasta discrepancias de clasificación en prueba; no estima hiperparámetros. El archivo de resultados conserva para el MLP F1 ponderado = 0.8626, ROC-AUC = 0.8218 y PR-AUC = 0.6015, consistentes con la sección 3.7.
+
+La estimación bayesiana de hiperparámetros no puede verificarse con el motor revisado: se observan configuraciones fijas, pero no una búsqueda, sus ensayos o una función objetivo ejecutada. La declaración de optimización del artículo, por tanto, debe diferenciarse de la implementación disponible. Las ecuaciones explícitas de la sección 2.5 sustentan el control determinista de permisos y no prueban la optimización del componente predictivo.
+
+
+
+DIFERENCIAS ENTRE ARTÍCULO E IMPLEMENTACIÓN
+
+El artículo afirma que el preprocesamiento se ajusta dentro de cada pliegue. El script aplica StandardScaler a todo el 70% antes de generar los pliegues (líneas 168 y 274-284); los subconjuntos de evaluación interna influyen así en las estadísticas del escalado. Además, la mediana numérica se calcula antes de la partición (línea 133), lo que introduciría fuga adicional si existieran valores faltantes. Estas operaciones impiden confirmar la afirmación de ausencia total de fuga de datos.
+
+El MLP usa solver=adam, aunque el artículo menciona AdamW. La parada temprana aparece configurada con paciencia 15 y tolerancia 0.0001 para MLP e HistGradientBoosting, pero no reemplaza una búsqueda bayesiana. El conjunto externo de validación se evalúa en main(), sin un barrido explícito de umbrales ni una selección automática final. Wilcoxon está definido en el software, pero no se invoca en main() ni se conserva un resultado suyo en el JSON revisado.
+
+El análisis no reejecuta el entrenamiento ni modifica el software. El módulo productivo backend/app/services/ai_service.py utiliza reglas y asistencia contextual; el entrenamiento experimental se encuentra en el código A. Las ecuaciones reconstruidas documentan ese experimento y no prueban un despliegue de los clasificadores en producción.
+
+
+
+FUENTES CONSULTADAS
+
+Hermenegildo Pacheco, M. A., Villa Valdiviezo, F. E., Santos Fernández, J. P., & Sánchez Ticona, R. J. (s. f.). Decoupled architecture and empirical verification of identity lifecycle automation (Joiner-Mover-Leaver) under the principle of least privilege [Manuscrito proporcionado]. 
+
+Motor de entrenamiento del caso 14. (s. f.). motor_entrenamiento_ia.py [Código fuente local]. INVESTIGACION_CASO14. 
+
+Resultados del motor de entrenamiento del caso 14. (2026, 19 de noviembre). resultados_motor_entrenamiento_ia.json [Archivo de resultados local]. INVESTIGACION_CASO14/datos. 
+
+scikit-learn developers. (s. f.-a). MLPClassifier. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
+
+scikit-learn developers. (s. f.-b). Model evaluation: Quantifying the quality of predictions. scikit-learn documentation. https://scikit-learn.org/stable/modules/model_evaluation.html
+
+scikit-learn developers. (s. f.-c). RandomForestClassifier. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
+
+scikit-learn developers. (s. f.-d). StackingClassifier. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingClassifier.html
+
+scikit-learn developers. (s. f.-e). StandardScaler. scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html
+
+
+
+Código A: INVESTIGACION_CASO14/motor_entrenamiento_ia.py. Documento generador B: INVESTIGOTY/generar_prompt_maestro_doc.py. Fuente principal: ARTÍCULO_24_11_2026/G27_VillaValdiviezo_HermenegildoPacheco (3).docx.

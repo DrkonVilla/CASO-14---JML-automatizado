@@ -111,7 +111,19 @@ def execute_hr_event(
                 execution_engine=engine_name,
                 n8n_execution_id=n8n_exec_id
             )
+            if execution.status == "FAILED":
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail={
+                        "status": "FAILED",
+                        "correlation_id": event.correlation_id,
+                        "execution_id": execution.id,
+                        "message": execution.error_message or "Upstream IAM adapter failure; transaction rolled back and security incident logged."
+                    }
+                )
             return execution
+        except HTTPException:
+            raise
         except Exception as e:
             raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Error en ejecución: {str(e)}")
 

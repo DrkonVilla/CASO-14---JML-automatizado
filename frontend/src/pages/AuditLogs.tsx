@@ -1,9 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { History, Search, Shield, Filter, Compass, FileCheck, Layers } from 'lucide-react';
+import { History, Compass, Filter } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { AuditLog, ModuleAccessLog } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const ACTION_FILTERS = [
+  '',
+  'AI_VOICE_COMMAND',
+  'AI_CHAT_QUERY',
+  'THEME_CHANGE',
+  'LANGUAGE_CHANGE',
+  'LOGIN',
+  'LOGOUT',
+  'HR_EVENT_CREATED',
+  'HR_EVENT_EXECUTED',
+  'APPROVAL_DECISION'
+];
 
 export const AuditLogs: React.FC = () => {
+  const { t, language } = useLanguage();
   const [tab, setTab] = useState<'ACTIONS' | 'NAVIGATION'>('ACTIONS');
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [navLogs, setNavLogs] = useState<ModuleAccessLog[]>([]);
@@ -29,19 +44,37 @@ export const AuditLogs: React.FC = () => {
 
   useEffect(() => {
     loadLogs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, actionFilter]);
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
-      <div>
-        <h2 className="text-2xl font-bold text-white tracking-tight">Bitácora Integral de Auditoría</h2>
-        <p className="text-xs text-slate-400 mt-1">
-          Trazabilidad no repudiable alineada con ISO/IEC 27001:2022 A.8.15 y A.8.16
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-white tracking-tight">{t('audit.title')}</h2>
+          <p className="text-xs text-slate-400 mt-1">{t('audit.subtitle')}</p>
+        </div>
+
+        {tab === 'ACTIONS' && (
+          <div className="flex items-center gap-2">
+            <Filter className="w-3.5 h-3.5 text-slate-400" />
+            <select
+              value={actionFilter}
+              onChange={(e) => setActionFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
+            >
+              {ACTION_FILTERS.map((af) => (
+                <option key={af || 'ALL'} value={af}>
+                  {af || t('audit.filter.all')}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       {/* View Switcher */}
-      <div className="flex gap-3 border-b border-slate-800 pb-3">
+      <div className="flex flex-wrap gap-3 border-b border-slate-800 pb-3">
         <button
           onClick={() => setTab('ACTIONS')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition ${
@@ -51,7 +84,7 @@ export const AuditLogs: React.FC = () => {
           }`}
         >
           <History className="w-4 h-4" />
-          <span>Operaciones y Cambios Confirmados (Backend)</span>
+          <span>{t('audit.tab.actions')}</span>
         </button>
 
         <button
@@ -63,7 +96,7 @@ export const AuditLogs: React.FC = () => {
           }`}
         >
           <Compass className="w-4 h-4" />
-          <span>Navegación e Ingreso a Módulos (Frontend)</span>
+          <span>{t('audit.tab.navigation')}</span>
         </button>
       </div>
 
@@ -74,15 +107,22 @@ export const AuditLogs: React.FC = () => {
             <table className="w-full text-left text-xs text-slate-300">
               <thead className="bg-slate-950/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
-                  <th className="px-5 py-3.5 font-semibold">Fecha / Hora</th>
-                  <th className="px-5 py-3.5 font-semibold">Usuario y Rol</th>
-                  <th className="px-5 py-3.5 font-semibold">Acción</th>
-                  <th className="px-5 py-3.5 font-semibold">Recurso</th>
-                  <th className="px-5 py-3.5 font-semibold">Correlativo</th>
-                  <th className="px-5 py-3.5 font-semibold">Estado</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.datetime')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.user_role')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.action')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.resource')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.correlation')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.status')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80">
+                {!loading && logs.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                      {t('audit.empty')}
+                    </td>
+                  </tr>
+                )}
                 {logs.map((l) => (
                   <tr key={l.id} className="hover:bg-slate-800/40 transition">
                     <td className="px-5 py-3.5 font-mono text-slate-400 text-[11px]">
@@ -92,8 +132,13 @@ export const AuditLogs: React.FC = () => {
                       <span className="font-semibold text-slate-100 block">{l.username || 'Sistema'}</span>
                       <span className="text-[10px] text-cyan-400">{l.role_name || 'N/A'}</span>
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-[11px] text-cyan-300">
-                      {l.action}
+                    <td className="px-5 py-3.5">
+                      <span className="font-mono text-[11px] text-cyan-300 block">{l.action}</span>
+                      {l.details && Object.keys(l.details).length > 0 && (
+                        <span className="text-[10px] text-slate-500 block max-w-xs truncate">
+                          {JSON.stringify(l.details)}
+                        </span>
+                      )}
                     </td>
                     <td className="px-5 py-3.5">
                       <span className="font-mono text-[10px] bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300">
@@ -127,11 +172,11 @@ export const AuditLogs: React.FC = () => {
             <table className="w-full text-left text-xs text-slate-300">
               <thead className="bg-slate-950/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
                 <tr>
-                  <th className="px-5 py-3.5 font-semibold">Marca Temporal</th>
-                  <th className="px-5 py-3.5 font-semibold">Módulo Visitado</th>
-                  <th className="px-5 py-3.5 font-semibold">Acción</th>
-                  <th className="px-5 py-3.5 font-semibold">Permanencia</th>
-                  <th className="px-5 py-3.5 font-semibold">Dirección IP</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.datetime')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.module')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.action')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.duration')}</th>
+                  <th className="px-5 py-3.5 font-semibold">{t('audit.col.session')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80">
@@ -157,7 +202,11 @@ export const AuditLogs: React.FC = () => {
                       </span>
                     </td>
                     <td className="px-5 py-3.5 font-mono text-slate-300">
-                      {nl.duration_seconds > 0 ? `${nl.duration_seconds} segundos` : 'Ingreso inmediato'}
+                      {nl.duration_seconds > 0
+                        ? `${nl.duration_seconds} ${language === 'en' ? 'sec' : 'segundos'}`
+                        : language === 'en'
+                        ? 'Immediate entry'
+                        : 'Ingreso inmediato'}
                     </td>
                     <td className="px-5 py-3.5 font-mono text-slate-500 text-[11px]">
                       {nl.ip_address || '127.0.0.1'}
@@ -172,4 +221,3 @@ export const AuditLogs: React.FC = () => {
     </div>
   );
 };
-
