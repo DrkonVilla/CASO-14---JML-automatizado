@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldAlert, AlertCircle, CheckCircle, Clock, Search, X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { ApiService } from '../services/api';
 import { SecurityIncident } from '../types';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Incidents: React.FC = () => {
   const { hasPermission } = useAuth();
+  const { language } = useLanguage();
+  const isEn = language === 'en';
   const canManageIncidents = hasPermission('incidents:write');
   const [incidents, setIncidents] = useState<SecurityIncident[]>([]);
   const [selectedInc, setSelectedInc] = useState<SecurityIncident | null>(null);
   const [resolutionNotes, setResolutionNotes] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   const loadIncidents = async () => {
     try {
@@ -32,22 +35,30 @@ export const Incidents: React.FC = () => {
     try {
       await ApiService.updateIncident(id, {
         status,
-        resolution_notes: resolutionNotes || 'Incidente mitigado y cerrado por operador de seguridad.'
+        resolution_notes:
+          resolutionNotes ||
+          (isEn
+            ? 'Incident mitigated and closed by security operator.'
+            : 'Incidente mitigado y cerrado por operador de seguridad.')
       });
       setSelectedInc(null);
       setResolutionNotes('');
       loadIncidents();
     } catch (err: any) {
-      alert(`Error al actualizar estado: ${err.message}`);
+      alert(isEn ? `Error updating status: ${err.message}` : `Error al actualizar estado: ${err.message}`);
     }
   };
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold text-white tracking-tight">Gestión de Incidencias de Ciberseguridad</h2>
+        <h2 className="text-2xl font-bold text-white tracking-tight">
+          {isEn ? 'Cybersecurity Incident Management' : 'Gestión de Incidencias de Ciberseguridad'}
+        </h2>
         <p className="text-xs text-slate-400 mt-1">
-          Detección automática de anomalías en aprovisionamiento, cuentas zombi y disrupciones de acceso
+          {isEn
+            ? 'Automated detection of provisioning anomalies, zombie accounts, and access disruptions'
+            : 'Detección automática de anomalías en aprovisionamiento, cuentas zombi y disrupciones de acceso'}
         </p>
       </div>
 
@@ -56,12 +67,12 @@ export const Incidents: React.FC = () => {
           <table className="w-full text-left text-xs text-slate-300">
             <thead className="bg-slate-950/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
               <tr>
-                <th className="px-5 py-3.5 font-semibold">Código</th>
-                <th className="px-5 py-3.5 font-semibold">Título del Incidente</th>
-                <th className="px-5 py-3.5 font-semibold">Sistema Afectado</th>
-                <th className="px-5 py-3.5 font-semibold">Severidad</th>
-                <th className="px-5 py-3.5 font-semibold">Estado</th>
-                <th className="px-5 py-3.5 font-semibold text-right">Acción</th>
+                <th className="px-5 py-3.5 font-semibold">{isEn ? 'Code' : 'Código'}</th>
+                <th className="px-5 py-3.5 font-semibold">{isEn ? 'Incident Title' : 'Título del Incidente'}</th>
+                <th className="px-5 py-3.5 font-semibold">{isEn ? 'Affected System' : 'Sistema Afectado'}</th>
+                <th className="px-5 py-3.5 font-semibold">{isEn ? 'Severity' : 'Severidad'}</th>
+                <th className="px-5 py-3.5 font-semibold">{isEn ? 'Status' : 'Estado'}</th>
+                <th className="px-5 py-3.5 font-semibold text-right">{isEn ? 'Action' : 'Acción'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/80">
@@ -107,11 +118,11 @@ export const Incidents: React.FC = () => {
                         onClick={() => setSelectedInc(inc)}
                         className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold ml-auto"
                       >
-                        Gestionar
+                        {isEn ? 'Manage' : 'Gestionar'}
                       </button>
                     ) : (
                       <span className="text-[11px] text-slate-500 font-medium">
-                        Monitoreo
+                        {isEn ? 'Monitoring' : 'Monitoreo'}
                       </span>
                     )}
                   </td>
@@ -127,7 +138,9 @@ export const Incidents: React.FC = () => {
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-              <h3 className="text-base font-semibold text-white">Gestión de Incidencia {selectedInc.incident_number}</h3>
+              <h3 className="text-base font-semibold text-white">
+                {isEn ? `Manage Incident ${selectedInc.incident_number}` : `Gestión de Incidencia ${selectedInc.incident_number}`}
+              </h3>
               <button onClick={() => setSelectedInc(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
@@ -135,24 +148,30 @@ export const Incidents: React.FC = () => {
 
             <div className="mt-4 space-y-3 text-xs">
               <div>
-                <span className="text-slate-400">Título:</span>
+                <span className="text-slate-400">{isEn ? 'Title:' : 'Título:'}</span>
                 <p className="font-semibold text-slate-200 mt-0.5">{selectedInc.title}</p>
               </div>
 
               <div>
-                <span className="text-slate-400">Descripción Técnica:</span>
+                <span className="text-slate-400">{isEn ? 'Technical Description:' : 'Descripción Técnica:'}</span>
                 <p className="p-2.5 bg-slate-950 rounded-lg text-slate-300 mt-1 border border-slate-800 leading-relaxed">
                   {selectedInc.description}
                 </p>
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Notas de Resolución / Cierre Documentado:</label>
+                <label className="block text-slate-400 mb-1">
+                  {isEn ? 'Resolution / Closure Notes:' : 'Notas de Resolución / Cierre Documentado:'}
+                </label>
                 <textarea
                   rows={3}
                   value={resolutionNotes}
                   onChange={(e) => setResolutionNotes(e.target.value)}
-                  placeholder="Detalle las acciones de remediación ejecutadas (ej. tokens invalidados, cuenta deshabilitada forzosamente)..."
+                  placeholder={
+                    isEn
+                      ? 'Detail remediation actions taken (e.g., tokens revoked, account forcefully disabled)...'
+                      : 'Detalle las acciones de remediación ejecutadas (ej. tokens invalidados, cuenta deshabilitada forzosamente)...'
+                  }
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-cyan-500"
                 />
               </div>
@@ -163,13 +182,13 @@ export const Incidents: React.FC = () => {
                 onClick={() => handleResolve(selectedInc.id, 'IN_TRIAGE')}
                 className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold"
               >
-                Pasar a Triaje
+                {isEn ? 'Move to Triage' : 'Pasar a Triaje'}
               </button>
               <button
                 onClick={() => handleResolve(selectedInc.id, 'RESOLVED')}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-emerald-600/20"
+                className="keep-white px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold shadow-md shadow-emerald-600/20"
               >
-                Resolver y Cerrar
+                {isEn ? 'Resolve & Close' : 'Resolver y Cerrar'}
               </button>
             </div>
           </div>
@@ -178,4 +197,3 @@ export const Incidents: React.FC = () => {
     </div>
   );
 };
-

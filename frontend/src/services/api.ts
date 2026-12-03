@@ -354,6 +354,25 @@ export class ApiService {
     });
   }
 
+  static async sendVoiceCommand(
+    audioBase64: string,
+    mimeType: string = 'audio/webm',
+    language: 'es' | 'en' = 'es',
+    currentTheme: 'dark' | 'light' = 'dark',
+    fallbackTranscript?: string
+  ) {
+    return this.request<any>('/ai/voice-command', {
+      method: 'POST',
+      body: JSON.stringify({
+        audio_base64: audioBase64,
+        mime_type: mimeType,
+        language,
+        current_theme: currentTheme,
+        fallback_transcript: fallbackTranscript || null
+      })
+    });
+  }
+
   // --- Integrations ---
   static async getIntegrationsStatus() {
     return this.request<any[]>('/integrations/status');

@@ -75,8 +75,10 @@ export const Dashboard: React.FC = () => {
     {
       id: '7yfVots9MKe7mR7l',
       file: '01_joiner_workflow.json',
-      title: 'JML-01 · Onboarding Automatizado (Joiner)',
-      description: 'Aprovisionamiento coordinado en Entra ID, Active Directory y Google Workspace aplicando matriz RBAC.',
+      title: isEn ? 'JML-01 · Automated Onboarding (Joiner)' : 'JML-01 · Onboarding Automatizado (Joiner)',
+      description: isEn
+        ? 'Coordinated provisioning across Entra ID, Active Directory, and Google Workspace applying the RBAC matrix.'
+        : 'Aprovisionamiento coordinado en Entra ID, Active Directory y Google Workspace aplicando matriz RBAC.',
       trigger: 'Webhook (/webhook/jml-joiner)',
       policy: 'ISO 27001 A.5.16',
       badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
@@ -85,8 +87,10 @@ export const Dashboard: React.FC = () => {
     {
       id: 'cQqcQALQlUABioLu',
       file: '02_mover_workflow.json',
-      title: 'JML-02 · Cambio de Puesto Diferencial (Mover)',
-      description: 'Cálculo delta de privilegios (Current \\ Target) para revocar accesos obsoletos y evitar acumulación de permisos.',
+      title: isEn ? 'JML-02 · Differential Role Transition (Mover)' : 'JML-02 · Cambio de Puesto Diferencial (Mover)',
+      description: isEn
+        ? 'Delta privilege computation (Current \\ Target) to revoke obsolete access and prevent privilege creep.'
+        : 'Cálculo delta de privilegios (Current \\ Target) para revocar accesos obsoletos y evitar acumulación de permisos.',
       trigger: 'Webhook (/webhook/jml-mover)',
       policy: 'ISO 27001 A.5.18',
       badgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
@@ -95,8 +99,10 @@ export const Dashboard: React.FC = () => {
     {
       id: 'HQbTkqSFAZrJT0vk',
       file: '03_leaver_workflow.json',
-      title: 'JML-03 · Baja Segura y Revocación Total (Leaver)',
-      description: 'Suspensión no destructiva, revocación inmediata de tokens de sesión y retención legal de buzones.',
+      title: isEn ? 'JML-03 · Secure Offboarding & Full Revocation (Leaver)' : 'JML-03 · Baja Segura y Revocación Total (Leaver)',
+      description: isEn
+        ? 'Non-destructive suspension, immediate session token revocation, and legal hold preservation.'
+        : 'Suspensión no destructiva, revocación inmediata de tokens de sesión y retención legal de buzones.',
       trigger: 'Webhook (/webhook/jml-leaver)',
       policy: 'ISO 27001 A.5.18 & A.8.15',
       badgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
@@ -105,19 +111,23 @@ export const Dashboard: React.FC = () => {
     {
       id: 'k9fVots9MKe7mR74',
       file: '04_error_retry_workflow.json',
-      title: 'JML-04 · Reintentos y Resiliencia (Backoff Exponencial)',
-      description: 'Políticas de reintento automático con retroceso exponencial (30s, 60s, 120s) ante fallos transitorios en APIs IAM.',
+      title: isEn ? 'JML-04 · Retries & Resilience (Exponential Backoff)' : 'JML-04 · Reintentos y Resiliencia (Backoff Exponencial)',
+      description: isEn
+        ? 'Automated retry policies with exponential backoff (30s, 60s, 120s) for transient IAM API failures.'
+        : 'Políticas de reintento automático con retroceso exponencial (30s, 60s, 120s) ante fallos transitorios en APIs IAM.',
       trigger: 'Webhook (/webhook/jml-retry-handler)',
-      policy: 'Alta Disponibilidad IAM',
+      policy: isEn ? 'IAM High Availability' : 'Alta Disponibilidad IAM',
       badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       icon: RotateCcw
     },
     {
       id: 'p8qBQALQlUABioL5',
       file: '05_reconciliation_workflow.json',
-      title: 'JML-05 · Conciliación Periódica y Cuentas Huérfanas',
-      description: 'Auditorías programadas (cron) para cotejar identidades activas en sistemas vs. directorio autoritativo.',
-      trigger: 'Cron Semanal & Webhook (/webhook/jml-reconciliation)',
+      title: isEn ? 'JML-05 · Periodic Reconciliation & Orphan Accounts' : 'JML-05 · Conciliación Periódica y Cuentas Huérfanas',
+      description: isEn
+        ? 'Scheduled audits (cron) cross-checking active directory identities against the authoritative HR source.'
+        : 'Auditorías programadas (cron) para cotejar identidades activas en sistemas vs. directorio autoritativo.',
+      trigger: isEn ? 'Weekly Cron & Webhook (/webhook/jml-reconciliation)' : 'Cron Semanal & Webhook (/webhook/jml-reconciliation)',
       policy: 'ISO 27001 A.5.16 (Zero Drift)',
       badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
       icon: Search
@@ -125,8 +135,10 @@ export const Dashboard: React.FC = () => {
     {
       id: 'w7bTkqSFAZrJT0v6',
       file: '06_alerts_notification_workflow.json',
-      title: 'JML-06 · Alertas de Incidentes y Notificaciones',
-      description: 'Clasificación de anomalías por severidad (Crítica, Alta, Media, Baja) y enrutamiento multicanal a SOC/CISO.',
+      title: isEn ? 'JML-06 · Incident Alerts & Notifications' : 'JML-06 · Alertas de Incidentes y Notificaciones',
+      description: isEn
+        ? 'Severity-based anomaly classification (Critical, High, Medium, Low) and multi-channel routing to SOC/CISO.'
+        : 'Clasificación de anomalías por severidad (Crítica, Alta, Media, Baja) y enrutamiento multicanal a SOC/CISO.',
       trigger: 'Webhook (/webhook/jml-alerts)',
       policy: 'ISO 27001 A.8.15 & A.8.16',
       badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
@@ -176,12 +188,22 @@ export const Dashboard: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-amber-300">
-                Discrepancias de Identidad Detectadas en Conciliación Continua
+                {isEn
+                  ? 'Identity Discrepancies Detected in Continuous Reconciliation'
+                  : 'Discrepancias de Identidad Detectadas en Conciliación Continua'}
               </h3>
               <p className="text-xs text-slate-300 mt-0.5">
-                Se identificaron <span className="font-semibold text-amber-400">{kpis.orphan_accounts} cuentas huérfanas</span>,{' '}
-                <span className="font-semibold text-rose-400">{kpis.zombie_accounts} cuentas zombi</span> y{' '}
-                <span className="font-semibold text-amber-400">{kpis.residual_access_detected} accesos residuales</span>.
+                {isEn ? 'Identified ' : 'Se identificaron '}
+                <span className="font-semibold text-amber-400">
+                  {kpis.orphan_accounts} {isEn ? 'orphan accounts' : 'cuentas huérfanas'}
+                </span>,{' '}
+                <span className="font-semibold text-rose-400">
+                  {kpis.zombie_accounts} {isEn ? 'zombie accounts' : 'cuentas zombi'}
+                </span>{' '}
+                {isEn ? 'and ' : 'y '}
+                <span className="font-semibold text-amber-400">
+                  {kpis.residual_access_detected} {isEn ? 'residual accesses' : 'accesos residuales'}
+                </span>.
               </p>
             </div>
           </div>
@@ -189,7 +211,7 @@ export const Dashboard: React.FC = () => {
             onClick={() => navigate('/audit')}
             className="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
           >
-            <span>Auditar Inconsistencias</span>
+            <span>{isEn ? 'Audit Inconsistencies' : 'Auditar Inconsistencias'}</span>
             <ExternalLink className="w-3 h-3" />
           </button>
         </div>
@@ -267,18 +289,22 @@ export const Dashboard: React.FC = () => {
         {/* Eficiencia y Ahorro Operativo */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Tiempo Ahorrado (Hipótesis)</span>
+            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+              {isEn ? 'Time Saved (Hypothesis)' : 'Tiempo Ahorrado (Hipótesis)'}
+            </span>
             <div className="p-2 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-2xl font-bold text-white">{kpis.hours_saved_hypothesis} hrs</span>
-            <span className="text-xs text-slate-400">~{kpis.avg_provisioning_seconds}s por flujo</span>
+            <span className="text-xs text-slate-400">
+              ~{kpis.avg_provisioning_seconds}s {isEn ? 'per workflow' : 'por flujo'}
+            </span>
           </div>
           <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2.5">
-            <span className="text-cyan-400 font-mono">1h / evento</span>
-            <span>hipótesis configurable</span>
+            <span className="text-cyan-400 font-mono">{isEn ? '1h / event' : '1h / evento'}</span>
+            <span>{isEn ? 'configurable hypothesis' : 'hipótesis configurable'}</span>
           </div>
         </div>
       </div>
@@ -289,15 +315,19 @@ export const Dashboard: React.FC = () => {
         <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-sm font-semibold text-white">Sistemas IAM Conectados</h3>
-              <p className="text-xs text-slate-400">Estado de los conectores de identidad y aprovisionamiento</p>
+              <h3 className="text-sm font-semibold text-white">
+                {isEn ? 'Connected IAM Systems' : 'Sistemas IAM Conectados'}
+              </h3>
+              <p className="text-xs text-slate-400">
+                {isEn ? 'Status of identity and provisioning connectors' : 'Estado de los conectores de identidad y aprovisionamiento'}
+              </p>
             </div>
             {canManageIAM && (
               <button
                 onClick={() => navigate('/integrations')}
                 className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1"
               >
-                <span>Ver Configuración</span>
+                <span>{isEn ? 'View Configuration' : 'Ver Configuración'}</span>
                 <ExternalLink className="w-3 h-3" />
               </button>
             )}
@@ -316,7 +346,7 @@ export const Dashboard: React.FC = () => {
                   <div>
                     <span className="text-xs font-semibold text-slate-200 block">{sys.name}</span>
                     <span className="text-[10px] text-slate-400">
-                      {sys.type} • {sys.is_simulated ? 'Modo Simulado' : 'Conector en la Nube'}
+                      {sys.type} • {sys.is_simulated ? (isEn ? 'Simulated Mode' : 'Modo Simulado') : (isEn ? 'Cloud Connector' : 'Conector en la Nube')}
                     </span>
                   </div>
                 </div>
@@ -324,7 +354,7 @@ export const Dashboard: React.FC = () => {
                 <div className="flex items-center gap-6">
                   <div className="text-right hidden sm:block">
                     <span className="text-xs font-semibold text-slate-200 block">{sys.accounts_managed}</span>
-                    <span className="text-[10px] text-slate-500">cuentas</span>
+                    <span className="text-[10px] text-slate-500">{isEn ? 'accounts' : 'cuentas'}</span>
                   </div>
                   <span className="px-2.5 py-1 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -339,8 +369,12 @@ export const Dashboard: React.FC = () => {
         {/* Department Activity Distribution */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
           <div className="mb-5">
-            <h3 className="text-sm font-semibold text-white">Distribución por Área</h3>
-            <p className="text-xs text-slate-400">Colaboradores por departamento</p>
+            <h3 className="text-sm font-semibold text-white">
+              {isEn ? 'Department Distribution' : 'Distribución por Área'}
+            </h3>
+            <p className="text-xs text-slate-400">
+              {isEn ? 'Employees per department' : 'Colaboradores por departamento'}
+            </p>
           </div>
 
           <div className="space-y-4">
@@ -373,11 +407,15 @@ export const Dashboard: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <h3 className="text-base font-bold text-white tracking-tight">
-                Flujos de Automatización y Orquestación n8n (Motor Activo)
+                {isEn
+                  ? 'n8n Automation & Orchestration Workflows (Active Engine)'
+                  : 'Flujos de Automatización y Orquestación n8n (Motor Activo)'}
               </h3>
             </div>
             <p className="text-xs text-slate-400 mt-1">
-              Workflows sincronizados y operativos en el motor n8n para el ciclo Joiner-Mover-Leaver y resiliencia IAM
+              {isEn
+                ? 'Synchronized operational workflows in the n8n engine for the Joiner–Mover–Leaver lifecycle and IAM resilience'
+                : 'Workflows sincronizados y operativos en el motor n8n para el ciclo Joiner-Mover-Leaver y resiliencia IAM'}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -386,7 +424,7 @@ export const Dashboard: React.FC = () => {
                 onClick={() => navigate('/playbooks')}
                 className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20"
               >
-                <span>Ver Playbooks JML</span>
+                <span>{isEn ? 'View JML Playbooks' : 'Ver Playbooks JML'}</span>
                 <ExternalLink className="w-3 h-3" />
               </button>
             )}
@@ -397,7 +435,7 @@ export const Dashboard: React.FC = () => {
                 rel="noreferrer"
                 className="text-xs text-slate-300 hover:text-white font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700"
               >
-                <span>Editor n8n (5678)</span>
+                <span>{isEn ? 'n8n Editor (5678)' : 'Editor n8n (5678)'}</span>
                 <ExternalLink className="w-3 h-3 text-slate-400" />
               </a>
             )}
@@ -419,7 +457,7 @@ export const Dashboard: React.FC = () => {
                     </span>
                     <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      Activo
+                      {isEn ? 'Active' : 'Activo'}
                     </span>
                   </div>
 
@@ -436,11 +474,11 @@ export const Dashboard: React.FC = () => {
 
                 <div className="mt-4 pt-3 border-t border-slate-800/80 space-y-1.5 text-[10px] font-mono text-slate-400">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Disparador:</span>
+                    <span className="text-slate-500">{isEn ? 'Trigger:' : 'Disparador:'}</span>
                     <span className="text-slate-300 truncate max-w-[200px]">{wf.trigger}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Normativa:</span>
+                    <span className="text-slate-500">{isEn ? 'Policy:' : 'Normativa:'}</span>
                     <span className="text-cyan-400 font-semibold">{wf.policy}</span>
                   </div>
                 </div>

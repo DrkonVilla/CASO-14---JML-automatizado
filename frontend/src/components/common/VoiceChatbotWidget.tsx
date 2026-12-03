@@ -1,9 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   Mic,
-  MicOff,
+  Square,
   Send,
   X,
   Volume2,
@@ -16,6 +16,7 @@ import {
 import { ApiService } from '../../services/api';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useVoiceRecorder, VoiceRecordingPayload } from '../../hooks/useVoiceRecorder';
 
 interface UIAction {
   type: 'SET_THEME' | 'SET_LANGUAGE' | 'NAVIGATE' | 'RUN_ANOMALY_SCAN' | string;
@@ -31,18 +32,6 @@ interface ChatMessage {
   provider?: string;
 }
 
-interface SpeechRecognitionInstance {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  continuous: boolean;
-  start: () => void;
-  stop: () => void;
-  onresult: ((event: any) => void) | null;
-  onerror: ((event: any) => void) | null;
-  onend: (() => void) | null;
-}
-
 export const VoiceChatbotWidget: React.FC = () => {
   const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
@@ -51,12 +40,9 @@ export const VoiceChatbotWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
-  const [listening, setListening] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(true);
-  const [voiceError, setVoiceError] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
 
-  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -72,43 +58,103 @@ export const VoiceChatbotWidget: React.FC = () => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isOpen]);
 
-  const speakText = (text: string, targetLang: 'es' | 'en') => {
-    if (!ttsEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = targetLang === 'en' ? 'en-US' : 'es-ES';
-      utterance.rate = 1.02;
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      // Speech synthesis optional
-    }
-  };
-
-  const executeUIActions = (actions: UIAction[], mode: 'text' | 'voice'): 'es' | 'en' => {
-    let effectiveLang: 'es' | 'en' = language;
-    const src = mode === 'voice' ? 'voice' : 'chatbot';
-
-    for (const act of actions || []) {
-      if (act.type === 'SET_THEME' && (act.value === 'dark' || act.value === 'light')) {
-        setTheme(act.value, src);
-      } else if (act.type === 'SET_LANGUAGE' && (act.value === 'es' || act.value === 'en')) {
-        setLanguage(act.value, src);
-        effectiveLang = act.value;
-      } else if (act.type === 'NAVIGATE' && act.value.startsWith('/')) {
-        navigate(act.value);
-      } else if (act.type === 'RUN_ANOMALY_SCAN') {
-        navigate('/ai-assistant?scan=1');
+  const speakText = useCallback(
+    (text: string, targetLang: 'es' | 'en') => {
+      if (!ttsEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = targetLang === 'en' ? 'en-US' : 'es-ES';
+        utterance.rate = 1.02;
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        // Optional TTS
       }
-    }
-    return effectiveLang;
-  };
+    },
+    [ttsEnabled]
+  );
+
+  const executeUIActions = useCallback(
+    (actions: UIAction[], mode: 'text' | 'voice'): 'es' | 'en' => {
+      let effectiveLang: 'es' | 'en' = language;
+      const src = mode === 'voice' ? 'voice' : 'chatbot';
+
+      for (const act of actions || []) {
+        if (act.type === 'SET_THEME' && (act.value === 'dark' || act.value === 'light')) {
+          setTheme(act.value, src);
+        } else if (act.type === 'SET_LANGUAGE' && (act.value === 'es' || act.value === 'en')) {
+          setLanguage(act.value, src);
+          effectiveLang = act.value;
+        } else if (act.type === 'NAVIGATE' && act.value.startsWith('/')) {
+          navigate(act.value);
+        } else if (act.type === 'RUN_ANOMALY_SCAN') {
+          navigate('/ai-assistant?scan=1');
+        }
+      }
+      return effectiveLang;
+    },
+    [language, navigate, setLanguage, setTheme]
+  );
+
+  const handleVoiceComplete = useCallback(
+    async (payload: VoiceRecordingPayload) => {
+      setSending(true);
+      try {
+        const res = await ApiService.sendVoiceCommand(
+          payload.audioBase64,
+          payload.mimeType,
+          language,
+          theme,
+          payload.fallbackTranscript
+        );
+        const actions: UIAction[] = res.ui_actions || [];
+        const nextLang = executeUIActions(actions, 'voice');
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            sender: 'user',
+            text: res.query || (language === 'en' ? '[Voice command]' : '[Comando de voz]'),
+            inputMode: 'voice'
+          },
+          {
+            sender: 'ai',
+            text: res.answer,
+            actions,
+            provider: res.provider || 'Google Gemini Audio'
+          }
+        ]);
+
+        const toSpeak = res.spoken_summary || res.answer;
+        if (toSpeak) speakText(toSpeak, nextLang);
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            sender: 'ai',
+            text:
+              language === 'en'
+                ? 'Could not process voice audio right now. Check connection and try again.'
+                : 'No se pudo procesar el audio en este momento. Verifica la conexión e intenta de nuevo.'
+          }
+        ]);
+      } finally {
+        setSending(false);
+      }
+    },
+    [executeUIActions, language, speakText, theme]
+  );
+
+  const { isRecording, seconds, error: voiceError, clearError, toggleRecording } = useVoiceRecorder({
+    language,
+    onComplete: handleVoiceComplete
+  });
 
   const sendMessage = async (textToSend: string, mode: 'text' | 'voice' = 'text') => {
     const clean = textToSend.trim();
     if (!clean || sending) return;
 
-    setVoiceError(null);
+    clearError();
     setMessages((prev) => [...prev, { sender: 'user', text: clean, inputMode: mode }]);
     setInput('');
     setSending(true);
@@ -148,52 +194,6 @@ export const VoiceChatbotWidget: React.FC = () => {
     }
   };
 
-  const toggleVoiceInput = () => {
-    setVoiceError(null);
-    const SpeechRecognitionCtor =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
-    if (!SpeechRecognitionCtor) {
-      setVoiceError(t('ai.chat.mic_unsupported'));
-      return;
-    }
-
-    if (listening && recognitionRef.current) {
-      recognitionRef.current.stop();
-      setListening(false);
-      return;
-    }
-
-    const recognition: SpeechRecognitionInstance = new SpeechRecognitionCtor();
-    recognition.lang = language === 'en' ? 'en-US' : 'es-ES';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-    recognition.continuous = false;
-
-    recognition.onresult = (event: any) => {
-      const transcript = event?.results?.[0]?.[0]?.transcript || '';
-      setListening(false);
-      if (transcript.trim()) {
-        sendMessage(transcript.trim(), 'voice');
-      }
-    };
-
-    recognition.onerror = (event: any) => {
-      setListening(false);
-      if (event?.error && event.error !== 'no-speech') {
-        setVoiceError(`Mic: ${event.error}`);
-      }
-    };
-
-    recognition.onend = () => {
-      setListening(false);
-    };
-
-    recognitionRef.current = recognition;
-    setListening(true);
-    recognition.start();
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sendMessage(input, 'text');
@@ -206,6 +206,8 @@ export const VoiceChatbotWidget: React.FC = () => {
     { label: t('ai.widget.quick_es'), cmd: 'Switch to Spanish' },
     { label: t('ai.widget.quick_audit'), cmd: language === 'en' ? 'Go to Audit' : 'Ir a auditoría' }
   ];
+
+  const fmtSeconds = `0:${String(seconds).padStart(2, '0')}`;
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
@@ -224,7 +226,7 @@ export const VoiceChatbotWidget: React.FC = () => {
           <Mic className="w-3.5 h-3.5 opacity-90" />
         </button>
       ) : (
-        <div className="w-[370px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[82vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="w-[375px] max-w-[calc(100vw-2rem)] h-[530px] max-h-[82vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}
           <div className="keep-white px-4 py-3 bg-gradient-to-r from-purple-700 via-indigo-700 to-cyan-700 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -269,7 +271,7 @@ export const VoiceChatbotWidget: React.FC = () => {
                 key={qc.label}
                 type="button"
                 onClick={() => sendMessage(qc.cmd, 'text')}
-                disabled={sending}
+                disabled={sending || isRecording}
                 className="px-2 py-1 rounded-md text-[10px] font-medium bg-slate-800 hover:bg-purple-500/20 text-slate-300 hover:text-purple-300 border border-slate-700 transition flex items-center gap-1"
               >
                 <Wand2 className="w-2.5 h-2.5 text-purple-400" />
@@ -293,8 +295,8 @@ export const VoiceChatbotWidget: React.FC = () => {
                   }`}
                 >
                   {m.inputMode === 'voice' && (
-                    <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider opacity-80 mb-1">
-                      <Mic className="w-2.5 h-2.5" /> Voice
+                    <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider opacity-85 mb-1">
+                      <Mic className="w-2.5 h-2.5" /> {language === 'en' ? 'Voice' : 'Voz'}
                     </span>
                   )}
                   <p className="whitespace-pre-line">{m.text}</p>
@@ -325,10 +327,23 @@ export const VoiceChatbotWidget: React.FC = () => {
             {sending && (
               <div className="text-[11px] text-slate-400 italic px-2">{t('ai.chat.thinking')}</div>
             )}
-            {listening && (
-              <div className="px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2 animate-pulse">
-                <Mic className="w-4 h-4" />
-                <span>{t('ai.chat.listening')}</span>
+            {isRecording && (
+              <div className="px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/40 text-rose-400 text-xs flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
+                  <span className="font-semibold">
+                    {language === 'en'
+                      ? `Recording ${fmtSeconds} — speak and press Stop`
+                      : `Grabando ${fmtSeconds} — habla y pulsa Detener`}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleRecording}
+                  className="keep-white px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold"
+                >
+                  {language === 'en' ? 'Send' : 'Enviar'}
+                </button>
               </div>
             )}
             {voiceError && (
@@ -339,30 +354,45 @@ export const VoiceChatbotWidget: React.FC = () => {
             <div ref={endRef} />
           </div>
 
-          {/* Input + Microphone */}
+          {/* Input + Universal Microphone */}
           <form onSubmit={handleSubmit} className="p-2.5 border-t border-slate-800 bg-slate-950/80 flex items-center gap-1.5">
             <button
               type="button"
-              onClick={toggleVoiceInput}
-              title={listening ? t('ai.chat.mic_stop') : t('ai.chat.mic_start')}
-              className={`p-2 rounded-xl transition flex-shrink-0 ${
-                listening
+              onClick={toggleRecording}
+              disabled={sending}
+              title={isRecording ? t('ai.chat.mic_stop') : t('ai.chat.mic_start')}
+              className={`px-2.5 py-2 rounded-xl transition flex-shrink-0 flex items-center gap-1.5 text-xs font-semibold ${
+                isRecording
                   ? 'keep-white bg-rose-600 text-white animate-pulse shadow-lg shadow-rose-600/30'
                   : 'bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700'
               }`}
             >
-              {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              {isRecording ? (
+                <>
+                  <Square className="w-3.5 h-3.5 fill-current" />
+                  <span className="font-mono text-[11px]">{fmtSeconds}</span>
+                </>
+              ) : (
+                <Mic className="w-4 h-4" />
+              )}
             </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={t('ai.chat.placeholder')}
+              disabled={isRecording}
+              placeholder={
+                isRecording
+                  ? language === 'en'
+                    ? 'Listening... click red button to send'
+                    : 'Escuchando... pulsa el botón rojo para enviar'
+                  : t('ai.chat.placeholder')
+              }
               className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500"
             />
             <button
               type="submit"
-              disabled={sending || !input.trim()}
+              disabled={sending || isRecording || !input.trim()}
               className="keep-white p-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white disabled:opacity-50 transition"
             >
               <Send className="w-4 h-4" />

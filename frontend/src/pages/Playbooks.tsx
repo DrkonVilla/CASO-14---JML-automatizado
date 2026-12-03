@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, CheckCircle, ShieldCheck, Clock, GitCommit, Layers, ArrowRight } from 'lucide-react';
+import { GitCommit, ArrowRight } from 'lucide-react';
 import { ApiService } from '../services/api';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const Playbooks: React.FC = () => {
+  const { language } = useLanguage();
+  const isEn = language === 'en';
   const [playbooks, setPlaybooks] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     const loadPlaybooks = async () => {
@@ -24,9 +27,13 @@ export const Playbooks: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
-        <h2 className="text-2xl font-bold text-white tracking-tight">Playbooks de Automatización JML</h2>
+        <h2 className="text-2xl font-bold text-white tracking-tight">
+          {isEn ? 'JML Automation Playbooks' : 'Playbooks de Automatización JML'}
+        </h2>
         <p className="text-xs text-slate-400 mt-1">
-          Reglas preconfiguradas y versionadas que orquestan las acciones de aprovisionamiento en n8n y conectores IAM
+          {isEn
+            ? 'Preconfigured versioned rules orchestrating provisioning actions across n8n and IAM connectors'
+            : 'Reglas preconfiguradas y versionadas que orquestan las acciones de aprovisionamiento en n8n y conectores IAM'}
         </p>
       </div>
 
@@ -49,13 +56,15 @@ export const Playbooks: React.FC = () => {
 
               <div className="mt-4 pt-4 border-t border-slate-800/80 space-y-2 text-xs">
                 <div className="flex items-center justify-between text-slate-400">
-                  <span>Disparador:</span>
+                  <span>{isEn ? 'Trigger:' : 'Disparador:'}</span>
                   <span className="font-semibold text-slate-200">{pb.event_type}</span>
                 </div>
                 <div className="flex items-center justify-between text-slate-400">
-                  <span>Requiere Aprobación:</span>
+                  <span>{isEn ? 'Requires Approval:' : 'Requiere Aprobación:'}</span>
                   <span className={`font-semibold ${pb.requires_approval ? 'text-amber-400' : 'text-emerald-400'}`}>
-                    {pb.requires_approval ? 'Sí (SoD)' : 'No (Automático)'}
+                    {pb.requires_approval
+                      ? isEn ? 'Yes (SoD)' : 'Sí (SoD)'
+                      : isEn ? 'No (Automated)' : 'No (Automático)'}
                   </span>
                 </div>
               </div>
@@ -63,7 +72,7 @@ export const Playbooks: React.FC = () => {
               {pb.workflow_definition?.steps && (
                 <div className="mt-4 pt-3 border-t border-slate-800/80">
                   <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-                    Secuencia de Pasos:
+                    {isEn ? 'Step Sequence:' : 'Secuencia de Pasos:'}
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
                     {pb.workflow_definition.steps.map((st: string, idx: number) => (
@@ -80,7 +89,7 @@ export const Playbooks: React.FC = () => {
             <div className="mt-6 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px]">
               <span className="text-emerald-400 flex items-center gap-1 font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                Playbook Activo
+                {isEn ? 'Active Playbook' : 'Playbook Activo'}
               </span>
               <span className="text-slate-500">ISO 27001 A.5.16</span>
             </div>
@@ -90,4 +99,3 @@ export const Playbooks: React.FC = () => {
     </div>
   );
 };
-

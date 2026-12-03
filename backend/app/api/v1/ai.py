@@ -4,7 +4,8 @@ from app.database import get_db
 from app.schemas.ai import (
     AIAnomalyDetectionRequest, AIAnomalyResponse,
     AIIncidentSummaryRequest, AIIncidentSummaryResponse,
-    AIAssistantQueryRequest, AIAssistantQueryResponse
+    AIAssistantQueryRequest, AIAssistantQueryResponse,
+    AIVoiceCommandRequest
 )
 from app.services.ai_service import AISecurityService
 from app.services.audit_service import AuditService
@@ -63,6 +64,46 @@ def query_assistant(
         details={
             "query": req.query[:300],
             "input_mode": req.input_mode,
+            "language": req.language,
+            "provider": response.provider,
+            "ui_actions": [a.model_dump() for a in response.ui_actions]
+        }
+    )
+    return response
+
+
+@router.post("/voice-command", response_model=AIAssistantQueryResponse)
+def process_voice_command(
+    req: AIVoiceCommandRequest,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    Universal browser-agnostic voice endpoint (works in Brave, Chrome, Edge, Firefox, Safari).
+    Accepts MediaRecorder audio in base64, transcribes + interprets with Google Gemini multimodal,
+    executes safe UI actions, and records the command in the ISO 27001 audit log.
+    """
+    response = AISecurityService.process_voice_command(
+        audio_base64=req.audio_base64,
+        mime_type=req.mime_type or "audio/webm",
+        language=req.language or "es",
+        current_theme=req.current_theme or "dark",
+        fallback_transcript=req.fallback_transcript
+    )
+
+    AuditService.log_action(
+        db=db,
+        action="AI_VOICE_COMMAND",
+        resource="AI_ASSISTANT_GEMINI_AUDIO",
+        user=current_user,
+        status="SUCCESS",
+        ip_address=request.client.host if request.client else None,
+        session_id=request.headers.get("x-session-id"),
+        correlation_id=request.headers.get("x-correlation-id"),
+        details={
+            "transcript": response.query[:300],
+            "mime_type": req.mime_type,
             "language": req.language,
             "provider": response.provider,
             "ui_actions": [a.model_dump() for a in response.ui_actions]

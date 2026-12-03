@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -75,6 +76,28 @@ def _normalize_text(text: str) -> str:
 
 
 class AISecurityService:
+    _last_gemini_error: Optional[str] = None
+
+    @staticmethod
+    def _parse_json_safely(raw_text: str) -> Optional[Dict[str, Any]]:
+        """Parses JSON even if the model wraps it in markdown ```json ... ``` fences."""
+        cleaned = (raw_text or "").strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+            cleaned = re.sub(r"\s*```$", "", cleaned).strip()
+        try:
+            data = json.loads(cleaned)
+            return data if isinstance(data, dict) else None
+        except Exception:
+            match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+            if match:
+                try:
+                    data = json.loads(match.group(0))
+                    return data if isinstance(data, dict) else None
+                except Exception:
+                    return None
+            return None
+
     @staticmethod
     def detect_anomalies(db: Session, window_days: int = 30) -> AIAnomalyResponse:
         """
@@ -175,7 +198,8 @@ class AISecurityService:
     @staticmethod
     def _has_valid_gemini_key() -> bool:
         key = (settings.GEMINI_API_KEY or "").strip()
-        return bool(key) and not key.startswith("your_") and len(key) > 15
+        invalid_prefixes = ("your_", "TU_API_KEY", "PEGA_AQUI")
+        return bool(key) and not any(key.startswith(p) for p in invalid_prefixes) and len(key) > 15
 
     @staticmethod
     def get_llm():
@@ -241,6 +265,7 @@ class AISecurityService:
             "operational_mode": mode,
             "voice_enabled": True,
             "supported_ui_commands": ["SET_THEME", "SET_LANGUAGE", "NAVIGATE", "RUN_ANOMALY_SCAN"],
+            "last_gemini_error": AISecurityService._last_gemini_error,
             "zero_trust_guardrails": "ENFORCED (UI/UX preferences & advisory analytics only — zero autonomous IAM privilege mutation)"
         }
 
@@ -387,51 +412,65 @@ class AISecurityService:
             f"Respond in {lang_name} as valid JSON."
         )
 
-        # 1. Preferred: official google-genai SDK
+        candidate_models: List[str] = []
+        for m in (settings.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"):
+            if m and m not in candidate_models:
+                candidate_models.append(m)
+
+        # 1. Preferred: official google-genai SDK (tries configured model + fallbacks)
         if GEMINI_SDK_AVAILABLE and genai is not None:
-            try:
-                client = genai.Client(api_key=settings.GEMINI_API_KEY)
-                config = genai_types.GenerateContentConfig(
-                    system_instruction=system_instruction,
-                    temperature=settings.AI_TEMPERATURE,
-                    response_mime_type="application/json",
-                )
-                resp = client.models.generate_content(
-                    model=settings.GEMINI_MODEL,
-                    contents=user_prompt,
-                    config=config,
-                )
-                raw_text = (resp.text or "").strip()
-                if raw_text:
-                    return json.loads(raw_text)
-            except Exception as e:
-                logger.warning(f"Gemini SDK call failed, trying REST fallback: {e}")
+            client = genai.Client(api_key=settings.GEMINI_API_KEY.strip())
+            for model_name in candidate_models:
+                try:
+                    config = genai_types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        temperature=settings.AI_TEMPERATURE,
+                        response_mime_type="application/json",
+                    )
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=user_prompt,
+                        config=config,
+                    )
+                    parsed = AISecurityService._parse_json_safely(resp.text or "")
+                    if parsed and parsed.get("answer"):
+                        AISecurityService._last_gemini_error = None
+                        parsed["_model_used"] = model_name
+                        return parsed
+                except Exception as e:
+                    AISecurityService._last_gemini_error = f"SDK({model_name}): {str(e)[:220]}"
+                    logger.warning(f"Gemini SDK call failed for {model_name}: {e}")
 
         # 2. Secondary: Direct Gemini REST API via httpx
         if HTTPX_AVAILABLE and httpx is not None:
-            try:
-                url = (
-                    f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{settings.GEMINI_MODEL}:generateContent?key={settings.GEMINI_API_KEY}"
-                )
-                payload = {
-                    "system_instruction": {"parts": [{"text": system_instruction}]},
-                    "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                    "generationConfig": {
-                        "temperature": settings.AI_TEMPERATURE,
-                        "responseMimeType": "application/json",
-                    },
-                }
-                with httpx.Client(timeout=15.0) as client:
-                    r = client.post(url, json=payload)
-                    r.raise_for_status()
-                    data = r.json()
-                    parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-                    raw_text = "".join(p.get("text", "") for p in parts).strip()
-                    if raw_text:
-                        return json.loads(raw_text)
-            except Exception as e:
-                logger.warning(f"Gemini REST fallback failed: {e}")
+            for model_name in candidate_models:
+                try:
+                    url = (
+                        f"https://generativelanguage.googleapis.com/v1beta/models/"
+                        f"{model_name}:generateContent?key={settings.GEMINI_API_KEY.strip()}"
+                    )
+                    payload = {
+                        "system_instruction": {"parts": [{"text": system_instruction}]},
+                        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                        "generationConfig": {
+                            "temperature": settings.AI_TEMPERATURE,
+                            "responseMimeType": "application/json",
+                        },
+                    }
+                    with httpx.Client(timeout=15.0) as client:
+                        r = client.post(url, json=payload)
+                        r.raise_for_status()
+                        data = r.json()
+                        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                        raw_text = "".join(p.get("text", "") for p in parts).strip()
+                        parsed = AISecurityService._parse_json_safely(raw_text)
+                        if parsed and parsed.get("answer"):
+                            AISecurityService._last_gemini_error = None
+                            parsed["_model_used"] = model_name
+                            return parsed
+                except Exception as e:
+                    AISecurityService._last_gemini_error = f"REST({model_name}): {str(e)[:220]}"
+                    logger.warning(f"Gemini REST fallback failed for {model_name}: {e}")
 
         return None
 
@@ -466,9 +505,10 @@ class AISecurityService:
         )
 
         if gemini_result and isinstance(gemini_result, dict) and gemini_result.get("answer"):
+            model_used = gemini_result.get("_model_used") or settings.GEMINI_MODEL
             merged_raw = [a.model_dump() for a in det_actions] + list(gemini_result.get("ui_actions") or [])
             safe_actions = AISecurityService._sanitize_ui_actions(merged_raw)
-            citations = gemini_result.get("citations") or [f"Google Gemini ({settings.GEMINI_MODEL})", "ISO/IEC 27001:2022"]
+            citations = gemini_result.get("citations") or [f"Google Gemini ({model_used})", "ISO/IEC 27001:2022"]
             spoken = gemini_result.get("spoken_summary") or str(gemini_result["answer"])[:180]
             return AIAssistantQueryResponse(
                 query=query,
@@ -476,7 +516,7 @@ class AISecurityService:
                 citations=[str(c) for c in citations],
                 confidence=0.99,
                 ui_actions=safe_actions,
-                provider=f"Google Gemini ({settings.GEMINI_MODEL})",
+                provider=f"Google Gemini ({model_used})",
                 spoken_summary=str(spoken),
             )
 
@@ -653,4 +693,179 @@ class AISecurityService:
             ui_actions=[],
             provider="Gemini Hybrid Fallback (Deterministic RAG)",
             spoken_summary=spoken,
+        )
+
+    @staticmethod
+    def process_voice_command(
+        audio_base64: str,
+        mime_type: str = "audio/webm",
+        language: str = "es",
+        current_theme: str = "dark",
+        fallback_transcript: Optional[str] = None
+    ) -> AIAssistantQueryResponse:
+        """
+        Multimodal voice processor using Google Gemini Audio API (SDK + REST).
+        Works universally across Brave, Firefox, Chrome, Edge, and Safari because
+        audio is captured via standard MediaRecorder rather than browser-proprietary SpeechRecognition.
+        """
+        target_lang = "en" if (language or "es").lower().startswith("en") else "es"
+        clean_b64 = (audio_base64 or "").strip()
+        if "," in clean_b64 and clean_b64.startswith("data:"):
+            clean_b64 = clean_b64.split(",", 1)[1]
+        clean_mime = (mime_type or "audio/webm").split(";")[0].strip() or "audio/webm"
+
+        audio_bytes = b""
+        if clean_b64:
+            try:
+                audio_bytes = base64.b64decode(clean_b64)
+            except Exception as e:
+                logger.warning(f"Invalid base64 audio payload: {e}")
+
+        if audio_bytes and AISecurityService._has_valid_gemini_key():
+            lang_name = "English" if target_lang == "en" else "Spanish"
+            system_instruction = (
+                "You are the bilingual Voice AI Security Assistant for the JML Security Automation Platform.\n"
+                "Listen carefully to the user's audio clip.\n"
+                "1. Transcribe exactly what the user said into 'transcript'.\n"
+                "2. If the user asks to change visual theme ('modo oscuro'/'dark mode' -> dark, 'modo claro'/'light mode' -> light), "
+                "change language ('cambia a inglés'/'switch to english' -> en, 'cambia a español'/'switch to spanish' -> es), "
+                "navigate to a module (/dashboard, /employees, /hr-events, /approvals, /playbooks, /integrations, /audit, /incidents, /reports, /ai-assistant), "
+                "or scan anomalies (RUN_ANOMALY_SCAN), emit those exact safe UI actions in 'ui_actions'.\n"
+                "3. STRICT ZERO TRUST GUARDRAIL: Never emit IAM privilege mutations.\n"
+                "4. Respond in the TARGET language (if user asked to switch language, reply in that NEW language!).\n"
+                "Return ONLY valid JSON with keys: transcript (string), answer (string), spoken_summary (short 1-sentence string), "
+                "citations (list of strings), ui_actions (list of {type, value, label})."
+            )
+            prompt_text = (
+                f"Current UI language: {lang_name}. Current theme: {current_theme}. "
+                f"Transcribe the audio and respond in valid JSON."
+            )
+
+            candidate_models: List[str] = []
+            for m in (settings.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"):
+                if m and m not in candidate_models:
+                    candidate_models.append(m)
+
+            parsed: Optional[Dict[str, Any]] = None
+            model_used = settings.GEMINI_MODEL
+
+            # 1. Google GenAI SDK multimodal audio
+            if GEMINI_SDK_AVAILABLE and genai is not None and genai_types is not None:
+                client = genai.Client(api_key=settings.GEMINI_API_KEY.strip())
+                for m_name in candidate_models:
+                    try:
+                        audio_part = genai_types.Part.from_bytes(data=audio_bytes, mime_type=clean_mime)
+                        config = genai_types.GenerateContentConfig(
+                            system_instruction=system_instruction,
+                            temperature=settings.AI_TEMPERATURE,
+                            response_mime_type="application/json",
+                        )
+                        resp = client.models.generate_content(
+                            model=m_name,
+                            contents=[prompt_text, audio_part],
+                            config=config,
+                        )
+                        data = AISecurityService._parse_json_safely(resp.text or "")
+                        if data and (data.get("transcript") or data.get("answer")):
+                            parsed = data
+                            model_used = m_name
+                            AISecurityService._last_gemini_error = None
+                            break
+                    except Exception as e:
+                        AISecurityService._last_gemini_error = f"AudioSDK({m_name}): {str(e)[:220]}"
+                        logger.warning(f"Gemini audio SDK failed for {m_name}: {e}")
+
+            # 2. REST API multimodal audio fallback
+            if parsed is None and HTTPX_AVAILABLE and httpx is not None:
+                for m_name in candidate_models:
+                    try:
+                        url = (
+                            f"https://generativelanguage.googleapis.com/v1beta/models/"
+                            f"{m_name}:generateContent?key={settings.GEMINI_API_KEY.strip()}"
+                        )
+                        payload = {
+                            "system_instruction": {"parts": [{"text": system_instruction}]},
+                            "contents": [{
+                                "role": "user",
+                                "parts": [
+                                    {"text": prompt_text},
+                                    {"inline_data": {"mime_type": clean_mime, "data": clean_b64}},
+                                ],
+                            }],
+                            "generationConfig": {
+                                "temperature": settings.AI_TEMPERATURE,
+                                "responseMimeType": "application/json",
+                            },
+                        }
+                        with httpx.Client(timeout=25.0) as client:
+                            r = client.post(url, json=payload)
+                            r.raise_for_status()
+                            body = r.json()
+                            parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                            raw_text = "".join(p.get("text", "") for p in parts).strip()
+                            data = AISecurityService._parse_json_safely(raw_text)
+                            if data and (data.get("transcript") or data.get("answer")):
+                                parsed = data
+                                model_used = m_name
+                                AISecurityService._last_gemini_error = None
+                                break
+                    except Exception as e:
+                        AISecurityService._last_gemini_error = f"AudioREST({m_name}): {str(e)[:220]}"
+                        logger.warning(f"Gemini audio REST failed for {m_name}: {e}")
+
+            if parsed:
+                transcript = str(parsed.get("transcript") or fallback_transcript or "[Audio]").strip()
+                det_actions = AISecurityService._extract_deterministic_ui_actions(transcript)
+                merged_raw = [a.model_dump() for a in det_actions] + list(parsed.get("ui_actions") or [])
+                safe_actions = AISecurityService._sanitize_ui_actions(merged_raw)
+                answer_text = str(parsed.get("answer") or "").strip()
+                if not answer_text:
+                    # Fallback answer built deterministically from transcript
+                    return AISecurityService.answer_assistant_query(
+                        query=transcript,
+                        context_type="UI_COMMAND",
+                        language=target_lang,
+                        input_mode="voice",
+                        current_theme=current_theme,
+                    )
+                spoken = str(parsed.get("spoken_summary") or answer_text[:180])
+                citations = parsed.get("citations") or [f"Google Gemini Audio ({model_used})", "ISO/IEC 27001:2022 A.8.15"]
+                return AIAssistantQueryResponse(
+                    query=transcript,
+                    answer=answer_text,
+                    citations=[str(c) for c in citations],
+                    confidence=0.99,
+                    ui_actions=safe_actions,
+                    provider=f"Google Gemini Audio ({model_used})",
+                    spoken_summary=spoken,
+                )
+
+        # Fallback if browser Web Speech API captured text while MediaRecorder recorded
+        if fallback_transcript and fallback_transcript.strip():
+            return AISecurityService.answer_assistant_query(
+                query=fallback_transcript.strip(),
+                context_type="UI_COMMAND",
+                language=target_lang,
+                input_mode="voice",
+                current_theme=current_theme,
+            )
+
+        if target_lang == "en":
+            msg = (
+                "I received your audio recording, but Google Gemini could not transcribe it right now. "
+                "Verify that GEMINI_API_KEY is valid in Render and speak clearly for 1–3 seconds before clicking Stop."
+            )
+        else:
+            msg = (
+                "Recibí tu grabación de audio, pero Google Gemini no pudo transcribirla en este momento. "
+                "Verifica que tu GEMINI_API_KEY sea válida en Render y habla claramente durante 1 a 3 segundos antes de pulsar Detener."
+            )
+        return AIAssistantQueryResponse(
+            query="[Audio]",
+            answer=msg,
+            citations=["Gemini Audio Engine"],
+            confidence=0.5,
+            ui_actions=[],
+            provider="Gemini Audio (Fallback)",
+            spoken_summary=msg,
         )

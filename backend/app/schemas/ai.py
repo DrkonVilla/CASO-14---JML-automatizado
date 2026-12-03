@@ -41,6 +41,13 @@ class AIAssistantQueryRequest(BaseModel):
     input_mode: Optional[str] = "text"  # text, voice
     current_theme: Optional[str] = "dark"  # dark, light
 
+class AIVoiceCommandRequest(BaseModel):
+    audio_base64: str
+    mime_type: str = "audio/webm"
+    language: Optional[str] = "es"
+    current_theme: Optional[str] = "dark"
+    fallback_transcript: Optional[str] = None
+
 class AIAssistantQueryResponse(BaseModel):
     query: str
     answer: str

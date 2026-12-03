@@ -23,7 +23,21 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ pendingApprovalsCount = 0 }) => {
   const { user, logout, hasAnyRole, hasPermission } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const translateRole = (roleName?: string) => {
+    if (!roleName) return t('common.user');
+    if (language !== 'en') return roleName;
+    const map: Record<string, string> = {
+      Superadministrador: 'Super Administrator',
+      'Administrador IAM': 'IAM Administrator',
+      'Analista RR. HH.': 'HR Analyst',
+      'Analista RRHH': 'HR Analyst',
+      'Operador TI': 'IT Operator',
+      Auditor: 'ISO Auditor'
+    };
+    return map[roleName] || roleName;
+  };
 
   const navItems = [
     { to: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
@@ -106,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ pendingApprovalsCount = 0 }) =
           <div className="overflow-hidden">
             <p className="text-xs font-semibold text-slate-200 truncate">{user?.full_name || user?.username}</p>
             <span className="inline-block text-[10px] font-medium px-2 py-0.5 mt-0.5 rounded bg-slate-800 text-cyan-400 border border-slate-700">
-              {user?.roles?.[0]?.name || t('common.user')}
+              {translateRole(user?.roles?.[0]?.name)}
             </span>
           </div>
           <button
