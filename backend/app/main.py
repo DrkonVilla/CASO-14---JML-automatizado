@@ -46,10 +46,11 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS configuration
+# CORS configuration (allows localhost, configured FRONTEND_URL/CORS_ORIGINS, and any Vercel deployment)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origin_regex=r"^https://.*\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -74,7 +75,11 @@ def ready_check():
     # Verify DB connectivity
     try:
         with engine.connect() as conn:
-            return {"status": "ready", "database": "connected"}
+            return {
+                "status": "ready",
+                "database": "connected",
+                "dialect": engine.dialect.name
+            }
     except Exception as e:
         return JSONResponse(status_code=503, content={"status": "not_ready", "error": str(e)})
 
